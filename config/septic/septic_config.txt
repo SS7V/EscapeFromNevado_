@@ -3,8 +3,8 @@
 ## Enable/disable FoV
 USE_FIELD_OF_VISION
 
-## Whether or not to forcefully disable atmos
-DISABLE_ATMOS
+## Disable atmospheric simulation. Set DISABLE_ATMOS 0 and restart to enable it.
+DISABLE_ATMOS 1
 
 ## Speed buff from sprinting
 SPRINT_SPEED 1

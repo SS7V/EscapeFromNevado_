@@ -44,6 +44,8 @@ SUBSYSTEM_DEF(air)
 	var/currentpart = SSAIR_PIPENETS
 
 	var/map_loading = TRUE
+	/// Set at world startup. Restoring simulation requires a restart.
+	var/simulation_disabled = FALSE
 	var/list/queued_for_activation
 	var/display_all_groups = FALSE
 
@@ -76,6 +78,13 @@ SUBSYSTEM_DEF(air)
 
 /datum/controller/subsystem/air/Initialize(timeofday)
 	map_loading = FALSE
+	simulation_disabled = CONFIG_GET(flag/disable_atmos)
+	if(simulation_disabled)
+		can_fire = FALSE
+		for(var/obj/machinery/atmospherics/machine as anything in rebuild_queue)
+			machine.rebuilding = FALSE
+		rebuild_queue.Cut()
+		log_world("Atmospheric simulation disabled by DISABLE_ATMOS.")
 	gas_reactions = init_gas_reactions()
 
 	setup_allturfs()
@@ -86,6 +95,8 @@ SUBSYSTEM_DEF(air)
 
 
 /datum/controller/subsystem/air/fire(resumed = FALSE)
+	if(simulation_disabled)
+		return
 	var/timer = TICK_USAGE_REAL
 
 	//Rebuilds can happen at any time, so this needs to be done outside of the normal system
@@ -200,6 +211,9 @@ SUBSYSTEM_DEF(air)
 	SStgui.update_uis(SSair) //Lightning fast debugging motherfucker
 
 /datum/controller/subsystem/air/Recover()
+	simulation_disabled = SSair.simulation_disabled
+	if(simulation_disabled)
+		can_fire = FALSE
 	excited_groups = SSair.excited_groups
 	active_turfs = SSair.active_turfs
 	hotspots = SSair.hotspots
@@ -233,6 +247,8 @@ SUBSYSTEM_DEF(air)
 			return
 
 /datum/controller/subsystem/air/proc/add_to_rebuild_queue(obj/machinery/atmospherics/atmos_machine)
+	if(simulation_disabled)
+		return
 	if(istype(atmos_machine, /obj/machinery/atmospherics) && !atmos_machine.rebuilding)
 		rebuild_queue += atmos_machine
 		atmos_machine.rebuilding = TRUE
@@ -441,6 +457,8 @@ SUBSYSTEM_DEF(air)
 
 ///Adds a turf to active processing, handles duplicates. Call this with blockchanges == TRUE if you want to nuke the assoc excited group
 /datum/controller/subsystem/air/proc/add_to_active(turf/open/T, blockchanges = FALSE)
+	if(simulation_disabled)
+		return
 	if(istype(T) && T.air)
 		T.significant_share_ticker = 0
 		if(blockchanges && T.excited_group) //This is used almost exclusivly for shuttles, so the excited group doesn't stay behind

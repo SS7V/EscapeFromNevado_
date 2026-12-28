@@ -1,6 +1,6 @@
 /**
-  * Disables atmos.
-  * All this means is that every turf will use planetary, immutable atmos.
+  * Disables periodic atmospheric simulation while keeping map gas mixtures
+  * and machinery initialization available. Requires a server restart.
   */
 /datum/config_entry/flag/disable_atmos
 	config_entry_value = 1

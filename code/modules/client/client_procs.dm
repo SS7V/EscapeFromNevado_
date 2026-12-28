@@ -83,7 +83,7 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(href_list["reload_tguipanel"])
 		nuke_chat()
 	if(href_list["reload_statbrowser"])
-		src << browse(file('html/statbrowser.html'), "window=statbrowser")
+		load_statbrowser()
 	// Log all hrefs
 	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href]")
 
@@ -331,12 +331,8 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(SSinput.initialized)
 		set_macros()
 
-	//SEPTIC EDIT BEGIN
-	src << browse_rsc(file('html/assets/statbg.png'))
-	//SEPTIC EDIT END
 	// Initialize tgui panel
-	src << browse(file('html/statbrowser.html'), "window=statbrowser")
-	addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS)
+	load_statbrowser()
 	tgui_panel.initialize()
 
 	if(alert_mob_dupe_login && !holder)
@@ -1116,6 +1112,13 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		panel_tabs |= verb_to_init.category
 		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name)
 	src << output("[url_encode(json_encode(panel_tabs))];[url_encode(json_encode(verblist))]", "statbrowser:init_verbs")
+
+/client/proc/load_statbrowser()
+	statbrowser_ready = FALSE
+	src << browse_rsc(file('html/assets/statbg.png'))
+	winset(src, "statbrowser", "is-visible=true")
+	src << browse(file('html/statbrowser.html'), "window=statbrowser")
+	addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 
 /client/proc/check_panel_loaded()
 	if(statbrowser_ready)

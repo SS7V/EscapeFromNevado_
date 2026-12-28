@@ -14,6 +14,8 @@
  * is handled by the hotspot itself, specifically perform_exposure().
  */
 /turf/open/hotspot_expose(exposed_temperature, exposed_volume, soh)
+	if(SSair.simulation_disabled)
+		return
 	//If the air doesn't exist we just return false
 	var/list/air_gases = air?.gases
 	if(!air_gases)
@@ -81,6 +83,8 @@
 
 /obj/effect/hotspot/Initialize(mapload, starting_volume, starting_temperature)
 	. = ..()
+	if(SSair.simulation_disabled)
+		return INITIALIZE_HINT_QDEL
 	SSair.hotspots += src
 	if(!isnull(starting_volume))
 		volume = starting_volume

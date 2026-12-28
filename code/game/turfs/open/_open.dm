@@ -160,6 +160,8 @@
 
 	current_cycle = times_fired
 	immediate_calculate_adjacent_turfs()
+	if(SSair.simulation_disabled)
+		return
 	for(var/i in atmos_adjacent_turfs)
 		var/turf/open/enemy_tile = i
 		var/datum/gas_mixture/enemy_air = enemy_tile.return_air()

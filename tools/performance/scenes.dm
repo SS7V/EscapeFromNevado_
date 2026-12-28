@@ -61,6 +61,7 @@ SUBSYSTEM_DEF(performance_scene)
 			sites += locate(x, y, z)
 	var/list/obj/machinery/light/broken/fixtures = list()
 	var/obj/projectile/impact
+	var/run_fixture_callbacks = FALSE
 	if(scene == "particles")
 		impact = new
 	else
@@ -69,6 +70,7 @@ SUBSYSTEM_DEF(performance_scene)
 		var/obj/machinery/light/broken/first_fixture = fixtures[1]
 		if(!first_fixture.has_power())
 			CRASH("The effect scene requires powered fixtures")
+		run_fixture_callbacks = hascall(first_fixture, "broken_sparks")
 	if(observe)
 		for(var/client/viewer in GLOB.clients)
 			move_observer(viewer)
@@ -130,10 +132,10 @@ SUBSYSTEM_DEF(performance_scene)
 				var/turf/tile = sites[1 + ((pulse * PERFORMANCE_FLASH_EVENTS + index - 1) % sites.len)]
 				new /obj/effect/temp_visual/dir_setting/firing_effect(tile, GLOB.cardinals[1 + index % 4])
 				new /obj/effect/temp_visual/impact_effect/red_laser(tile, 8, 8)
-			for(var/index in 1 to PERFORMANCE_SPARK_EVENTS)
-				var/obj/machinery/light/broken/fixture = fixtures[1 + ((pulse * PERFORMANCE_SPARK_EVENTS + index - 1) % fixtures.len)]
-				// Use the original periodic fixture callback at a fixed stress-test rate.
-				fixture.broken_sparks()
+			if(run_fixture_callbacks)
+				for(var/index in 1 to PERFORMANCE_SPARK_EVENTS)
+					var/obj/machinery/light/broken/fixture = fixtures[1 + ((pulse * PERFORMANCE_SPARK_EVENTS + index - 1) % fixtures.len)]
+					call(fixture, "broken_sparks")()
 		pulse++
 		next_pulse += PERFORMANCE_PULSE_INTERVAL
 		sleep(max(next_pulse - world.time, world.tick_lag))
@@ -167,7 +169,7 @@ SUBSYSTEM_DEF(performance_scene)
 		"particle_impacts" = impact ? measured_pulses * PERFORMANCE_PARTICLE_EVENTS : 0,
 		"muzzle_flashes" = impact ? 0 : measured_pulses * PERFORMANCE_FLASH_EVENTS,
 		"laser_impacts" = impact ? 0 : measured_pulses * PERFORMANCE_FLASH_EVENTS,
-		"fixture_callbacks" = impact ? 0 : measured_pulses * PERFORMANCE_SPARK_EVENTS,
+		"fixture_callbacks" = run_fixture_callbacks ? measured_pulses * PERFORMANCE_SPARK_EVENTS : 0,
 		"peak_visible_holders" = peak_visible_holders,
 		"peak_impact_smoke" = peak_impact_smoke,
 		"peak_visible_effects" = peak_visible_effects,

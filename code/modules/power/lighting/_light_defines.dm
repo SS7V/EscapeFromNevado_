@@ -6,11 +6,6 @@
 #define LIGHT_BROKEN 2
 #define LIGHT_BURNED 3
 
-///Min time for a spark to happen in a broken light
-#define BROKEN_SPARKS_MIN (3 MINUTES)
-///Max time for a spark to happen in a broken light
-#define BROKEN_SPARKS_MAX (9 MINUTES)
-
 ///Amount of time that takes an ethereal to take energy from the lights
 #define LIGHT_DRAIN_TIME 2.5 SECONDS
 ///Amount of charge the ethereal gain after the drain

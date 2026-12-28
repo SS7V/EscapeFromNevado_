@@ -191,16 +191,9 @@
 		else
 			removeStaticPower(static_power_used, AREA_USAGE_STATIC_LIGHT)
 
-	broken_sparks(start_only=TRUE)
-
 /obj/machinery/light/update_atom_colour()
 	..()
 	update()
-
-/obj/machinery/light/proc/broken_sparks(start_only=FALSE)
-	if(!QDELETED(src) && status == LIGHT_BROKEN && has_power() && Master.current_runlevel)
-		var/delay = rand(BROKEN_SPARKS_MIN, BROKEN_SPARKS_MAX)
-		addtimer(CALLBACK(src, PROC_REF(broken_sparks)), delay, TIMER_UNIQUE | TIMER_NO_HASH_WAIT)
 
 /obj/machinery/light/process()
 	if (!cell)

@@ -93,7 +93,11 @@
 	friction = generator(GEN_NUM, 0.1, 0.5)
 
 
-/atom/proc/visual_effect(var/obj/projectile/P, var/debris = DEBRIS_SPARKS)
+/turf
+	/// The current bullet impact smoke emitter on this tile.
+	var/obj/effect/abstract/particle_holder/impact_smoke
+
+/turf/proc/visual_effect(obj/projectile/P, debris = DEBRIS_SPARKS)
 	var/debris_velocity = -15
 	if(debris == "drip")
 		debris_velocity = 15
@@ -101,18 +105,17 @@
 	var/debris_scale = 0.7
 	var/x_component = sin(P.Angle) * debris_velocity
 	var/y_component = cos(P.Angle) * debris_velocity
-	var/x_component_smoke = sin(P.Angle) * -15
-	var/y_component_smoke = cos(P.Angle) * -15
 	var/obj/effect/abstract/particle_holder/debris_visuals
 	var/obj/effect/abstract/particle_holder/smoke_visuals
 	var/position_offset = rand(-6,6)
-	if(debris != "drip")
-		smoke_visuals = new(src, /particles/impact_smoke)
+	if(debris != "drip" && QDELETED(impact_smoke))
+		smoke_visuals = new(src, /particles/impact_smoke, FALSE)
 		smoke_visuals.particles.position = list(position_offset, position_offset)
-		smoke_visuals.particles.velocity = list(x_component_smoke, y_component_smoke)
+		smoke_visuals.particles.velocity = list(x_component, y_component)
 		smoke_visuals.layer = ABOVE_OBJ_LAYER + 0.01
+		impact_smoke = smoke_visuals
 
-	debris_visuals = new(src, /particles/debris)
+	debris_visuals = new(src, /particles/debris, FALSE)
 	if(debris == "drip")
 		debris_visuals.color ="#770000"
 	debris_visuals.particles.position = generator(GEN_CIRCLE, position_offset, position_offset)
@@ -122,12 +125,14 @@
 	debris_visuals.particles.count = debris_amount
 	debris_visuals.particles.spawning = debris_amount
 	debris_visuals.particles.scale = debris_scale
-	addtimer(CALLBACK(src, PROC_REF(remove_ping), smoke_visuals, debris_visuals), 0.7 SECONDS)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(cleanup_projectile_impact), src, smoke_visuals, debris_visuals), 0.7 SECONDS)
 
-/atom/proc/remove_ping(obj/effect/abstract/particle_holder/smoke_visuals, obj/effect/abstract/particle_holder/debris_visuals)
-	QDEL_NULL(smoke_visuals)
-	if(debris_visuals)
-		QDEL_NULL(debris_visuals)
+/proc/cleanup_projectile_impact(turf/impact_turf, obj/effect/abstract/particle_holder/smoke, obj/effect/abstract/particle_holder/debris)
+	if(smoke)
+		if(impact_turf?.impact_smoke == smoke)
+			impact_turf.impact_smoke = null
+		qdel(smoke)
+	qdel(debris)
 
 /obj/item/gun
 	skill_melee = SKILL_IMPACT_WEAPON

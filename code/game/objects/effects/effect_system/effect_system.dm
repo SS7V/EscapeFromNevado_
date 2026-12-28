@@ -88,13 +88,14 @@ would spawn and follow the beaker, even if it is carried or thrown.
 	mouse_opacity = 0
 	appearance_flags = KEEP_APART|TILE_BOUND
 
-/obj/effect/abstract/particle_holder/Initialize(mapload, particle_path = null)
+/obj/effect/abstract/particle_holder/Initialize(mapload, particle_path = null, auto_cleanup = TRUE)
 	. = ..()
 	if(!loc)
 		//to_world("particle holder was created with no loc!")
 		return INITIALIZE_HINT_QDEL
 	particles = new particle_path
-	addtimer(CALLBACK(src, PROC_REF(destroy_self)), 0.5 SECONDS)
+	if(auto_cleanup)
+		addtimer(CALLBACK(src, PROC_REF(destroy_self)), 0.5 SECONDS)
 
 /obj/effect/abstract/particle_holder/proc/destroy_self()
 	Destroy()

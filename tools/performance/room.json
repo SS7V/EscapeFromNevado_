@@ -1,0 +1,14 @@
+{
+	"version": 1,
+	"map_name": "Performance Test Room",
+	"map_path": ".",
+	"map_file": "performance.dmm",
+	"space_ruin_levels": 0,
+	"space_empty_levels": 0,
+	"surface_ruin_levels": 0,
+	"surface_empty_levels": 0,
+	"cave_ruin_levels": 0,
+	"cave_empty_levels": 0,
+	"minetype": "none",
+	"traits": [{"Station": true, "Gravity": true}]
+}

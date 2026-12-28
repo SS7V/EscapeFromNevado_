@@ -80,6 +80,54 @@ would spawn and follow the beaker, even if it is carried or thrown.
 	if(autocleanup && total_effects <= 0)
 		qdel(src)
 
+// Bound visual allocations when the master controller cannot keep up with cleanup.
+#define MAX_PENDING_PARTICLE_GROUPS 512
+
+SUBSYSTEM_DEF(particle_cleanup)
+	name = "Particle Cleanup"
+	flags = SS_TICKER | SS_NO_INIT
+	wait = 1
+	priority = FIRE_PRIORITY_OVERLAYS
+
+	/// Holder groups ordered by their visual expiry time.
+	var/list/obj/effect/abstract/particle_holder/pending = list()
+
+/datum/controller/subsystem/particle_cleanup/Recover()
+	pending = SSparticle_cleanup.pending
+
+/datum/controller/subsystem/particle_cleanup/proc/track(obj/effect/abstract/particle_holder/holder, duration)
+	var/pending_count = length(pending)
+	if(pending_count && (pending_count >= MAX_PENDING_PARTICLE_GROUPS || !pending[pending_count]))
+		pending.Remove(null)
+		pending_count = length(pending)
+	if(pending_count >= MAX_PENDING_PARTICLE_GROUPS)
+		return FALSE
+	holder.cleanup_at = world.time + duration
+	var/obj/effect/abstract/particle_holder/last = pending_count ? pending[pending_count] : null
+	if(!last || last.cleanup_at <= holder.cleanup_at)
+		pending += holder
+	else
+		pending.Remove(null)
+		BINARY_INSERT(holder, pending, /obj/effect/abstract/particle_holder, holder, cleanup_at, COMPARE_KEY)
+	return TRUE
+
+/datum/controller/subsystem/particle_cleanup/fire(resumed)
+	var/now = world.time
+	var/processed = 0
+	for(var/index in 1 to length(pending))
+		var/obj/effect/abstract/particle_holder/holder = pending[index]
+		if(holder && holder.cleanup_at > now)
+			break
+		processed = index
+		if(!QDELETED(holder))
+			qdel(holder)
+		if(MC_TICK_CHECK)
+			break
+	if(processed)
+		pending.Cut(1, processed + 1)
+
+#undef MAX_PENDING_PARTICLE_GROUPS
+
 
 ///objects can only have one particle on them at a time, so we use these abstract effects to hold and display the effects. You know, so multiple particle effects can exist at once.
 ///also because some objects do not display particles due to how their visuals are built
@@ -87,18 +135,22 @@ would spawn and follow the beaker, even if it is carried or thrown.
 	anchored = TRUE
 	mouse_opacity = 0
 	appearance_flags = KEEP_APART|TILE_BOUND
+	/// Earliest time the particle cleanup subsystem may delete this holder.
+	var/cleanup_at
+	/// A second emitter with the same lifetime, deleted with this holder.
+	var/obj/effect/abstract/particle_holder/paired_emitter
 
-/obj/effect/abstract/particle_holder/Initialize(mapload, particle_path = null)
+/// A zero duration lets a paired holder own this emitter's cleanup.
+/obj/effect/abstract/particle_holder/Initialize(mapload, particle_path = null, duration = 0.5 SECONDS)
 	. = ..()
 	if(!loc)
-		//to_world("particle holder was created with no loc!")
+		return INITIALIZE_HINT_QDEL
+	if(duration && !SSparticle_cleanup.track(src, duration))
 		return INITIALIZE_HINT_QDEL
 	particles = new particle_path
-	addtimer(CALLBACK(src, PROC_REF(destroy_self)), 0.5 SECONDS)
-
-/obj/effect/abstract/particle_holder/proc/destroy_self()
-	Destroy()
 
 /obj/effect/abstract/particle_holder/Destroy(force)
+	if(paired_emitter)
+		QDEL_NULL(paired_emitter)
 	QDEL_NULL(particles)
 	return ..()

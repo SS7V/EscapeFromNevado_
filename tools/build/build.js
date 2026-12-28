@@ -60,6 +60,8 @@ export const DmMapsIncludeTarget = new Juke.Target({
 export const DmTarget = new Juke.Target({
   parameters: [DefineParameter],
   dependsOn: ({ get }) => [
+    TguiTarget,
+    TgFontTarget,
     get(DefineParameter).includes('ALL_MAPS') && DmMapsIncludeTarget,
   ],
   inputs: [
@@ -69,6 +71,8 @@ export const DmTarget = new Juke.Target({
     'html/**',
     'icons/**',
     'interface/**',
+    'tgui/public/*.bundle.*',
+    'tgui/packages/tgfont/dist/*',
     "modular_septic/**",
     `${DME_NAME}.dme`,
   ],
@@ -87,6 +91,8 @@ export const DmTarget = new Juke.Target({
 export const DmTestTarget = new Juke.Target({
   parameters: [DefineParameter],
   dependsOn: ({ get }) => [
+    TguiTarget,
+    TgFontTarget,
     get(DefineParameter).includes('ALL_MAPS') && DmMapsIncludeTarget,
   ],
   executes: async ({ get }) => {
@@ -208,7 +214,7 @@ export const LintTarget = new Juke.Target({
 });
 
 export const BuildTarget = new Juke.Target({
-  dependsOn: [TguiTarget, TgFontTarget, DmTarget],
+  dependsOn: [DmTarget],
 });
 
 export const ServerTarget = new Juke.Target({

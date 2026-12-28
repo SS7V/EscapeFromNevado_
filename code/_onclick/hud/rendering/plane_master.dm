@@ -397,7 +397,14 @@
 	RegisterSignal(parent, COMSIG_PARENT_QDELETING, PROC_REF(parent_destroy))
 
 /atom/movable/atom_shadow/proc/parent_destroy()
-	Destroy()
+	SIGNAL_HANDLER
+	qdel(src)
+
+/atom/movable/atom_shadow/Destroy()
+	if(parent)
+		UnregisterSignal(parent, COMSIG_PARENT_QDELETING)
+		parent = null
+	return ..()
 
 
 /atom/movable/atom_shadow/door

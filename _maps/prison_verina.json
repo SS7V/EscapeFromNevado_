@@ -53,7 +53,7 @@
         }
     ],
 	"dynamic_forced_roundstart_rulesets": [
-		"/datum/dynamic_ruleset/roundstart/concordia"
+		"/datum/dynamic_ruleset/roundstart/concordia/traitor"
 	],
     "minetype": "none"
 }

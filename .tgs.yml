@@ -3,7 +3,7 @@
 # Но пригодится в будующем когда хост санька помрёт
 
 version: 1
-byond: "516.1669"
+byond: "516.1694"
 static_files:
   - name: config
     populate: true

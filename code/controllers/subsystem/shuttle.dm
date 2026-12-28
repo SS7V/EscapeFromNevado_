@@ -108,7 +108,7 @@ SUBSYSTEM_DEF(shuttle)
 	initial_load()
 	has_purchase_shuttle_access = init_has_purchase_shuttle_access()
 
-	if(!arrivals)
+	if(!arrivals && !SSmapping.config?.combat_map)
 		WARNING("No /obj/docking_port/mobile/arrivals placed on the map!")
 	if(!emergency)
 		WARNING("No /obj/docking_port/mobile/emergency placed on the map!")

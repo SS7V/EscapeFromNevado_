@@ -66,9 +66,11 @@ PROCESSING_SUBSYSTEM_DEF(station)
 
 ///Picks traits of a specific category (e.g. bad or good) and a specified amount, then initializes them and adds them to the list of traits.
 /datum/controller/subsystem/processing/station/proc/pick_traits(trait_sign, amount)
-	if(!amount)
+	if(!amount || !length(selectable_traits_by_types[trait_sign]))
 		return
 	for(var/iterator in 1 to amount)
+		if(!length(selectable_traits_by_types[trait_sign]))
+			break
 		var/datum/station_trait/trait_type = pick_weight(selectable_traits_by_types[trait_sign]) //Rolls from the table for the specific trait type
 		setup_trait(trait_type)
 

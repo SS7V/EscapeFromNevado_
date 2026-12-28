@@ -134,5 +134,6 @@ GLOBAL_VAR_INIT(total_runtimes_skipped, 0)
 
 
 	// This writes the regular format (unwrapping newlines and inserting timestamps as needed).
-	log_runtime("runtime error: [E.name]\n[E.desc]")
+	var/source = findtext(E.desc, "source file:") ? "" : " ([E.file],[E.line])"
+	log_runtime("runtime error: [E.name][source]\n[E.desc]")
 #endif

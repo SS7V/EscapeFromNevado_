@@ -112,6 +112,9 @@ All ShuttleMove procs go here
 // Called on atoms after everything has been moved
 /atom/movable/proc/afterShuttleMove(turf/oldT, list/movement_force, shuttle_dir, shuttle_preferred_direction, move_dir, rotation)
 	var/turf/newT = get_turf(src)
+	if(!oldT || !newT)
+		log_world("Shuttle afterShuttleMove missing turf: [src.type] ([REF(src)]) oldT=[oldT] newT=[newT] loc=[loc] shuttle_dir=[shuttle_dir] move_dir=[move_dir] rotation=[rotation]")
+		return
 	if (newT.z != oldT.z)
 		on_changed_z_level(oldT, newT)
 

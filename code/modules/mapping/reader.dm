@@ -303,6 +303,10 @@
 	var/list/members = model[1]
 	var/list/members_attributes = model[2]
 
+	if(!length(members) || !length(members_attributes))
+		log_mapping("Empty map model at [crds ? "[crds.x],[crds.y],[crds.z]" : "null"]")
+		return
+
 	////////////////
 	//Instanciation
 	////////////////

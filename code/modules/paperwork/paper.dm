@@ -300,10 +300,11 @@
 	.["stamps"] = stamps
 
 
-/obj/item/paper/ui_data(mob/user)
-	var/list/data = list()
-	data["edit_usr"] = "[user.real_name]"
-
+/obj/item/paper/proc/get_edit_tool(mob/user)
+	if(istype(loc, /obj/structure/noticeboard))
+		var/obj/structure/noticeboard/noticeboard = loc
+		if(!noticeboard.allowed(user))
+			return null
 	var/obj/holding = user.get_active_held_item()
 	// Use a clipboard's pen, if applicable
 	if(istype(loc, /obj/item/clipboard))
@@ -312,6 +313,12 @@
 		// use the clipboard's pen, if applicable.
 		if(!istype(holding, /obj/item/stamp) && clipboard.pen)
 			holding = clipboard.pen
+	return holding
+
+/obj/item/paper/ui_data(mob/user)
+	var/list/data = list()
+	data["edit_usr"] = "[user.real_name]"
+	var/obj/holding = get_edit_tool(user)
 	if(istype(holding, /obj/item/toy/crayon))
 		var/obj/item/toy/crayon/PEN = holding
 		data["pen_font"] = CRAYON_FONT
@@ -343,10 +350,6 @@
 		data["is_crayon"] = FALSE
 		data["stamp_icon_state"] = "FAKE"
 		data["stamp_class"] = "FAKE"
-	if(istype(loc, /obj/structure/noticeboard))
-		var/obj/structure/noticeboard/noticeboard = loc
-		if(!noticeboard.allowed(user))
-			data["edit_mode"] = MODE_READING
 	data["field_counter"] = field_counter
 	data["form_fields"] = form_fields
 
@@ -358,11 +361,15 @@
 		return
 	switch(action)
 		if("stamp")
+			var/obj/item/stamp/held_stamp = get_edit_tool(ui.user)
+			if(!istype(held_stamp))
+				return
 			var/stamp_x = text2num(params["x"])
 			var/stamp_y = text2num(params["y"])
 			var/stamp_r = text2num(params["r"]) // rotation in degrees
-			var/stamp_icon_state = params["stamp_icon_state"]
-			var/stamp_class = params["stamp_class"]
+			var/stamp_icon_state = held_stamp.icon_state
+			var/datum/asset/spritesheet/sheet = get_asset_datum(/datum/asset/spritesheet/simple/paper)
+			var/stamp_class = sheet.icon_class_name(stamp_icon_state)
 			if (isnull(stamps))
 				stamps = list()
 			if(stamps.len < MAX_PAPER_STAMPS)
@@ -381,14 +388,18 @@
 					update_icon()
 
 				update_static_data(usr,ui)
-				var/obj/O = ui.user.get_active_held_item()
-				ui.user.visible_message(span_notice("[ui.user] stamps [src] with \the [O.name]!"), span_notice("You stamp [src] with \the [O.name]!"))
+				ui.user.visible_message(span_notice("[ui.user] stamps [src] with \the [held_stamp.name]!"), span_notice("You stamp [src] with \the [held_stamp.name]!"))
 			else
 				to_chat(usr, pick("You try to stamp but you miss!", "There is no where else you can stamp!"))
 			. = TRUE
 
 		if("save")
+			var/obj/holding = get_edit_tool(ui.user)
+			if(!istype(holding, /obj/item/pen) && !istype(holding, /obj/item/toy/crayon))
+				return
 			var/in_paper = params["text"]
+			if(!istext(in_paper))
+				return
 			var/paper_len = length(in_paper)
 			field_counter = params["field_counter"] ? text2num(params["field_counter"]) : field_counter
 

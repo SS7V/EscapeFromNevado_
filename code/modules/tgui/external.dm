@@ -75,10 +75,10 @@
  */
 /datum/proc/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	SHOULD_CALL_PARENT(TRUE)
-	SEND_SIGNAL(src, COMSIG_UI_ACT, usr, action)
 	// If UI is not interactive or usr calling Topic is not the UI user, bail.
-	if(!ui || ui.status != UI_INTERACTIVE)
+	if(!ui || usr != ui.user || ui.status != UI_INTERACTIVE)
 		return TRUE
+	SEND_SIGNAL(src, COMSIG_UI_ACT, usr, action)
 
 /**
  * public

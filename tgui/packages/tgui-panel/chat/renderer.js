@@ -11,6 +11,7 @@ import { COMBINE_MAX_MESSAGES, COMBINE_MAX_TIME_WINDOW, IMAGE_RETRY_DELAY, IMAGE
 import { render } from 'inferno';
 import { canPageAcceptType, createMessage, isSameMessage } from './model';
 import { highlightNode, linkifyNode } from './replaceInTextNode';
+import { renderChatHtml } from './sanitize';
 import { Tooltip } from "../../tgui/components";
 
 const logger = createLogger('chatRenderer');
@@ -254,6 +255,8 @@ class ChatRenderer {
         !message.type.startsWith(MESSAGE_TYPE_INTERNAL)
         // Text payload must fully match
         && isSameMessage(message, predicate)
+        // Restored HTML has its links removed.
+        && !!message.fromStorage === !!predicate.fromStorage
         // Must land within the specified time window
         && now < message.createdAt + COMBINE_MAX_TIME_WINDOW
       );
@@ -319,7 +322,7 @@ class ChatRenderer {
         }
         // Payload is HTML
         else if (message.html) {
-          node.innerHTML = message.html;
+          renderChatHtml(node, message.html, message.fromStorage);
         }
         else {
           logger.error('Error: message is missing text payload', message);
@@ -329,14 +332,18 @@ class ChatRenderer {
         for (let i = 0; i < nodes.length; i++) {
           const childNode = nodes[i];
           const targetName = childNode.getAttribute("data-component");
+          if (!Object.prototype.hasOwnProperty.call(
+            TGUI_CHAT_COMPONENTS, targetName)) {
+            continue;
+          }
           // Let's pull out the attibute info we need
-          let outputProps = {};
-          for (let j = 0; j < childNode.attributes.length; j++) {
-            const attribute = childNode.attributes[j];
-
-            let working_value = attribute.nodeValue;
-            // We can't do the "if it has no value it's truthy" trick
-            // Because getAttribute returns "", not null. Hate IE
+          const outputProps = {};
+          for (const attr of Object.keys(TGUI_CHAT_ATTRIBUTES_TO_PROPS)) {
+            const name = 'data-' + attr;
+            if (!childNode.hasAttribute(name)) {
+              continue;
+            }
+            let working_value = childNode.getAttribute(name);
             if (working_value === "$true") {
               working_value = true;
             }
@@ -350,10 +357,7 @@ class ChatRenderer {
               }
             }
 
-            let canon_name = attribute.nodeName.replace("data-", "");
-            // html attributes don't support upper case chars, so we need to map
-            canon_name = TGUI_CHAT_ATTRIBUTES_TO_PROPS[canon_name];
-            outputProps[canon_name] = working_value;
+            outputProps[TGUI_CHAT_ATTRIBUTES_TO_PROPS[attr]] = working_value;
           }
           const oldHtml = { __html: childNode.innerHTML };
           while (childNode.firstChild) {

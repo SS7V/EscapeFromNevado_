@@ -200,15 +200,21 @@
 
 /client/proc/SDQL2_query(query_text as message)
 	set category = "Debug"
-	if(!check_rights(R_DEBUG))  //Shouldn't happen... but just to be safe.
+	if(usr?.client != src || !check_rights(R_DEBUG))
 		message_admins(span_danger("ERROR: Non-admin [key_name(usr)] attempted to execute a SDQL query!"))
 		log_admin("Non-admin [key_name(usr)] attempted to execute a SDQL query!")
+		return FALSE
+	if(!length(query_text) || !confirm_sdql2_execution(query_text))
 		return FALSE
 	var/list/results = world.SDQL2_query(query_text, key_name_admin(usr), "[key_name(usr)]")
 	if(length(results) == 3)
 		for(var/I in 1 to 3)
 			to_chat(usr, results[I], confidential = TRUE)
 	SSblackbox.record_feedback("nested tally", "SDQL query", 1, list(ckey, query_text))
+
+/client/proc/confirm_sdql2_execution(query_text)
+	var/choice = input(src, "Run this SDQL2 query?\n\n[query_text]", "Confirm SDQL2 query", "Cancel") as null|anything in list("Cancel", "Run")
+	return choice == "Run" && usr?.client == src && check_rights(R_DEBUG)
 
 /world/proc/SDQL2_query(query_text, log_entry1, log_entry2, silent = FALSE)
 	var/query_log = "executed SDQL query(s): \"[query_text]\"."
@@ -455,12 +461,15 @@ GLOBAL_DATUM_INIT(sdql2_vv_statobj, /obj/effect/statclick/sdql2_vv_all, new(null
 	state = SDQL2_STATE_HALTING
 
 /datum/sdql2_query/proc/admin_run(mob/user = usr)
-	if(SDQL2_IS_RUNNING)
+	if(SDQL2_IS_RUNNING || user != usr || !check_rights(R_DEBUG))
+		return
+	var/client/requester = user.client
+	if(!requester?.confirm_sdql2_execution(get_query_text()) || QDELETED(src) || SDQL2_IS_RUNNING)
 		return
 	var/msg = "[key_name(user)] has (re)started query #[id]"
 	message_admins(msg)
 	log_admin(msg)
-	show_next_to_key = user.ckey
+	show_next_to_key = requester.ckey
 	ARun()
 
 /datum/sdql2_query/proc/admin_del(user = usr)

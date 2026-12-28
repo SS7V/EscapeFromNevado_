@@ -8,14 +8,14 @@
  * @license MIT
  */
 
-import { classes } from 'common/react';
+import { classes, pureComponentHooks } from 'common/react';
 import { Component } from 'inferno';
 import marked from 'marked';
 import { useBackend } from '../backend';
 import { Box, Flex, Tabs, TextArea } from '../components';
 import { Window } from '../layouts';
 import { clamp } from 'common/math';
-import { sanitizeText } from '../sanitize';
+import { escapeHtml, sanitizePaperHtml, sanitizeText } from '../sanitize';
 const MAX_PAPER_LENGTH = 5000; // Question, should we send this with ui_data?
 
 // Hacky, yes, works?...yes
@@ -46,7 +46,7 @@ const createIDHeader = index => {
 // we will then output a TEXT input for it that hopefully covers
 // the exact amount of spaces
 const field_regex = /\[(_+)\]/g;
-const field_tag_regex = /\[<input\s+(?!disabled)(.*?)\s+id="(?<id>paperfield_\d+)"(.*?)\/>\]/gm;
+const field_tag_regex = /\[<input\s[^>]*\sid="(?<id>paperfield_\d+)"[^>]*>\]/gm;
 const sign_regex = /%s(?:ign)?(?=\\s|$)?/igm;
 
 const createInputField = (length, width, font,
@@ -79,7 +79,7 @@ const createFields = (txt, font, fontsize, color, counter) => {
 
 const signDocument = (txt, color, user) => {
   return txt.replace(sign_regex, () => {
-    return setFontinText(user, "Times New Roman", color, true);
+    return setFontinText(escapeHtml(user), "Times New Roman", color, true);
   });
 };
 
@@ -134,6 +134,9 @@ const checkAllFields = (txt, font, color, user_name, bold=false) => {
     const id = matches.groups.id;
     if (id) {
       const dom = document.getElementById(id);
+      if (dom?.disabled) {
+        continue;
+      }
       // make sure we got data, and kill any html that might
       // be in it
       const dom_text = dom && dom.value ? dom.value : "";
@@ -207,12 +210,6 @@ const Stamp = (props, context) => {
 };
 
 
-const setInputReadonly = (text, readonly) => {
-  return readonly
-    ? text.replace(/<input\s[^d]/g, '<input disabled ')
-    : text.replace(/<input\sdisabled\s/g, '<input ');
-};
-
 // got to make this a full component if we
 // want to control updates
 const PaperSheetView = (props, context) => {
@@ -225,7 +222,7 @@ const PaperSheetView = (props, context) => {
   const stamp_list = stamps;
   const text_html = {
     __html: '<span class="paper-text">'
-      + setInputReadonly(value, readOnly)
+      + sanitizePaperHtml(value, readOnly)
       + '</span>',
   };
   return (
@@ -248,6 +245,7 @@ const PaperSheetView = (props, context) => {
     </Box>
   );
 };
+PaperSheetView.defaultHooks = pureComponentHooks;
 
 // again, need the states for dragging and such
 class PaperSheetStamper extends Component {
@@ -268,11 +266,9 @@ class PaperSheetStamper extends Component {
     };
     this.handleMouseClick = e => {
       if (e.pageY <= 30) { return; }
-      const { act, data } = useBackend(this.context);
+      const { act } = useBackend(this.context);
       const stamp_obj = {
         x: this.state.x, y: this.state.y, r: this.state.rotate,
-        stamp_class: this.props.stamp_class,
-        stamp_icon_state: data.stamp_icon_state,
       };
       act("stamp", stamp_obj);
     };

@@ -26,7 +26,8 @@
 	var/require_comms_key = FALSE
 
 /datum/world_topic/proc/TryRun(list/input)
-	key_valid = config && (CONFIG_GET(string/comms_key) == input["key"])
+	var/configured_key = config ? CONFIG_GET(string/comms_key) : null
+	key_valid = length(configured_key) && configured_key == input["key"]
 	input -= "key"
 	if(require_comms_key && !key_valid)
 		. = "Bad Key"
@@ -75,7 +76,7 @@
 		if(PRcounts[id] > PR_ANNOUNCEMENTS_PER_ROUND)
 			return
 
-	var/final_composed = span_announce("PR: [input[keyword]]")
+	var/final_composed = span_announce("PR: [html_encode(input[keyword])]")
 	for(var/client/C in GLOB.clients)
 		C.AnnouncePR(final_composed)
 
@@ -84,7 +85,9 @@
 	require_comms_key = TRUE
 
 /datum/world_topic/ahelp_relay/Run(list/input)
-	relay_msg_admins(span_adminnotice("<b><font color=red>HELP: </font> [input["source"]] [input["message_sender"]]: [input["message"]]</b>"))
+	// Older peers can send a message the ticket code has already HTML-encoded.
+	var/message = html_encode(html_decode(input["message"]))
+	relay_msg_admins(span_adminnotice("<b><font color=red>HELP: </font> [html_encode(input["source"])] [html_encode(input["message_sender"])]: [message]</b>"))
 
 /datum/world_topic/comms_console
 	keyword = "Comms_Console"
@@ -110,7 +113,7 @@
 	to_chat(
 		GLOB.admins,
 		span_adminnotice( \
-			"<b color='orange'>CROSS-SECTOR MESSAGE (INCOMING):</b> [input["sender_ckey"]] (from [input["source"]]) is about to send \
+			"<b color='orange'>CROSS-SECTOR MESSAGE (INCOMING):</b> [html_encode(input["sender_ckey"])] (from [html_encode(input["source"])]) is about to send \
 			the following message (will autoapprove in [DisplayTimeText(CROSS_SECTOR_CANCEL_TIME)]): \
 			<b><a href='?src=[REF(src)];reject_cross_comms_message=[timer_id]'>REJECT</a></b><br> \
 			[html_encode(input["message"])]" \
@@ -148,7 +151,7 @@
 	LAZYREMOVE(timers, timer_id)
 
 	minor_announce(input["message"], "Incoming message from [input["message_sender"]]")
-	message_admins("Receiving a message from [input["sender_ckey"]] at [input["source"]]")
+	message_admins("Receiving a message from [html_encode(input["sender_ckey"])] at [html_encode(input["source"])]")
 	for(var/obj/machinery/computer/communications/communications_console in GLOB.machines)
 		communications_console.override_cooldown()
 

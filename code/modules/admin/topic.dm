@@ -446,6 +446,8 @@
 		browse_messages(target_ckey = target, agegate = agegate)
 
 	else if(href_list["showmessageckeylinkless"])
+		if(!check_rights(R_ADMIN))
+			return
 		var/target = href_list["showmessageckeylinkless"]
 		browse_messages(target_ckey = target, linkless = 1)
 
@@ -463,7 +465,7 @@
 			var/edit_log = query_get_message_edits.item[1]
 			if(!QDELETED(usr))
 				var/datum/browser/browser = new(usr, "Note edits", "Note edits")
-				browser.set_content(jointext(edit_log, ""))
+				browser.set_content(format_admin_note_history(edit_log))
 				browser.open()
 		qdel(query_get_message_edits)
 

@@ -50,7 +50,7 @@
 	if(!params)
 		return "Insufficient parameters"
 	log_admin("Chat Name Check: [sender.friendly_name] on [params]")
-	message_admins("Name checking [params] from [sender.friendly_name]")
+	message_admins("Name checking [html_encode(params)] from [html_encode(sender.friendly_name)]")
 	return keywords_lookup(params, 1)
 
 /datum/tgs_chat_command/adminwho

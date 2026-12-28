@@ -368,6 +368,16 @@
 		browse_messages(target_ckey = ckey(target_key), agegate = TRUE)
 	qdel(query_find_message_secret)
 
+/// Formats note text for an HTML text node while keeping its line breaks.
+/proc/encode_admin_note_text(text)
+	return replacetext(html_encode(text), "\n", "<br>")
+
+/// Keeps the fixed separators used by old edit records after escaping all text.
+/proc/format_admin_note_history(text)
+	var/escaped_text = encode_admin_note_text(text)
+	escaped_text = replacetextEx(escaped_text, "&lt;br&gt;", "<br>")
+	return replacetextEx(escaped_text, "&lt;hr&gt;", "<hr>")
+
 /proc/browse_messages(type, target_ckey, index, linkless = FALSE, filter, agegate = FALSE)
 	if(!SSdbcore.Connect())
 		to_chat(usr, span_danger("Failed to establish database connection."), confidential = TRUE)
@@ -381,7 +391,7 @@
 	navbar += "<br><form method='GET' name='search' action='?'>\
 	<input type='hidden' name='_src_' value='holder'>\
 	[HrefTokenFormField()]\
-	<input type='text' name='searchmessages' value='[index]'>\
+	<input type='text' name='searchmessages' value=\"[html_encode("[index]")]\">\
 	<input type='submit' value='Search'></form>"
 	if(!linkless)
 		output = navbar
@@ -434,8 +444,8 @@
 			var/round_id = query_get_type_messages.item[11]
 			output += "<b>"
 			if(type == "watchlist entry")
-				output += "[t_key] | "
-			output += "[timestamp] | [server] | Round [round_id] | [admin_key]"
+				output += "[html_encode(t_key)] | "
+			output += "[timestamp] | [html_encode(server)] | Round [round_id] | [html_encode(admin_key)]"
 			if(type == "watchlist entry")
 				output += " | [get_exp_format(text2num(playtime))] Living Playtime"
 			if(expire_timestamp)
@@ -445,10 +455,11 @@
 			output += " <a href='?_src_=holder;[HrefToken()];deletemessageempty=[id]'>Delete</a>"
 			output += " <a href='?_src_=holder;[HrefToken()];editmessageempty=[id]'>Edit</a>"
 			if(editor_key)
-				output += " <font size='2'>Last edit by [editor_key] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
-			output += "<br>[text]<hr style='background:#000000; border:0; height:1px'>"
+				output += " <font size='2'>Last edit by [html_encode(editor_key)] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
+			output += "<br>[encode_admin_note_text(text)]<hr style='background:#000000; border:0; height:1px'>"
 		qdel(query_get_type_messages)
 	if(target_ckey)
+		var/target_ckey_param = url_encode(target_ckey)
 		var/target_key
 		var/datum/db_query/query_get_messages = SSdbcore.NewQuery({"
 			SELECT
@@ -512,16 +523,16 @@
 						skipped = TRUE
 					alphatext = "filter: alpha(opacity=[alpha]); opacity: [alpha/100];"
 			var/list/data = list("<div style='margin:0px;[alphatext]'><p class='severity'>")
-			if(severity)
+			if(severity in list("high", "medium", "minor", "none"))
 				data += "<img src='[SSassets.transport.get_asset_url("[severity]_button.png")]' height='24' width='24'></img> "
-			data += "<b>[timestamp] | [server] | Round [round_id] | [admin_key][secret ? " | <i>- Secret</i>" : ""] | [get_exp_format(text2num(playtime))] Living Playtime"
+			data += "<b>[timestamp] | [html_encode(server)] | Round [round_id] | [html_encode(admin_key)][secret ? " | <i>- Secret</i>" : ""] | [get_exp_format(text2num(playtime))] Living Playtime"
 			if(expire_timestamp)
 				data += " | Expires [expire_timestamp]"
 			data += "</b></p><center>"
 			if(!linkless)
 				if(type == "note")
 					if(severity)
-						data += "<a href='?_src_=holder;[HrefToken()];editmessageseverity=[id]'>[severity=="none" ? "No" : "[capitalize(severity)]"] Severity</a>"
+						data += "<a href='?_src_=holder;[HrefToken()];editmessageseverity=[id]'>[severity=="none" ? "No" : html_encode(capitalize(severity))] Severity</a>"
 					else
 						data += "<a href='?_src_=holder;[HrefToken()];editmessageseverity=[id]'>N/A Severity</a>"
 				data += " <a href='?_src_=holder;[HrefToken()];editmessageexpiry=[id]'>Change Expiry Time</a>"
@@ -535,9 +546,9 @@
 				else
 					data += " <a href='?_src_=holder;[HrefToken()];editmessage=[id]'>Edit</a>"
 				if(editor_key)
-					data += " <font size='2'>Last edit by [editor_key] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
+					data += " <font size='2'>Last edit by [html_encode(editor_key)] <a href='?_src_=holder;[HrefToken()];messageedits=[id]'>(Click here to see edit log)</a></font>"
 			data += "</div></center>"
-			data += "<p style='[alphatext]'>[text]</p><hr style='background:#000000; border:0; height:1px; [alphatext]'>"
+			data += "<p style='[alphatext]'>[encode_admin_note_text(text)]</p><hr style='background:#000000; border:0; height:1px; [alphatext]'>"
 			switch(type)
 				if("message")
 					messagedata += data
@@ -558,14 +569,15 @@
 			if(query_get_message_key.NextRow())
 				target_key = query_get_message_key.item[1]
 			qdel(query_get_message_key)
-		output += "<h2><center>[target_key]</center></h2><center>"
+		output += "<h2><center>[html_encode(target_key)]</center></h2><center>"
 		if(!linkless)
-			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_key]'>Add note</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_key]'>Add message</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_key]'>Add to watchlist</a>"
-			output += " <a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Refresh page</a></center>"
+			var/target_key_param = url_encode(target_key)
+			output += "<a href='?_src_=holder;[HrefToken()];addnote=[target_key_param]'>Add note</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addmessage=[target_key_param]'>Add message</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];addwatch=[target_key_param]'>Add to watchlist</a>"
+			output += " <a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey_param]'>Refresh page</a></center>"
 		else
-			output += " <a href='?_src_=holder;[HrefToken()];showmessageckeylinkless=[target_ckey]'>Refresh page</a></center>"
+			output += " <a href='?_src_=holder;[HrefToken()];showmessageckeylinkless=[target_ckey_param]'>Refresh page</a></center>"
 		output += ruler
 		if(messagedata)
 			output += "<h2>Messages</h2>"
@@ -579,11 +591,11 @@
 			if(!linkless)
 				if (agegate)
 					if (skipped) //the first skipped message is still shown so that we can put this link over it.
-						output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey];showall=1' style='position: relative; top: -3em;'>Show [skipped] hidden messages</a></center>"
+						output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey_param];showall=1' style='position: relative; top: -3em;'>Show [skipped] hidden messages</a></center>"
 					else
-						output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey];showall=1'>Show All</a></center>"
+						output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey_param];showall=1'>Show All</a></center>"
 				else
-					output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey]'>Hide Old</a></center>"
+					output += "<center><a href='?_src_=holder;[HrefToken()];showmessageckey=[target_ckey_param]'>Hide Old</a></center>"
 	if(index)
 		var/search
 		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Add message</a><a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Add watchlist entry</a><a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Add note</a></center>"
@@ -616,7 +628,7 @@
 			var/index_key = query_list_messages.item[2]
 			if(!index_key)
 				index_key = index_ckey
-			output += "<a href='?_src_=holder;[HrefToken()];showmessageckey=[index_ckey]'>[index_key]</a><br>"
+			output += "<a href='?_src_=holder;[HrefToken()];showmessageckey=[url_encode(index_ckey)]'>[html_encode(index_key)]</a><br>"
 		qdel(query_list_messages)
 	else if(!type && !target_ckey && !index)
 		output += "<center><a href='?_src_=holder;[HrefToken()];addmessageempty=1'>Add message</a><a href='?_src_=holder;[HrefToken()];addwatchempty=1'>Add watchlist entry</a><a href='?_src_=holder;[HrefToken()];addnoteempty=1'>Add note</a></center>"
@@ -666,8 +678,8 @@
 		var/editor_key = query_get_message_output.item[5]
 		switch(type)
 			if("message")
-				output += "<font color='red' size='3'><b>Admin message left by [span_prefix("[admin_key]")] on [timestamp]</b></font>"
-				output += "<br><font color='red'>[text]</font><br>"
+				output += "<font color='red' size='3'><b>Admin message left by [span_prefix(html_encode(admin_key))] on [timestamp]</b></font>"
+				output += "<br><font color='red'>[encode_admin_note_text(text)]</font><br>"
 				var/datum/db_query/query_message_read = SSdbcore.NewQuery(
 					"UPDATE [format_table_name("messages")] SET type = 'message sent' WHERE id = :id",
 					list("id" = message_id)
@@ -678,16 +690,16 @@
 					return
 				qdel(query_message_read)
 			if("note")
-				output += "<font color='red' size='3'><b>Note left by [span_prefix("[admin_key]")] on [timestamp]</b></font>"
-				output += "<br><font color='red'>[text]</font><br>"
+				output += "<font color='red' size='3'><b>Note left by [span_prefix(html_encode(admin_key))] on [timestamp]</b></font>"
+				output += "<br><font color='red'>[encode_admin_note_text(text)]</font><br>"
 			if("watchlist entry")
-				message_admins("<font color='red'><B>Notice: </B></font><font color='blue'>[key_name_admin(target_ckey)] has been on the watchlist since [timestamp] and has just connected - Reason: [text]</font>")
+				message_admins("<font color='red'><B>Notice: </B></font><font color='blue'>[key_name_admin(target_ckey)] has been on the watchlist since [timestamp] and has just connected - Reason: [encode_admin_note_text(text)]</font>")
 				send2tgs_adminless_only("Watchlist", "[key_name(target_ckey)] is on the watchlist and has just connected - Reason: [text]")
 			if("memo")
-				output += "[span_memo("Memo by <span class='prefix'>[admin_key]")] on [timestamp]"
+				output += "[span_memo("Memo by <span class='prefix'>[html_encode(admin_key)]")] on [timestamp]"
 				if(editor_key)
-					output += "<br>[span_memoedit("Last edit by [editor_key] <A href='?_src_=holder;[HrefToken()];messageedits=[message_id]'>(Click here to see edit log)</A>")]"
-				output += "<br>[text]</span><br>"
+					output += "<br>[span_memoedit("Last edit by [html_encode(editor_key)] <A href='?_src_=holder;[HrefToken()];messageedits=[message_id]'>(Click here to see edit log)</A>")]"
+				output += "<br>[encode_admin_note_text(text)]</span><br>"
 	qdel(query_get_message_output)
 	return output
 

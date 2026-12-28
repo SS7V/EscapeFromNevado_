@@ -326,7 +326,8 @@
 
 	var/datum/admin_help/ticket = C ? C.current_ticket : GLOB.ahelp_tickets.CKey2ActiveTicket(target)
 	var/compliant_msg = trim(lowertext(msg))
-	var/tgs_tagged = "[sender](TGS/External)"
+	var/safe_sender = html_encode(sender)
+	var/tgs_tagged = "[safe_sender](TGS/External)"
 	var/list/splits = splittext(compliant_msg, " ")
 	if(splits.len && splits[1] == "ticket")
 		if(splits.len < 2)
@@ -393,7 +394,7 @@
 	if(!msg)
 		return "Error: No message"
 
-	message_admins("External message from [sender] to [key_name_admin(C)] : [msg]")
+	message_admins("External message from [safe_sender] to [key_name_admin(C)] : [msg]")
 	log_admin_private("External PM: [sender] -> [key_name(C)] : [msg]")
 	msg = emoji_parse(msg)
 

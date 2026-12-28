@@ -192,7 +192,9 @@ GLOBAL_VAR(restart_counter)
 			break
 
 	if((!handler || initial(handler.log)) && config && CONFIG_GET(flag/log_world_topic))
-		log_topic("\"[T]\", from:[addr], master:[master], key:[key]")
+		var/list/log_input = input.Copy()
+		log_input -= "key"
+		log_topic("\"[list2params(log_input)]\", from:[addr], master:[master]")
 
 	if(!handler)
 		return
@@ -210,7 +212,7 @@ GLOBAL_VAR(restart_counter)
 		if(PRcounts[id] > PR_ANNOUNCEMENTS_PER_ROUND)
 			return
 
-	var/final_composed = span_announce("PR: [announcement]")
+	var/final_composed = span_announce("PR: [html_encode(announcement)]")
 	for(var/client/C in GLOB.clients)
 		C.AnnouncePR(final_composed)
 

@@ -297,6 +297,8 @@
 			window = window,
 			src_object = src_object)
 		process_status()
+		if(usr != user || status != UI_INTERACTIVE)
+			return FALSE
 		if(src_object.ui_act(act_type, payload, src, state))
 			SStgui.update_uis(src_object)
 		return FALSE
@@ -313,7 +315,8 @@
 			if(href_list["fatal"])
 				close(can_be_suspended = FALSE)
 		if("setSharedState")
-			if(status != UI_INTERACTIVE)
+			process_status()
+			if(usr != user || status != UI_INTERACTIVE)
 				return
 			LAZYINITLIST(src_object.tgui_shared_states)
 			src_object.tgui_shared_states[href_list["key"]] = href_list["value"]

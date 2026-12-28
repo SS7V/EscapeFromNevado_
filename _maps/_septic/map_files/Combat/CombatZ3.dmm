@@ -221,7 +221,7 @@
 "kJ" = (/obj/item/clothing/mask/cigarette/pipe{name = "crack pipe"},/turf/open/floor/iron/dark/textured,/area/maintenance/liminal/purple)
 "kO" = (/obj/effect/turf_decal/stripes/line{color = "#800080"},/turf/open/floor/iron/dark/side,/area/maintenance/liminal/purple)
 "kQ" = (/obj/effect/turf_decal/tile/yellow/half{dir = 4},/obj/item/flashlight/flare,/turf/open/floor/iron,/area/maintenance/liminal/tensity)
-"kT" = (/obj/machinery/door/poddoor/shutters{armor = s; id = "trap"},/obj/machinery/door/firedoor/heavy,/obj/effect/turf_decal/caution/stand_clear,/turf/open/floor/plating,/area/maintenance/liminal/boltduel/mechanism)
+"kT" = (/obj/machinery/door/poddoor/shutters{id = "trap"},/obj/machinery/door/firedoor/heavy,/obj/effect/turf_decal/caution/stand_clear,/turf/open/floor/plating,/area/maintenance/liminal/boltduel/mechanism)
 "kU" = (/obj/structure/railing{dir = 4},/obj/structure/railing{dir = 8},/obj/structure/lattice,/turf/open/floor/plating,/area/maintenance/liminal/observitory)
 "kW" = (/obj/structure/table/reinforced/plasmarglass,/obj/item/paper_bin/construction,/obj/item/pen/charcoal,/obj/structure/lattice,/obj/machinery/cache/goated_with_the_sauce/north,/turf/open/floor/plating,/area/maintenance/liminal/purple)
 "kY" = (/obj/item/gun/ballistic/automatic/pistol/combatmaster,/turf/open/floor/iron/dark,/area/maintenance/liminal/purple)

@@ -44,7 +44,6 @@
 	results = list(/datum/reagent/medicine/c2/tirimol = 3)
 	required_reagents = list(/datum/reagent/benzene = 2, \
 							/datum/reagent/nitrous_oxide = 1)
-	required_catalysts = null
 	mix_message = "The mixture turns into a tired, reddish pink liquid."
 	required_temp = 350
 	optimal_temp = 350
@@ -59,7 +58,6 @@
 	required_reagents = list(/datum/reagent/toxin/cyanide = 1, \
 							/datum/reagent/iron = 1, \
 							/datum/reagent/toxin/acid = 1)
-	required_catalysts = null
 	mix_message = "The mixture solidies into a deep dark blue pigment."
 	is_cold_recipe = FALSE
 	required_temp = T20C

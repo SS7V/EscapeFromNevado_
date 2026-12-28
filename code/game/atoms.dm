@@ -256,7 +256,7 @@
 		else if (!armor)
 			armor = getArmor()
 		else if (!istype(armor, /datum/armor))
-			stack_trace("Invalid type [armor.type] found in .armor during /atom Initialize()")
+			stack_trace("Invalid type [istype(armor, /datum) ? armor.type : armor] found in .armor during /atom Initialize()")
 		atom_integrity = max_integrity
 
 	// apply materials properly from the default custom_materials value

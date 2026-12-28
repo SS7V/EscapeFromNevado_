@@ -32,7 +32,7 @@
 			setup_trait(trait_typepath)
 			continue
 
-		if(initial(trait_typepath.trait_flags) & STATION_TRAIT_ABSTRACT|STATION_TRAIT_DISABLED)
+		if(initial(trait_typepath.trait_flags) & (STATION_TRAIT_ABSTRACT|STATION_TRAIT_DISABLED))
 			continue //Dont add abstract ones to it
 		selectable_traits_by_types[initial(trait_typepath.trait_type)][trait_typepath] = initial(trait_typepath.weight)
 

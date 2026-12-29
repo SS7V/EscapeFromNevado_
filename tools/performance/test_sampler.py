@@ -1,9 +1,11 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
 from sampler import (
     aggregate_samples,
+    find_presentmon,
     normalize_windows_sample,
     parse_presentmon_csv,
     resolve_render_features,
@@ -211,6 +213,25 @@ class ParsePresentmonCsvTests(unittest.TestCase):
             "game.exe,1,0.1,,1\n"
         )
         self.assertIsNone(parse_presentmon_csv(path))
+
+
+class FindPresentmonTests(unittest.TestCase):
+    def test_relative_explicit_path_is_resolved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp).resolve()
+            (directory / "PresentMon.exe").write_bytes(b"")
+            previous = os.getcwd()
+            os.chdir(directory)
+            try:
+                found = find_presentmon("PresentMon.exe")
+            finally:
+                os.chdir(previous)
+            self.assertEqual(found, directory / "PresentMon.exe")
+            self.assertTrue(found.is_absolute())
+
+    def test_missing_explicit_path_raises(self):
+        with self.assertRaises(FileNotFoundError):
+            find_presentmon("does-not-exist-12345.exe")
 
 
 if __name__ == "__main__":

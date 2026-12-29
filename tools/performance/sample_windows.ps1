@@ -13,10 +13,8 @@ if ($TargetsJson) {
     }
 }
 
-$epoch = [DateTime]'1970-01-01T00:00:00Z'
-
 while ($true) {
-    $wallMs = [long](([DateTime]::UtcNow - $epoch).TotalMilliseconds)
+    $wallMs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
     $targetRows = [ordered]@{}
     $gpuRows = [ordered]@{}
 

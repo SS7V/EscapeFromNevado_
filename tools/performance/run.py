@@ -211,7 +211,16 @@ def monitor_scene(
                 on_marker = None
         if metrics_file.exists():
             end_mono = time.monotonic()
-            process.wait(timeout=max(0.0, deadline - end_mono))
+            try:
+                process.wait(timeout=max(0.0, deadline - end_mono))
+            except subprocess.TimeoutExpired:
+                print(
+                    "Warning: server did not exit after writing metrics; "
+                    "collecting results and stopping it.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                return start_mono, end_mono, None
             return start_mono, end_mono, process.returncode
         if process.poll() is not None:
             raise RuntimeError(

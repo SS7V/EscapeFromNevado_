@@ -530,6 +530,6 @@ def find_presentmon(explicit: str | None) -> Path | None:
         path = Path(explicit)
         if not path.exists():
             raise FileNotFoundError(explicit)
-        return path
+        return path.resolve()
     found = shutil.which("presentmon") or shutil.which("PresentMon.exe")
-    return Path(found) if found else None
+    return Path(found).resolve() if found else None

@@ -20,6 +20,10 @@ SUBSYSTEM_DEF(liquids)
 	var/list/singleton_immutables = list()
 
 	var/run_type = SSLIQUIDS_RUN_TYPE_TURFS
+	/// Snapshot for the current phase; callbacks may change the live lists.
+	var/list/phase_queue
+	/// Next snapshot entry, including when a pause follows the last entry.
+	var/phase_index = 1
 
 /datum/controller/subsystem/liquids/proc/get_immutable(type)
 	if(!singleton_immutables[type])
@@ -33,61 +37,79 @@ SUBSYSTEM_DEF(liquids)
 
 /datum/controller/subsystem/liquids/fire(resumed = FALSE)
 	if(run_type == SSLIQUIDS_RUN_TYPE_TURFS)
-		if(!length(currentrun_active_turfs) && length(active_turfs))
+		if(isnull(phase_queue))
 			currentrun_active_turfs = active_turfs.Copy()
-		for(var/turf in currentrun_active_turfs)
+			phase_queue = currentrun_active_turfs
+		while(phase_index <= phase_queue.len)
+			var/turf/processing = phase_queue[phase_index++]
+			if(processing && active_turfs[processing])
+				processing.process_liquid_cell()
 			if(MC_TICK_CHECK)
 				return
-			var/turf/processing = turf
-			processing.process_liquid_cell()
-			currentrun_active_turfs -= processing //work off of index later
-		if(!currentrun_active_turfs.len)
-			run_type = SSLIQUIDS_RUN_TYPE_GROUPS
+		currentrun_active_turfs.Cut()
+		finish_phase(SSLIQUIDS_RUN_TYPE_GROUPS)
+
 	if(run_type == SSLIQUIDS_RUN_TYPE_GROUPS)
-		var/datum/liquids_group/liquids_group //faster declaration
-		for(var/group in active_groups)
-			liquids_group = group
-			if(liquids_group.dirty)
-				liquids_group.share()
-				liquids_group.dirty = FALSE
-			else if(!liquids_group.amount_of_active_turfs)
-				liquids_group.decay_counter++
-				if(liquids_group.decay_counter >= LIQUIDS_GROUP_DECAY_TIME)
-					//Perhaps check if any turfs in here can spread before removing it? It's not unlikely they would
-					liquids_group.break_group()
+		if(isnull(phase_queue))
+			phase_queue = active_groups.Copy()
+		while(phase_index <= phase_queue.len)
+			var/datum/liquids_group/liquids_group = phase_queue[phase_index++]
+			if(!QDELETED(liquids_group))
+				if(liquids_group.dirty)
+					liquids_group.share()
+					liquids_group.dirty = FALSE
+				else if(!liquids_group.amount_of_active_turfs)
+					liquids_group.decay_counter++
+					if(liquids_group.decay_counter >= LIQUIDS_GROUP_DECAY_TIME)
+						//Perhaps check if any turfs in here can spread before removing it? It's not unlikely they would
+						liquids_group.break_group()
 			if(MC_TICK_CHECK)
-				break
-		run_type = SSLIQUIDS_RUN_TYPE_IMMUTABLES
+				return
+		finish_phase(SSLIQUIDS_RUN_TYPE_IMMUTABLES)
+
 	if(run_type == SSLIQUIDS_RUN_TYPE_IMMUTABLES)
-		var/turf/processing //faster declaration
-		for(var/turf in active_immutables)
-			processing = turf
-			processing.process_immutable_liquid()
-		run_type = SSLIQUIDS_RUN_TYPE_EVAPORATION
+		if(isnull(phase_queue))
+			phase_queue = active_immutables.Copy()
+		while(phase_index <= phase_queue.len)
+			var/turf/processing = phase_queue[phase_index++]
+			if(processing)
+				processing.process_immutable_liquid()
+			if(MC_TICK_CHECK)
+				return
+		finish_phase(SSLIQUIDS_RUN_TYPE_EVAPORATION)
 
 	if(run_type == SSLIQUIDS_RUN_TYPE_EVAPORATION)
-		evaporation_counter++
-		if(evaporation_counter >= REQUIRED_EVAPORATION_PROCESSES)
-			for(var/turf in evaporation_queue)
-				var/turf/evaporating = turf
-				if(prob(EVAPORATION_CHANCE))
-					evaporating.liquids.process_evaporation()
-				if(MC_TICK_CHECK)
-					break
-			evaporation_counter = 0
-		run_type = SSLIQUIDS_RUN_TYPE_FIRE
+		if(isnull(phase_queue))
+			evaporation_counter++
+			if(evaporation_counter >= REQUIRED_EVAPORATION_PROCESSES)
+				phase_queue = evaporation_queue.Copy()
+				evaporation_counter = 0
+		while(phase_index <= length(phase_queue))
+			var/turf/evaporating = phase_queue[phase_index++]
+			if(evaporating?.liquids && prob(EVAPORATION_CHANCE))
+				evaporating.liquids.process_evaporation()
+			if(MC_TICK_CHECK)
+				return
+		finish_phase(SSLIQUIDS_RUN_TYPE_FIRE)
 
 	if(run_type == SSLIQUIDS_RUN_TYPE_FIRE)
-		fire_counter++
-		if(fire_counter >= REQUIRED_FIRE_PROCESSES)
-			var/turf/processing //faster declaration
-			for(var/turf in processing_fire)
-				processing = turf
+		if(isnull(phase_queue))
+			fire_counter++
+			if(fire_counter >= REQUIRED_FIRE_PROCESSES)
+				phase_queue = processing_fire.Copy()
+				fire_counter = 0
+		while(phase_index <= length(phase_queue))
+			var/turf/processing = phase_queue[phase_index++]
+			if(processing?.liquids)
 				processing.liquids.process_fire()
-				if(MC_TICK_CHECK)
-					break
-			fire_counter = 0
-		run_type = SSLIQUIDS_RUN_TYPE_TURFS
+			if(MC_TICK_CHECK)
+				return
+		finish_phase(SSLIQUIDS_RUN_TYPE_TURFS)
+
+/datum/controller/subsystem/liquids/proc/finish_phase(next_phase)
+	phase_queue = null
+	phase_index = 1
+	run_type = next_phase
 
 /datum/controller/subsystem/liquids/proc/add_active_turf(turf/added_turf)
 	if(!active_turfs[added_turf])

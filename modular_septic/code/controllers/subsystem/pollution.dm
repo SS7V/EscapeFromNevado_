@@ -32,28 +32,29 @@ SUBSYSTEM_DEF(pollution)
 	return ..()
 
 /datum/controller/subsystem/pollution/fire(resumed = FALSE)
-	var/list/current_run_cache = current_run
 	if(pollution_task == POLLUTION_TASK_PROCESS)
-		if(!current_run_cache.len)
-			current_run_cache = active_pollution.Copy()
+		if(!resumed)
+			current_run = active_pollution.Copy()
 			processed_this_run.Cut()
-		while(current_run_cache.len)
-			var/datum/pollution/pollution = current_run_cache[current_run_cache.len]
-			current_run_cache.len--
-			processed_this_run[pollution] = TRUE
-			pollution.process_cell()
+		while(current_run.len)
+			var/datum/pollution/pollution = current_run[current_run.len]
+			current_run.len--
+			if(!QDELETED(pollution))
+				processed_this_run[pollution] = TRUE
+				pollution.process_cell()
 			if(MC_TICK_CHECK)
 				return
 		dissapation_ticker++
 		if(dissapation_ticker >= TICKS_TO_DISSIPATE)
 			pollution_task = POLLUTION_TASK_DISSIPATE
 			dissapation_ticker = 0
-			current_run_cache = all_polution.Copy()
+			current_run = all_polution.Copy()
 	if(pollution_task == POLLUTION_TASK_DISSIPATE)
-		while(current_run_cache.len)
-			var/datum/pollution/pollution = current_run_cache[current_run_cache.len]
-			current_run_cache.len--
-			pollution.scrub_amount(POLLUTION_HEIGHT_DIVISOR, FALSE, TRUE)
+		while(current_run.len)
+			var/datum/pollution/pollution = current_run[current_run.len]
+			current_run.len--
+			if(!QDELETED(pollution))
+				pollution.scrub_amount(POLLUTION_HEIGHT_DIVISOR, FALSE, TRUE)
 			if(MC_TICK_CHECK)
 				return
 		pollution_task = POLLUTION_TASK_PROCESS

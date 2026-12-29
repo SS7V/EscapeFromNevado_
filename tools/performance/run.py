@@ -34,6 +34,14 @@ BASELINE_FILES = (
     "code/modules/projectiles/projectile.dm",
     "modular_septic/code/modules/projectiles/guns/_gun.dm",
 )
+RENDER_BASELINE_FILES = (
+    "code/_onclick/hud/parallax.dm",
+    "code/_onclick/hud/rendering/plane_master.dm",
+    "code/modules/mob/status_procs.dm",
+    "modular_septic/code/_onclick/hud/_hud.dm",
+    "modular_septic/code/_onclick/hud/rendering/plane_masters.dm",
+    "modular_septic/code/_onclick/hud/rendering/render_plates.dm",
+)
 SCENES = ("particles", "effects", "render")
 DEFAULT_SCENES = ("particles", "effects")
 ASSET_LITERAL = re.compile(r"'([^'\n]+\.(?:ogg|dmi|wav|png|jpg|mid))'", re.IGNORECASE)
@@ -253,6 +261,7 @@ def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
         "clustered": int(args.clustered),
     }
     if scene == "render":
+        params["verify-render"] = int(args.verify_render)
         params["features"] = ",".join(resolve_render_features(args.preset, args.features))
     server_log = stage / f"{run_name}.log"
     runtime_log = logs / "runtime.log"
@@ -388,7 +397,9 @@ def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
             file=sys.stderr,
             flush=True,
         )
-    _, marker, measured = runtime_log.read_text(errors="replace").partition(MEASUREMENT_MARKER)
+    startup, marker, measured = runtime_log.read_text(errors="replace").partition(MEASUREMENT_MARKER)
+    if args.verify_render and ("Render lifecycle checks passed" not in startup or "runtime error:" in startup):
+        raise RuntimeError(f"Render lifecycle verification failed. See {runtime_log}")
     if not marker or "runtime error:" in measured:
         raise RuntimeError(f"Benchmark runtime error or missing measurement marker in {runtime_log}")
     metrics = json.loads(metrics_file.read_text())
@@ -579,10 +590,16 @@ def main():
     parser.add_argument("--client", action="store_true", help="launch DreamSeeker automatically after the scene is ready")
     parser.add_argument("--client-pid", type=int, help="PID of an already running DreamSeeker client to sample")
     parser.add_argument("--preset", choices=tuple(RENDER_PRESETS), help="render scene feature preset")
+    parser.add_argument("--verify-render", action="store_true", help="check the idle HUD filter lifecycle before warmup")
+    parser.add_argument("--render-baseline", action="store_true", help="restore HUD sources instead of effect sources for the baseline")
     parser.add_argument("--features", help="comma-separated render scene features")
     parser.add_argument("--sample-interval", type=float, default=0.5, help="resource sampling interval in seconds (default: 0.5)")
     parser.add_argument("--presentmon", help="path to the PresentMon executable (default: search PATH)")
     args = parser.parse_args()
+    if args.verify_render and (args.scene != "render" or args.preset != "idle" or args.variant != "current"):
+        parser.error("--verify-render requires --scene render --preset idle --variant current")
+    if args.render_baseline and (args.scene != "render" or args.variant == "current"):
+        parser.error("--render-baseline requires --scene render and a baseline variant")
     if args.clustered and args.scene != "particles":
         parser.error("--clustered requires --scene particles")
     if args.warmup < 1 or args.seconds < 4 or args.repeats < 1 or args.timeout < 1:
@@ -637,11 +654,12 @@ def main():
         if "current" in stages:
             shutil.copytree(stages["current"], stages["baseline"], symlinks=True)
         reference = subprocess.check_output(["git", "rev-parse", "--verify", args.baseline_ref + "^{commit}"], cwd=ROOT, text=True).strip()
-        for path in BASELINE_FILES:
+        baseline_files = RENDER_BASELINE_FILES if args.render_baseline else BASELINE_FILES
+        for path in baseline_files:
             original = subprocess.check_output(["git", "show", f"{reference}:{path}"], cwd=ROOT)
             (stages["baseline"] / path).write_bytes(original)
         manifest["baseline_revision"] = reference
-        manifest["baseline_files"] = BASELINE_FILES
+        manifest["baseline_files"] = baseline_files
     with ThreadPoolExecutor(max_workers=len(stages)) as workers:
         list(workers.map(lambda stage: build(stage, byond_bin), stages.values()))
     for repeat in range(1, args.repeats + 1):

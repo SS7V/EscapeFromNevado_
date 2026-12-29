@@ -67,6 +67,26 @@ Keep the DreamSeeker window visible and unminimized during the measurement.
 Window size affects GPU cost; the detected client area is recorded in
 `client_window` (`width` x `height`) so runs can be compared.
 
+### Comparing HUD changes
+
+Use `--render-baseline` to restore the six HUD and vision source files listed
+in `RENDER_BASELINE_FILES` instead of the particle and projectile files.
+Choose the commit before the HUD changes. Both variants use the current
+test scene. For example, to compare local edits against HEAD:
+
+```powershell
+python tools/performance/run.py --scene render --variant both --render-baseline --baseline-ref HEAD --preset idle --observe-port 7777 --client --repeats 3
+```
+
+For a separate functional check, run the current game with `--verify-render`.
+Before warmup it checks chromatic activation, interrupted fade, removal,
+blur radius reuse and cleanup on every controlled plane. Look for
+`Render lifecycle checks passed` in the runtime log.
+
+```powershell
+python tools/performance/run.py --scene render --variant current --preset idle --verify-render --observe-port 7777 --client --repeats 1 --warmup 4 --seconds 6
+```
+
 ### Custom render features
 
 `--features` accepts a comma-separated list in any order and is mutually
@@ -81,18 +101,23 @@ If neither `--preset` nor `--features` is given, the render scene uses the
 
 ### Presets and render features
 
-Feature order is always `filters, fov, parallax, particles, tgui`.
+Feature order is always `filters, idle, fov, parallax, particles, tgui`.
 
 | Preset | Features |
 | --- | --- |
 | `clean` | none |
+| `idle` | `idle`, `fov`, `parallax`, `particles` |
 | `default` | `filters`, `fov`, `parallax`, `particles` |
 | `all` | `filters`, `fov`, `parallax`, `particles`, `tgui` |
 
+- `idle` forces the same AO and bloom as `filters` and leaves the HUD's
+  processing plate untouched. Check the processing filter count in the server
+  log. The `idle` and `filters` features are mutually exclusive. The `default`
+  and `all` presets still force all four layers for historical comparisons.
 - `filters` — adds the production ambient-occlusion filters AO/AO2/AO3/AO4 on
   the `game_world` plane master, bloom on `game_world_bloom`, and the chromatic
   layering passes (`black`, `red`, `green`, `blue`) on
-  `rendering_plate/game_world_processing`. Without this feature all of those
+  `rendering_plate/game_world_processing`. Without either `idle` or `filters` all of those
   filters are removed deterministically.
 - `fov` — adds the synthetic FoV mask holder (shadow mask on
   `FIELD_OF_VISION_MASK_PLANE` plus alpha 89 visual shadow on

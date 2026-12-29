@@ -126,7 +126,7 @@
 	var/atom/movable/screen/plane_master/rendering_plate/game_world_processing/game_world_processing = plane_masters["[RENDER_PLANE_GAME_PROCESSING]"]
 	if(!game_world_processing || (game_world_processing.chromatic_intensity == intensity))
 		return
-	game_world_processing.chromatic_intensity = intensity
+	game_world_processing.set_chromatic_intensity(intensity, time)
 	game_world_processing.transition_filter("blue", time, list("x" = blue_x, "y" = blue_y), easing, loop)
 	game_world_processing.transition_filter("green", time, list("x" = green_x, "y" = green_y), easing, loop)
 	game_world_processing.transition_filter("red", time, list("x" = red_x, "y" = red_y), easing, loop)

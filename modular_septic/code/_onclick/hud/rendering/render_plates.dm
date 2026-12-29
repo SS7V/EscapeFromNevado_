@@ -13,16 +13,22 @@
 	render_relay_plane = RENDER_PLANE_GAME_POST_PROCESSING
 	var/chromatic_intensity = 0
 
-/atom/movable/screen/plane_master/rendering_plate/game_world_processing/backdrop(mob/mymob)
-	. = ..()
-	remove_filter("black")
-	remove_filter("red")
-	remove_filter("green")
-	remove_filter("blue")
+/atom/movable/screen/plane_master/rendering_plate/game_world_processing/proc/set_chromatic_intensity(intensity, fade_time)
+	chromatic_intensity = intensity
+	if(!intensity)
+		// Keep the filters until the offsets finish returning to zero.
+		addtimer(CALLBACK(src, PROC_REF(clear_chromatic_filters)), fade_time, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
+		return
+	if(get_filter("black"))
+		return
 	add_filter("black", 1, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#000000FF"))
 	add_filter("red", 2, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#FF000001"))
 	add_filter("green", 3, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#00FF0001"))
 	add_filter("blue", 4, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#0000FF01"))
+
+/atom/movable/screen/plane_master/rendering_plate/game_world_processing/proc/clear_chromatic_filters()
+	if(!chromatic_intensity)
+		remove_filter(list("black", "red", "green", "blue"))
 
 /atom/movable/screen/plane_master/rendering_plate/non_game_processing
 	name = "non-game processing rendering plate"

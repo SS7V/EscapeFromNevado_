@@ -43,7 +43,7 @@ SUBSYSTEM_DEF(performance_scene)
 		if(!observe)
 			CRASH("Render performance scene requires observe mode")
 		render_features = list()
-		var/list/allowed_features = list("filters", "fov", "parallax", "particles", "tgui")
+		var/list/allowed_features = list("filters", "idle", "fov", "parallax", "particles", "tgui")
 		var/list/requested_features = list()
 		var/raw_features = world.params["features"]
 		if(raw_features)
@@ -52,8 +52,10 @@ SUBSYSTEM_DEF(performance_scene)
 				if(!length(feature))
 					continue
 				if(!(feature in allowed_features))
-					CRASH("Unknown render feature '[feature]': expected filters, fov, parallax, particles, or tgui")
+					CRASH("Unknown render feature '[feature]': expected filters, idle, fov, parallax, particles, or tgui")
 				requested_features[feature] = TRUE
+		if(requested_features["idle"] && requested_features["filters"])
+			CRASH("Choose either idle or filters")
 		for(var/allowed_feature in allowed_features)
 			if(requested_features[allowed_feature])
 				render_features += allowed_feature
@@ -113,18 +115,23 @@ SUBSYSTEM_DEF(performance_scene)
 	for(var/filter_name in render_filter_names)
 		game_world_master.remove_filter(filter_name)
 		bloom_master.remove_filter(filter_name)
-		processing_master.remove_filter(filter_name)
-	if("filters" in render_features)
+		if(!("idle" in render_features))
+			processing_master.remove_filter(filter_name)
+	if(("filters" in render_features) || ("idle" in render_features))
 		game_world_master.add_filter("AO", 1, GENERAL_AMBIENT_OCCLUSION1)
 		game_world_master.add_filter("AO2", 2, GENERAL_AMBIENT_OCCLUSION2)
 		game_world_master.add_filter("AO3", 3, GENERAL_AMBIENT_OCCLUSION3)
 		game_world_master.add_filter("AO4", 4, GENERAL_AMBIENT_OCCLUSION4)
 		bloom_master.add_filter("bloom", 1, GENERAL_BLOOM)
+	if("filters" in render_features)
 		processing_master.add_filter("black", 1, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#000000FF"))
 		processing_master.add_filter("red", 2, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#FF000001"))
 		processing_master.add_filter("green", 3, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#00FF0001"))
 		processing_master.add_filter("blue", 4, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#0000FF01"))
 
+	if(world.params["verify-render"] == "1")
+		verify_render(observer, processing_master)
+	world.log << "Render processing filters at scene start: [length(processing_master.filters)]"
 	var/atom/movable/screen/fov_holder/existing_fov = observer.hud_used.fov_holder
 	if(existing_fov)
 		viewer.screen -= existing_fov
@@ -162,6 +169,43 @@ SUBSYSTEM_DEF(performance_scene)
 
 	var/applied_features = length(render_features) ? jointext(render_features, ", ") : "none"
 	log_world("Performance render features: [applied_features]")
+
+/// Exercise the production HUD before sampling. Keep the fixture compatible with older baselines.
+/datum/controller/subsystem/performance_scene/proc/verify_render(mob/observer, atom/movable/screen/plane_master/plate)
+	var/datum/hud/hud = observer.hud_used
+	if(length(plate.filters))
+		CRASH("Expected an idle processing plate")
+	hud.update_chromatic_aberration(intensity = 1, time = 2, red_x = 1, blue_x = -1)
+	if(length(plate.filters) != 4 || !plate.get_filter("black") || !plate.get_filter("red") || !plate.get_filter("green") || !plate.get_filter("blue"))
+		CRASH("Missing chromatic filters")
+	hud.update_chromatic_aberration(intensity = 0, time = 3)
+	if(!plate.get_filter("red"))
+		CRASH("Filters removed before fade completed")
+	hud.update_chromatic_aberration(intensity = 2, time = 2, red_x = 2, blue_x = -2)
+	sleep(1 SECONDS)
+	if(length(plate.filters) != 4 || plate.filter_data["red"]["x"] != 2)
+		CRASH("Interrupted fade cleared the active effect")
+	hud.update_chromatic_aberration(intensity = 0, time = 3)
+	sleep(1 SECONDS)
+	if(length(plate.filters))
+		CRASH("Chromatic filters survived fade")
+	var/atom/movable/plane_master_controller/controller = hud.plane_master_controllers[PLANE_MASTERS_GAME]
+	observer.set_blurriness(1)
+	var/list/first_blur = controller.filter_data["eye_blur"]
+	observer.set_blurriness(2)
+	if(!first_blur || first_blur != controller.filter_data["eye_blur"])
+		CRASH("Identical blur radius rebuilt the filter")
+	observer.set_blurriness(10)
+	for(var/key in controller.controlled_planes)
+		var/atom/movable/screen/plane_master/master = controller.controlled_planes[key]
+		if(!master.get_filter("eye_blur") || master.filter_data["eye_blur"]["size"] != 1)
+			CRASH("Blur radius did not update on [key]")
+	observer.set_blurriness(0)
+	for(var/key in controller.controlled_planes)
+		var/atom/movable/screen/plane_master/master = controller.controlled_planes[key]
+		if(master.get_filter("eye_blur"))
+			CRASH("Eye blur survived reset on [key]")
+	log_world("Render lifecycle checks passed for [length(controller.controlled_planes)] planes")
 
 /datum/controller/subsystem/performance_scene/proc/run_scene(scene)
 	sleep(1 SECONDS)

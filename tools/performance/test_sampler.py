@@ -24,6 +24,14 @@ class ResolveRenderFeaturesTests(unittest.TestCase):
             ["filters", "fov", "parallax", "particles", "tgui"],
         )
 
+    def test_idle_uses_native_processing(self):
+        self.assertEqual(
+            resolve_render_features("idle", None),
+            ["idle", "fov", "parallax", "particles"],
+        )
+        with self.assertRaises(ValueError):
+            resolve_render_features(None, "idle,filters")
+
     def test_feature_list_dedup_and_canonical_order(self):
         self.assertEqual(
             resolve_render_features(None, "tgui, filters,filters"),

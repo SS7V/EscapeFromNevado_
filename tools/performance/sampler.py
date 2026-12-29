@@ -10,11 +10,12 @@ import threading
 import time
 from pathlib import Path
 
-RENDER_FEATURES = ("filters", "fov", "parallax", "particles", "tgui")
+RENDER_FEATURES = ("filters", "idle", "fov", "parallax", "particles", "tgui")
 RENDER_PRESETS = {
     "clean": (),
     "default": ("filters", "fov", "parallax", "particles"),
-    "all": RENDER_FEATURES,
+    "all": ("filters", "fov", "parallax", "particles", "tgui"),
+    "idle": ("idle", "fov", "parallax", "particles"),
 }
 
 _NULL_GPU = {
@@ -38,6 +39,8 @@ def resolve_render_features(
         if preset not in RENDER_PRESETS:
             raise ValueError(f"unknown render preset: {preset}")
         requested = set(RENDER_PRESETS[preset])
+    if {"filters", "idle"} <= requested:
+        raise ValueError("filters and idle are mutually exclusive")
     unknown = sorted(requested.difference(RENDER_FEATURES))
     if unknown:
         raise ValueError(f"unknown render feature: {', '.join(unknown)}")

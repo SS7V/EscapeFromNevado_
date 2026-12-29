@@ -4,6 +4,21 @@
 #define PERFORMANCE_FLASH_EVENTS 8
 #define PERFORMANCE_SPARK_EVENTS 4
 
+/datum/hud/ghost/performance
+	uses_film_grain = FALSE
+
+/datum/hud/ghost/performance/apply_parallax_pref(mob/viewmob)
+	var/mob/screenmob = viewmob || mymob
+	var/client/C = screenmob?.client
+	if(!C)
+		return FALSE
+	C.parallax_throttle = FALSE
+	C.parallax_layers_max = 5
+	return TRUE
+
+/mob/dead/observer/performance
+	hud_type = /datum/hud/ghost/performance
+
 /area/testroom/performance
 	name = "Performance Test Room"
 
@@ -14,12 +29,34 @@ SUBSYSTEM_DEF(performance_scene)
 
 	var/turf/viewpoint
 	var/observe = FALSE
+	var/scene
+	var/list/render_features = list()
+	var/render_client_view
 
 /datum/controller/subsystem/performance_scene/Initialize()
 	var/scene = world.params["scene"]
-	if(scene != "particles" && scene != "effects")
-		CRASH("Select a performance scene: particles or effects")
+	if(scene != "particles" && scene != "effects" && scene != "render")
+		CRASH("Select a performance scene: particles, effects, or render")
+	src.scene = scene
 	observe = world.params["observe"] == "1"
+	if(scene == "render")
+		if(!observe)
+			CRASH("Render performance scene requires observe mode")
+		render_features = list()
+		var/list/allowed_features = list("filters", "fov", "parallax", "particles", "tgui")
+		var/list/requested_features = list()
+		var/raw_features = world.params["features"]
+		if(raw_features)
+			for(var/raw_feature in splittext(raw_features, ","))
+				var/feature = trim(raw_feature)
+				if(!length(feature))
+					continue
+				if(!(feature in allowed_features))
+					CRASH("Unknown render feature '[feature]': expected filters, fov, parallax, particles, or tgui")
+				requested_features[feature] = TRUE
+		for(var/allowed_feature in allowed_features)
+			if(requested_features[allowed_feature])
+				render_features += allowed_feature
 	if(observe)
 		RegisterSignal(SSdcs, COMSIG_GLOB_CLIENT_CONNECT, PROC_REF(observe_scene))
 	else
@@ -38,8 +75,93 @@ SUBSYSTEM_DEF(performance_scene)
 /datum/controller/subsystem/performance_scene/proc/move_observer(client/viewer)
 	if(!viewer)
 		return
-	viewer.mob = new /mob/dead/observer(viewpoint)
+	if(scene == "render")
+		viewer.mob = new /mob/dead/observer/performance(viewpoint)
+	else
+		viewer.mob = new /mob/dead/observer(viewpoint)
 	viewer.mob.forceMove(viewpoint)
+
+/datum/controller/subsystem/performance_scene/proc/prepare_render_client(client/viewer)
+	if(!viewer)
+		CRASH("Render performance scene requires a connected client")
+	UNTIL(viewer.mob)
+	if(!istype(viewer.mob, /mob/dead/observer/performance))
+		move_observer(viewer)
+	UNTIL(istype(viewer.mob, /mob/dead/observer/performance))
+	var/mob/dead/observer/performance/observer = viewer.mob
+	observer.forceMove(viewpoint)
+	viewer.view = "15x15"
+	render_client_view = viewer.view
+	if(!observer.hud_used)
+		observer.create_mob_hud()
+	if(!observer.hud_used)
+		CRASH("Performance observer HUD did not initialize")
+	observer.hud_used.show_hud(HUD_STYLE_STANDARD)
+	if(!observer.hud_used)
+		CRASH("Performance observer HUD was not available after show_hud")
+
+	var/atom/movable/screen/plane_master/game_world/game_world_master = locate(/atom/movable/screen/plane_master/game_world) in viewer.screen
+	var/atom/movable/screen/plane_master/game_world_bloom/bloom_master = locate(/atom/movable/screen/plane_master/game_world_bloom) in viewer.screen
+	var/atom/movable/screen/plane_master/rendering_plate/game_world_processing/processing_master = locate(/atom/movable/screen/plane_master/rendering_plate/game_world_processing) in viewer.screen
+	if(!game_world_master)
+		CRASH("Render scene filters require a game_world plane master")
+	if(!bloom_master)
+		CRASH("Render scene filters require a game_world_bloom plane master")
+	if(!processing_master)
+		CRASH("Render scene filters require a game_world_processing plane master")
+	var/list/render_filter_names = list("AO", "AO2", "AO3", "AO4", "bloom", "black", "red", "green", "blue")
+	for(var/filter_name in render_filter_names)
+		game_world_master.remove_filter(filter_name)
+		bloom_master.remove_filter(filter_name)
+		processing_master.remove_filter(filter_name)
+	if("filters" in render_features)
+		game_world_master.add_filter("AO", 1, GENERAL_AMBIENT_OCCLUSION1)
+		game_world_master.add_filter("AO2", 2, GENERAL_AMBIENT_OCCLUSION2)
+		game_world_master.add_filter("AO3", 3, GENERAL_AMBIENT_OCCLUSION3)
+		game_world_master.add_filter("AO4", 4, GENERAL_AMBIENT_OCCLUSION4)
+		bloom_master.add_filter("bloom", 1, GENERAL_BLOOM)
+		processing_master.add_filter("black", 1, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#000000FF"))
+		processing_master.add_filter("red", 2, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#FF000001"))
+		processing_master.add_filter("green", 3, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#00FF0001"))
+		processing_master.add_filter("blue", 4, layering_filter(render_source = RENDER_PLANE_GAME_RENDER_TARGET, color = "#0000FF01"))
+
+	var/atom/movable/screen/fov_holder/existing_fov = observer.hud_used.fov_holder
+	if(existing_fov)
+		viewer.screen -= existing_fov
+		observer.hud_used.fov_holder = null
+		qdel(existing_fov)
+	if("fov" in render_features)
+		var/atom/movable/screen/fov_holder/holder = new()
+		holder.hud = observer.hud_used
+		holder.dir = observer.dir
+		holder.screen_loc = ui_fov
+		holder.icon_state = "[FOV_90_DEGREES]"
+		var/image/shadow_mask = image('modular_septic/icons/hud/fov_15x15.dmi', holder, "[FOV_90_DEGREES]")
+		shadow_mask.plane = FIELD_OF_VISION_MASK_PLANE
+		shadow_mask.layer = FIELD_OF_VISION_MASK_LAYER
+		holder.add_overlay(shadow_mask)
+		var/image/visual_shadow = image('modular_septic/icons/hud/fov_15x15.dmi', holder, "[FOV_90_DEGREES]")
+		visual_shadow.plane = ABOVE_LIGHTING_PLANE
+		visual_shadow.layer = FIELD_OF_VISION_MASK_LAYER
+		visual_shadow.alpha = 89
+		holder.add_overlay(visual_shadow)
+		viewer.screen += holder
+		observer.hud_used.fov_holder = holder
+
+	if("parallax" in render_features)
+		observer.hud_used.update_parallax_pref(viewer.mob)
+		if(!length(viewer.parallax_layers))
+			CRASH("Render scene parallax feature did not create any parallax layers")
+	else
+		observer.hud_used.remove_parallax(viewer.mob)
+
+	if("tgui" in render_features)
+		if(!viewer.prefs)
+			CRASH("Render scene TGUI feature requires client preferences")
+		viewer.prefs.ui_interact(viewer.mob)
+
+	var/applied_features = length(render_features) ? jointext(render_features, ", ") : "none"
+	log_world("Performance render features: [applied_features]")
 
 /datum/controller/subsystem/performance_scene/proc/run_scene(scene)
 	sleep(1 SECONDS)
@@ -62,9 +184,13 @@ SUBSYSTEM_DEF(performance_scene)
 	var/list/obj/machinery/light/broken/fixtures = list()
 	var/obj/projectile/impact
 	var/run_fixture_callbacks = FALSE
-	if(scene == "particles")
+	var/run_particles = scene == "particles"
+	if(scene == "render" && ("particles" in render_features))
+		run_particles = TRUE
+	var/run_effects = scene == "effects"
+	if(run_particles)
 		impact = new
-	else
+	else if(run_effects)
 		for(var/turf/tile as anything in sites)
 			fixtures += new /obj/machinery/light/broken(tile)
 		var/obj/machinery/light/broken/first_fixture = fixtures[1]
@@ -76,6 +202,8 @@ SUBSYSTEM_DEF(performance_scene)
 			move_observer(viewer)
 		log_world("Performance scene ready for a DreamSeeker client")
 		UNTIL(length(GLOB.clients))
+		if(scene == "render")
+			prepare_render_client(GLOB.clients[1])
 
 	var/warmup = text2num(world.params["warmup"]) SECONDS
 	var/duration = text2num(world.params["seconds"]) SECONDS
@@ -101,7 +229,7 @@ SUBSYSTEM_DEF(performance_scene)
 			start_wall = REALTIMEOFDAY
 		if(world.time >= start_tick + duration)
 			break
-		if(!isnull(start_wall) && !(pulse % 5))
+		if(!isnull(start_wall) && !(pulse % 5) && (run_particles || run_effects))
 			var/holders = 0
 			var/impact_smoke = 0
 			var/effects = 0
@@ -122,12 +250,12 @@ SUBSYSTEM_DEF(performance_scene)
 			peak_visible_effects = max(peak_visible_effects, effects)
 			peak_sparks = max(peak_sparks, sparks)
 
-		if(impact)
+		if(run_particles)
 			for(var/index in 1 to PERFORMANCE_PARTICLE_EVENTS)
 				var/turf/tile = sites[1 + ((pulse * PERFORMANCE_PARTICLE_EVENTS + index - 1) % sites.len)]
 				impact.Angle = (pulse + index) * 45 % 360
 				tile.visual_effect(impact, index % 2 ? "spark" : "wood")
-		else
+		else if(run_effects)
 			for(var/index in 1 to PERFORMANCE_FLASH_EVENTS)
 				var/turf/tile = sites[1 + ((pulse * PERFORMANCE_FLASH_EVENTS + index - 1) % sites.len)]
 				new /obj/effect/temp_visual/dir_setting/firing_effect(tile, GLOB.cardinals[1 + index % 4])
@@ -153,8 +281,10 @@ SUBSYSTEM_DEF(performance_scene)
 	for(var/subsystem in end_counts)
 		end_counts[subsystem] -= start_counts[subsystem]
 	// An overloaded subsystem may pause through the entire measurement window.
-	if((impact && !peak_visible_holders) || (!impact && !peak_visible_effects))
+	if(scene != "render" && ((impact && !peak_visible_holders) || (!impact && !peak_visible_effects)))
 		CRASH("No effects from the workload were visible during measurement")
+	if(scene == "render" && !length(GLOB.clients))
+		CRASH("Render performance scene requires a connected DreamSeeker client")
 	var/measured_pulses = pulse - first_pulse
 	var/list/metrics = list(
 		"scene" = scene,
@@ -166,9 +296,9 @@ SUBSYSTEM_DEF(performance_scene)
 		"pulses" = measured_pulses,
 		"sites" = length(sites),
 		"pulse_interval_ds" = PERFORMANCE_PULSE_INTERVAL,
-		"particle_impacts" = impact ? measured_pulses * PERFORMANCE_PARTICLE_EVENTS : 0,
-		"muzzle_flashes" = impact ? 0 : measured_pulses * PERFORMANCE_FLASH_EVENTS,
-		"laser_impacts" = impact ? 0 : measured_pulses * PERFORMANCE_FLASH_EVENTS,
+		"particle_impacts" = run_particles ? measured_pulses * PERFORMANCE_PARTICLE_EVENTS : 0,
+		"muzzle_flashes" = run_effects ? measured_pulses * PERFORMANCE_FLASH_EVENTS : 0,
+		"laser_impacts" = run_effects ? measured_pulses * PERFORMANCE_FLASH_EVENTS : 0,
 		"fixture_callbacks" = run_fixture_callbacks ? measured_pulses * PERFORMANCE_SPARK_EVENTS : 0,
 		"peak_visible_holders" = peak_visible_holders,
 		"peak_impact_smoke" = peak_impact_smoke,
@@ -176,6 +306,9 @@ SUBSYSTEM_DEF(performance_scene)
 		"peak_sparks" = peak_sparks,
 		"subsystem_fires" = end_counts,
 	)
+	if(scene == "render")
+		metrics["features"] = render_features
+		metrics["client_view"] = render_client_view
 	WRITE_FILE(file("[GLOB.log_directory]/scene-metrics.json"), json_encode(metrics))
 	del(world)
 

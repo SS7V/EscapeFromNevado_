@@ -24,9 +24,9 @@ SUBSYSTEM_DEF(adjacent_air)
 	var/list/queue = src.queue
 
 	while (length(queue))
-		var/turf/currT = queue[1]
+		var/turf/currT = queue[length(queue)]
 		var/goal = queue[currT]
-		queue.Cut(1,2)
+		queue.len--
 
 		currT.immediate_calculate_adjacent_turfs()
 		if(goal == MAKE_ACTIVE)

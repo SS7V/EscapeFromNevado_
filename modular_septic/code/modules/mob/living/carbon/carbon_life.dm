@@ -13,10 +13,10 @@
 					break
 				organ = thing
 				// This exists mostly because reagent metabolization can cause organ shuffling
-				if(!QDELETED(organ) && !already_processed_life[organ_slot] && (organ.owner == src))
+				if(!QDELETED(organ) && !already_processed_life[organ] && (organ.owner == src))
 					if(organ.needs_processing)
 						organ.on_life(delta_time, times_fired)
-					already_processed_life[organ] = TRUE
+						already_processed_life[organ] = TRUE
 		var/datum/organ_process/organ_process
 		for(var/thing in GLOB.organ_process_datum_order)
 			if(QDELETED(src))

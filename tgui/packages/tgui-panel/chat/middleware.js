@@ -13,17 +13,6 @@ import { createMessage, serializeMessage } from './model';
 import { chatRenderer } from './renderer';
 import { selectChat, selectCurrentChatPage } from './selectors';
 
-const saveChatToStorage = async store => {
-  const state = selectChat(store.getState());
-  const fromIndex = Math.max(0,
-    chatRenderer.messages.length - MAX_PERSISTED_MESSAGES);
-  const messages = chatRenderer.messages
-    .slice(fromIndex)
-    .map(message => serializeMessage(message));
-  storage.set('chat-state', state);
-  storage.set('chat-messages', messages);
-};
-
 const loadChatFromStorage = async store => {
   const [state, messages] = await Promise.all([
     storage.get('chat-state'),
@@ -51,7 +40,36 @@ const loadChatFromStorage = async store => {
 export const chatMiddleware = store => {
   let initialized = false;
   let loaded = false;
+  let savedState;
+  let messagesDirty = true;
+
+  const saveChatToStorage = (force = false) => {
+    if (!loaded) {
+      return;
+    }
+    const state = selectChat(store.getState());
+    if (force || state !== savedState) {
+      savedState = state;
+      storage.set('chat-state', state).catch(() => {
+        savedState = undefined;
+      });
+    }
+    if (!chatRenderer.isReady() || (!force && !messagesDirty)) {
+      return;
+    }
+    const messages = chatRenderer.messages
+      .slice(-MAX_PERSISTED_MESSAGES)
+      .map(message => serializeMessage(message));
+    // Clear before writing so a batch arriving during the write stays dirty.
+    messagesDirty = false;
+    storage.set('chat-messages', messages).catch(() => {
+      messagesDirty = true;
+    });
+  };
+
   chatRenderer.events.on('batchProcessed', countByType => {
+    // Combined messages change their repeat count without growing the list.
+    messagesDirty = true;
     // Use this flag to workaround unread messages caused by
     // loading them from storage. Side effect of that, is that
     // message count can not be trusted, only unread count.
@@ -62,7 +80,7 @@ export const chatMiddleware = store => {
   chatRenderer.events.on('scrollTrackingChanged', scrollTracking => {
     store.dispatch(changeScrollTracking(scrollTracking));
   });
-  setInterval(() => saveChatToStorage(store), MESSAGE_SAVE_INTERVAL);
+  setInterval(() => saveChatToStorage(), MESSAGE_SAVE_INTERVAL);
   return next => action => {
     const { type, payload } = action;
     if (!initialized) {
@@ -94,6 +112,7 @@ export const chatMiddleware = store => {
     }
     if (type === rebuildChat.type) {
       chatRenderer.rebuildChat();
+      messagesDirty = true;
       return next(action);
     }
     if (type === updateSettings.type || type === loadSettings.type) {
@@ -108,7 +127,7 @@ export const chatMiddleware = store => {
     }
     if (type === 'roundrestart') {
       // Save chat as soon as possible
-      saveChatToStorage(store);
+      saveChatToStorage(true);
       return next(action);
     }
     if (type === saveChatToDisk.type) {

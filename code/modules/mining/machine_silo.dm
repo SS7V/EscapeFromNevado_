@@ -44,6 +44,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 
 	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
 	materials.retrieve_all()
+	GLOB.silo_access_logs -= REF(src)
 
 	return ..()
 

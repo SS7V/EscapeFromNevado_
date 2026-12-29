@@ -13,6 +13,17 @@ import subprocess
 import time
 from urllib.parse import urlencode
 
+from sampler import (
+    RENDER_PRESETS,
+    aggregate_samples,
+    collect_environment,
+    find_presentmon,
+    get_window_client_size,
+    parse_presentmon_csv,
+    resolve_render_features,
+    start_sampler,
+)
+
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / ".codex-nevado-performance"
@@ -22,9 +33,60 @@ BASELINE_FILES = (
     "code/modules/projectiles/projectile.dm",
     "modular_septic/code/modules/projectiles/guns/_gun.dm",
 )
-SCENES = ("particles", "effects")
+SCENES = ("particles", "effects", "render")
+DEFAULT_SCENES = ("particles", "effects")
 ASSET_LITERAL = re.compile(r"'([^'\n]+\.(?:ogg|dmi|wav|png|jpg|mid))'", re.IGNORECASE)
 MEASUREMENT_MARKER = "Performance scene measurement started:"
+READY_MARKER = "Performance scene ready for a DreamSeeker client"
+BYOND_COMMANDS = ("DreamMaker", "DreamDaemon", "DreamSeeker")
+
+
+def byond_executable(byond_bin, command):
+    directory = Path(byond_bin)
+    if os.name == "nt":
+        # On Windows the GUI binaries are DreamMaker/DreamDaemon; dm/dd are their CLI counterparts.
+        cli_names = {"DreamMaker": "dm.exe", "DreamDaemon": "dd.exe"}
+        cli = cli_names.get(command)
+        if cli and (directory / cli).is_file():
+            return directory / cli
+        return directory / f"{command}.exe"
+    return directory / command
+
+
+def _has_byond_bin(directory):
+    return directory is not None and all(
+        byond_executable(directory, command).is_file() for command in BYOND_COMMANDS
+    )
+
+
+def resolve_byond_bin(explicit):
+    if explicit:
+        directory = Path(explicit)
+        if _has_byond_bin(directory):
+            return directory.resolve()
+        raise RuntimeError(
+            "BYOND binaries (DreamMaker, DreamDaemon, DreamSeeker) not found in "
+            f"{directory}"
+        )
+    checked = ["PATH"]
+    found = [
+        shutil.which(byond_executable(".", command).name)
+        for command in BYOND_COMMANDS
+    ]
+    for location in (Path(path).parent for path in found if path):
+        if _has_byond_bin(location):
+            return location.resolve()
+    for directory in (
+        Path(r"C:\Program Files (x86)\BYOND\bin"),
+        Path(r"C:\Program Files\BYOND\bin"),
+    ):
+        checked.append(str(directory))
+        if _has_byond_bin(directory):
+            return directory.resolve()
+    raise RuntimeError(
+        "BYOND binaries (DreamMaker, DreamDaemon, DreamSeeker) not found. "
+        f"Checked: {', '.join(checked)}"
+    )
 
 
 def stage_sources(stage):
@@ -49,7 +111,10 @@ def stage_sources(stage):
         alias = stage / reference
         if original and not alias.exists():
             alias.parent.mkdir(parents=True, exist_ok=True)
-            alias.symlink_to(os.path.relpath(stage / original, alias.parent))
+            try:
+                alias.symlink_to(os.path.relpath(stage / original, alias.parent))
+            except OSError:
+                shutil.copyfile(ROOT / original, alias)
 
     # Linux needs the generated TGUI bundle files present at compile time.
     if not (stage / "tgui/public/tgui.bundle.js").is_file():
@@ -67,61 +132,101 @@ def stage_sources(stage):
     shutil.copyfile(stage / "tools/performance/room.dmm", stage / "_maps/performance.dmm")
 
 
-def build(stage):
+def build(stage, byond_bin):
     print(f"Building {stage.name}", flush=True)
     compile_log = stage / "compile.log"
     with compile_log.open("w") as log:
-        result = subprocess.run(["DreamMaker", "performance.dme"], cwd=stage, stdout=log, stderr=subprocess.STDOUT)
+        result = subprocess.run(
+            [str(byond_executable(byond_bin, "DreamMaker")), "performance.dme"],
+            cwd=stage,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
     if result.returncode or not (stage / "performance.dmb").is_file():
         raise RuntimeError(f"DreamMaker failed for {stage.name}. See {compile_log}")
 
 
-def wait_for_scene(process, logs, timeout):
-    process_stat = Path(f"/proc/{process.pid}/stat")
-    if not process_stat.is_file():
-        return process.wait(timeout=timeout), []
+def stop_process(process, timeout=5):
+    if process is None or process.poll() is not None:
+        return
+    process.terminate()
+    try:
+        process.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        try:
+            process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            pass
 
-    ticks_per_second = os.sysconf("SC_CLK_TCK")
-    page_mib = os.sysconf("SC_PAGE_SIZE") / 1024**2
+
+def wait_for_ready(process, server_log, runtime_log, timeout, deadline=None):
+    if deadline is None:
+        deadline = time.monotonic() + timeout
+    while True:
+        for path in (server_log, runtime_log):
+            if path.is_file() and READY_MARKER in path.read_text(errors="replace"):
+                return
+        if process.poll() is not None:
+            raise RuntimeError(
+                f"Server exited before ready marker. See {server_log} and {runtime_log}"
+            )
+        if time.monotonic() >= deadline:
+            raise subprocess.TimeoutExpired(process.args, timeout)
+        time.sleep(0.2)
+
+
+def monitor_scene(
+    process,
+    logs,
+    timeout,
+    client_process=None,
+    client_log=None,
+    on_marker=None,
+    deadline=None,
+):
     runtime_log = logs / "runtime.log"
     metrics_file = logs / "scene-metrics.json"
-    samples = []
-    start = None
-    deadline = time.monotonic() + timeout
-    while process.poll() is None:
+    if deadline is None:
+        deadline = time.monotonic() + timeout
+    start_mono = None
+    while True:
         now = time.monotonic()
+        if (
+            start_mono is None
+            and runtime_log.is_file()
+            and MEASUREMENT_MARKER in runtime_log.read_text(errors="replace")
+        ):
+            start_mono = now
+            if on_marker is not None:
+                on_marker()
+                on_marker = None
+        if metrics_file.exists():
+            end_mono = time.monotonic()
+            process.wait(timeout=max(0.0, deadline - end_mono))
+            return start_mono, end_mono
+        if process.poll() is not None:
+            raise RuntimeError(
+                f"Server exited before metrics. See {runtime_log} and {metrics_file}"
+            )
+        if client_process is not None and client_process.poll() is not None:
+            raise RuntimeError(f"Client exited before metrics. See {client_log}")
         if now >= deadline:
             raise subprocess.TimeoutExpired(process.args, timeout)
-        if start is None and runtime_log.is_file() and MEASUREMENT_MARKER in runtime_log.read_text(errors="replace"):
-            start = now
-        if start is not None and not metrics_file.exists():
-            try:
-                # The command name in /proc/PID/stat can contain spaces and parentheses.
-                fields = process_stat.read_text().rsplit(")", 1)[1].split()
-                if len(fields) >= 22:
-                    samples.append({
-                        "elapsed_s": now - start,
-                        "cpu_s": (int(fields[11]) + int(fields[12])) / ticks_per_second,
-                        "rss_mib": int(fields[21]) * page_mib,
-                    })
-            except FileNotFoundError:
-                pass
-        if metrics_file.exists():
-            return process.wait(timeout=max(0, deadline - now)), samples
-        time.sleep(min(0.25, deadline - now))
-    return process.returncode, samples
+        time.sleep(0.2)
 
 
-def run_scene(stage, scene, repeat, args):
+def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
     run_name = f"{scene}-clustered-{repeat}" if args.clustered else f"{scene}-{repeat}"
     logs = stage / "data/logs" / run_name
+    logs.mkdir(parents=True, exist_ok=True)
     # An empty list selects the existing explicit station trait configuration path.
     station_traits = stage / "data/future_station_traits.json"
     station_traits.parent.mkdir(exist_ok=True)
     (station_traits.parent / "spritesheets").mkdir(exist_ok=True)
     (stage / "tmp").mkdir(exist_ok=True)
     station_traits.write_text("[]\n")
-    params = urlencode({
+    params = {
         "log-directory": run_name,
         "scene": scene,
         "warmup": args.warmup,
@@ -129,40 +234,156 @@ def run_scene(stage, scene, repeat, args):
         "profile": int(not args.no_profile),
         "observe": int(args.observe_port is not None),
         "clustered": int(args.clustered),
-    })
+    }
+    if scene == "render":
+        params["features"] = ",".join(resolve_render_features(args.preset, args.features))
     server_log = stage / f"{run_name}.log"
+    runtime_log = logs / "runtime.log"
+    metrics_file = logs / "scene-metrics.json"
+    client_log = logs / "client.log"
+    presentmon_log = logs / "presentmon.log"
+    presentmon_csv = logs / "presentmon.csv"
     print(f"Running {stage.name}/{run_name}", flush=True)
-    command = ["DreamDaemon", "performance.dmb"]
+    command = [str(byond_executable(byond_bin, "DreamDaemon")), "performance.dmb"]
     if args.observe_port is not None:
         command.append(str(args.observe_port))
-        print(f"Connect DreamSeeker to byond://127.0.0.1:{args.observe_port} once the scene is ready", flush=True)
-    command += ["-invisible", "-trusted", "-map-threads", "1", "-params", params]
-    with server_log.open("w") as log:
-        process = subprocess.Popen(command, cwd=stage, stdout=log, stderr=subprocess.STDOUT)
+        if not args.client:
+            print(f"Connect DreamSeeker to byond://127.0.0.1:{args.observe_port} once the scene is ready", flush=True)
+    command += ["-invisible", "-close", "-trusted", "-map-threads", "1", "-params", urlencode(params)]
+
+    process = None
+    client_process = None
+    presentmon_process = None
+    sampler = None
+    samples = []
+    sampler_error = None
+    start_mono = None
+    end_mono = None
+    client_pid = args.client_pid
+    client_window = None
+    frame_times = {"available": False, "reason": "PresentMon was not started"}
+
+    def launch_presentmon():
+        nonlocal presentmon_process
         try:
-            returncode, samples = wait_for_scene(process, logs, args.timeout)
-        finally:
-            if process.poll() is None:
-                process.kill()
-                process.wait()
-    metrics_file = logs / "scene-metrics.json"
-    if returncode or not metrics_file.is_file():
-        raise RuntimeError(f"Benchmark failed. See {server_log} and {logs / 'runtime.log'}")
-    runtime_log = logs / "runtime.log"
+            with presentmon_log.open("w") as log:
+                presentmon_process = subprocess.Popen(
+                    [
+                        str(presentmon),
+                        "-process_id",
+                        str(client_pid),
+                        "-output_file",
+                        str(presentmon_csv),
+                        "-timed",
+                        str(int(args.seconds + 5)),
+                        "-terminate_after_timed",
+                    ],
+                    cwd=stage,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
+        except OSError as exc:
+            frame_times.clear()
+            frame_times.update(available=False, reason=f"PresentMon failed to start: {exc}")
+
+    try:
+        with server_log.open("w") as log:
+            process = subprocess.Popen(command, cwd=stage, stdout=log, stderr=subprocess.STDOUT)
+        deadline = time.monotonic() + args.timeout
+        if args.client:
+            wait_for_ready(process, server_log, runtime_log, args.timeout, deadline)
+            with client_log.open("w") as log:
+                client_process = subprocess.Popen(
+                    [
+                        str(byond_executable(byond_bin, "DreamSeeker")),
+                        f"byond://127.0.0.1:{args.observe_port}",
+                    ],
+                    cwd=stage,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
+            client_pid = client_process.pid
+        if client_pid is None:
+            frame_times["reason"] = "no client process sampled"
+        elif presentmon is None:
+            frame_times["reason"] = "PresentMon not found"
+        targets = {"server": process.pid}
+        if client_pid is not None:
+            targets["client"] = client_pid
+        try:
+            sampler = start_sampler(targets, args.sample_interval)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Failed to start resource sampler. See {server_log} and {runtime_log}: {exc}"
+            ) from exc
+        on_marker = (
+            launch_presentmon
+            if presentmon is not None and client_pid is not None
+            else None
+        )
+        start_mono, end_mono = monitor_scene(
+            process, logs, args.timeout, client_process, client_log, on_marker, deadline
+        )
+        if presentmon_process is not None:
+            stop_process(presentmon_process)
+            parsed = parse_presentmon_csv(presentmon_csv)
+            if parsed is None:
+                frame_times.clear()
+                frame_times.update(
+                    available=False,
+                    reason=f"PresentMon produced no frame data; see {presentmon_log}",
+                )
+            else:
+                frame_times.clear()
+                frame_times.update({"available": True, **parsed})
+        if client_pid is not None:
+            size = get_window_client_size(client_pid)
+            if size is not None:
+                client_window = {"width": int(size[0]), "height": int(size[1])}
+    finally:
+        stop_process(presentmon_process)
+        if sampler is not None:
+            try:
+                samples = sampler.stop()
+            except Exception as exc:
+                sampler_error = exc
+        stop_process(client_process)
+        if process is not None and process.poll() is None:
+            process.kill()
+            process.wait()
+    if sampler_error is not None:
+        raise RuntimeError(
+            f"Resource sampler failed. See {server_log} and {runtime_log}: {sampler_error}"
+        ) from sampler_error
+    # BYOND 516 on Windows can exit nonzero while tearing down the world after writing metrics.
+    if not metrics_file.is_file():
+        raise RuntimeError(f"Benchmark failed. See {server_log} and {runtime_log}")
     _, marker, measured = runtime_log.read_text(errors="replace").partition(MEASUREMENT_MARKER)
     if not marker or "runtime error:" in measured:
         raise RuntimeError(f"Benchmark runtime error or missing measurement marker in {runtime_log}")
     metrics = json.loads(metrics_file.read_text())
-    if len(samples) >= 2:
-        resources = logs / "scene-server-samples.json"
-        resources.write_text(json.dumps(samples, indent=2) + "\n")
-        coverage = samples[-1]["elapsed_s"] - samples[0]["elapsed_s"]
-        metrics["server_resources"] = {
-            "samples": str(resources.relative_to(stage.parent)),
-            "observed_seconds": coverage,
-            "mean_cpu_pct_one_core": 100 * (samples[-1]["cpu_s"] - samples[0]["cpu_s"]) / coverage,
-            "peak_rss_mib": max(sample["rss_mib"] for sample in samples),
-        }
+    clipped = [
+        sample
+        for sample in samples
+        if start_mono is not None
+        and end_mono is not None
+        and isinstance(sample.get("mono"), (int, float))
+        and start_mono <= sample["mono"] <= end_mono
+    ]
+    samples_path = logs / "scene-resource-samples.jsonl"
+    samples_path.write_text(
+        "".join(json.dumps(sample, separators=(",", ":")) + "\n" for sample in clipped)
+    )
+    relative_samples = str(samples_path.relative_to(stage.parent))
+    summaries = aggregate_samples(clipped, ("server", "client"))
+    metrics["server_resources"] = {"samples": relative_samples, **summaries["server"]}
+    if client_pid is not None:
+        metrics["client_resources"] = {"samples": relative_samples, **summaries["client"]}
+    metrics["client_window"] = client_window
+    metrics["frame_times"] = frame_times
+    metrics["resources_window_seconds"] = (
+        (end_mono - start_mono) if start_mono is not None and end_mono is not None else None
+    )
     if not args.no_profile:
         profile = logs / "scene-profile.json"
         if not json.loads(profile.read_text()):
@@ -170,6 +391,145 @@ def run_scene(stage, scene, repeat, args):
         metrics["profile"] = str(profile.relative_to(stage.parent))
     metrics.update(variant=stage.name, repeat=repeat)
     return metrics
+
+
+def _fmt_number(value, digits=1):
+    if value is None or isinstance(value, bool) or not isinstance(value, (int, float)):
+        return "n/a"
+    return f"{value:.{digits}f}"
+
+
+def _fmt_pair(mean, peak, digits=1):
+    if mean is None and peak is None:
+        return "n/a"
+    return f"{_fmt_number(mean, digits)}/{_fmt_number(peak, digits)}"
+
+
+def _fmt_gpu_pair(resources, key, digits=1):
+    value = resources.get(key) if isinstance(resources, dict) else None
+    if not isinstance(value, dict):
+        return "n/a"
+    return _fmt_pair(value.get("mean"), value.get("peak"), digits)
+
+
+def _fmt_gpu_peak(resources, key, digits=1):
+    value = resources.get(key) if isinstance(resources, dict) else None
+    if not isinstance(value, dict):
+        return "n/a"
+    return _fmt_number(value.get("peak"), digits)
+
+
+def _features_label(run, options):
+    features = run.get("features")
+    if isinstance(features, list):
+        if features:
+            return ",".join(str(name) for name in features)
+        if options.get("preset"):
+            return str(options["preset"])
+        if options.get("features") is not None:
+            return str(options["features"]) or "none"
+        return "clean" if run.get("scene") == "render" else "n/a"
+    if options.get("scene") == "render":
+        if options.get("features"):
+            return str(options["features"])
+        return str(options.get("preset") or "default")
+    return "n/a"
+
+
+def _window_label(window):
+    if isinstance(window, dict):
+        width, height = window.get("width"), window.get("height")
+    elif isinstance(window, (list, tuple)) and len(window) >= 2:
+        width, height = window[0], window[1]
+    else:
+        return "n/a"
+    if width is None or height is None:
+        return "n/a"
+    return f"{int(width)}x{int(height)}"
+
+
+def _environment_line(environment):
+    gpus = environment.get("gpu")
+    if isinstance(gpus, list):
+        gpu_text = "; ".join(
+            f"{item.get('name') or 'n/a'} (driver {item.get('driver_version') or 'n/a'})"
+            for item in gpus
+            if isinstance(item, dict)
+        ) or "n/a"
+    elif isinstance(gpus, dict):
+        gpu_text = f"{gpus.get('name') or 'n/a'} (driver {gpus.get('driver_version') or 'n/a'})"
+    else:
+        gpu_text = "n/a"
+    return (
+        f"Environment: GPU: {gpu_text}; CPU: {environment.get('cpu') or 'n/a'}; "
+        f"BYOND: {environment.get('byond_version') or 'n/a'}; "
+        f"OS: {environment.get('os') or 'n/a'}; Python: {environment.get('python') or 'n/a'}"
+    )
+
+
+def write_summary(output, manifest):
+    options = manifest.get("options") or {}
+    headers = (
+        "Variant",
+        "Scene",
+        "Features/Preset",
+        "Repeat",
+        "Server CPU mean/max %",
+        "Server RSS peak MiB",
+        "Client CPU mean/max %",
+        "Client RSS peak MiB",
+        "Client GPU util mean/peak %",
+        "GPU dedicated peak MiB",
+        "Frame mean/p95 ms",
+        "Dropped frames",
+        "Client window",
+    )
+    lines = [
+        "# Performance summary",
+        "",
+        f"Source commit: `{manifest.get('source_commit', '')}`",
+        "",
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join("---" for _ in headers) + " |",
+    ]
+    for run in manifest.get("runs") or []:
+        server = run.get("server_resources") or {}
+        client = run.get("client_resources") or {}
+        frames = run.get("frame_times") or {}
+        if frames.get("available"):
+            frame_text = _fmt_pair(frames.get("mean_ms"), frames.get("p95_ms"))
+            dropped_text = (
+                str(frames.get("dropped"))
+                if frames.get("dropped") is not None
+                else "n/a"
+            )
+        else:
+            frame_text = "n/a"
+            dropped_text = "n/a"
+        row = (
+            str(run.get("variant", "n/a")),
+            str(run.get("scene", "n/a")),
+            _features_label(run, options),
+            str(run.get("repeat", "n/a")),
+            _fmt_pair(
+                server.get("mean_cpu_pct_one_core"),
+                server.get("max_cpu_pct_one_core"),
+            ),
+            _fmt_number(server.get("peak_rss_mib")),
+            _fmt_pair(
+                client.get("mean_cpu_pct_one_core"),
+                client.get("max_cpu_pct_one_core"),
+            ),
+            _fmt_number(client.get("peak_rss_mib")),
+            _fmt_gpu_pair(client, "gpu_util_max_pct"),
+            _fmt_gpu_peak(client, "gpu_dedicated_mib"),
+            frame_text,
+            dropped_text,
+            _window_label(run.get("client_window")),
+        )
+        lines.append("| " + " | ".join(row) + " |")
+    lines += ["", _environment_line(manifest.get("environment") or {})]
+    (output / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -184,6 +544,13 @@ def main():
     parser.add_argument("--timeout", type=int, default=240, help="wall-second timeout per server (default: 240)")
     parser.add_argument("--no-profile", action="store_true", help="disable procedure profiling")
     parser.add_argument("--observe-port", type=int, help="wait for a DreamSeeker spectator on this port before warming up")
+    parser.add_argument("--byond-bin", help="directory containing DreamMaker, DreamDaemon and DreamSeeker")
+    parser.add_argument("--client", action="store_true", help="launch DreamSeeker automatically after the scene is ready")
+    parser.add_argument("--client-pid", type=int, help="PID of an already running DreamSeeker client to sample")
+    parser.add_argument("--preset", choices=tuple(RENDER_PRESETS), help="render scene feature preset")
+    parser.add_argument("--features", help="comma-separated render scene features")
+    parser.add_argument("--sample-interval", type=float, default=0.5, help="resource sampling interval in seconds (default: 0.5)")
+    parser.add_argument("--presentmon", help="path to the PresentMon executable (default: search PATH)")
     args = parser.parse_args()
     if args.clustered and args.scene != "particles":
         parser.error("--clustered requires --scene particles")
@@ -191,9 +558,36 @@ def main():
         parser.error("Require at least 1 warmup second, 4 measurement seconds, 1 repeat, and a positive timeout")
     if args.observe_port is not None and not 1024 <= args.observe_port <= 65535:
         parser.error("The DreamSeeker port must be between 1024 and 65535")
-    for command in ("DreamMaker", "DreamDaemon"):
-        if not shutil.which(command):
-            parser.error(f"{command} is required on PATH")
+    if args.scene == "render" and args.observe_port is None:
+        parser.error("--scene render requires --observe-port")
+    if args.client and args.observe_port is None:
+        parser.error("--client requires --observe-port")
+    if args.client_pid is not None:
+        if args.observe_port is None:
+            parser.error("--client-pid requires --observe-port")
+        if args.client:
+            parser.error("--client-pid conflicts with --client")
+        if args.client_pid <= 0:
+            parser.error("--client-pid must be a positive integer")
+    if args.preset is not None and args.features is not None:
+        parser.error("--preset and --features are mutually exclusive")
+    if (args.preset is not None or args.features is not None) and args.scene != "render":
+        parser.error("--preset and --features require --scene render")
+    if not (args.sample_interval > 0):
+        parser.error("--sample-interval must be positive")
+    if args.scene == "render":
+        try:
+            resolve_render_features(args.preset, args.features)
+        except ValueError as exc:
+            parser.error(str(exc))
+    try:
+        byond_bin = resolve_byond_bin(args.byond_bin)
+    except RuntimeError as exc:
+        parser.error(str(exc))
+    try:
+        presentmon = find_presentmon(args.presentmon)
+    except FileNotFoundError as exc:
+        parser.error(f"PresentMon not found: {exc}")
 
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     output = OUTPUT / f"{timestamp}-{os.getpid()}"
@@ -203,6 +597,7 @@ def main():
     manifest = {
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "options": vars(args),
+        "environment": collect_environment(byond_bin),
         "runs": [],
     }
     stages = {variant: output / variant for variant in variants}
@@ -217,15 +612,21 @@ def main():
         manifest["baseline_revision"] = reference
         manifest["baseline_files"] = BASELINE_FILES
     with ThreadPoolExecutor(max_workers=len(stages)) as workers:
-        list(workers.map(build, stages.values()))
+        list(workers.map(lambda stage: build(stage, byond_bin), stages.values()))
     for repeat in range(1, args.repeats + 1):
         # Alternate the order so one variant does not always run on a warmer host.
         ordered = variants if repeat % 2 else tuple(reversed(variants))
-        for scene in (args.scene,) if args.scene else SCENES:
+        for scene in (args.scene,) if args.scene else DEFAULT_SCENES:
             for variant in ordered:
-                metrics = run_scene(stages[variant], scene, repeat, args)
+                try:
+                    metrics = run_scene(stages[variant], scene, repeat, args, byond_bin, presentmon)
+                except subprocess.TimeoutExpired as exc:
+                    raise RuntimeError(
+                        f"Benchmark timed out after {exc.timeout}s. See {output} logs"
+                    ) from exc
                 manifest["runs"].append(metrics)
                 (output / "results.json").write_text(json.dumps(manifest, indent=2) + "\n")
+                write_summary(output, manifest)
     print(output / "results.json")
 
 

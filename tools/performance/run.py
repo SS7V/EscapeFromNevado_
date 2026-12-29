@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import time
 from urllib.parse import urlencode
 
@@ -39,6 +40,7 @@ ASSET_LITERAL = re.compile(r"'([^'\n]+\.(?:ogg|dmi|wav|png|jpg|mid))'", re.IGNOR
 MEASUREMENT_MARKER = "Performance scene measurement started:"
 READY_MARKER = "Performance scene ready for a DreamSeeker client"
 BYOND_COMMANDS = ("DreamMaker", "DreamDaemon", "DreamSeeker")
+BUILD_TIMEOUT = 600
 
 
 def byond_executable(byond_bin, command):
@@ -135,13 +137,19 @@ def stage_sources(stage):
 def build(stage, byond_bin):
     print(f"Building {stage.name}", flush=True)
     compile_log = stage / "compile.log"
-    with compile_log.open("w") as log:
-        result = subprocess.run(
-            [str(byond_executable(byond_bin, "DreamMaker")), "performance.dme"],
-            cwd=stage,
-            stdout=log,
-            stderr=subprocess.STDOUT,
-        )
+    try:
+        with compile_log.open("w") as log:
+            result = subprocess.run(
+                [str(byond_executable(byond_bin, "DreamMaker")), "performance.dme"],
+                cwd=stage,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                timeout=BUILD_TIMEOUT,
+            )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(
+            f"DreamMaker timed out after {BUILD_TIMEOUT}s for {stage.name}. See {compile_log}"
+        ) from exc
     if result.returncode or not (stage / "performance.dmb").is_file():
         raise RuntimeError(f"DreamMaker failed for {stage.name}. See {compile_log}")
 
@@ -204,7 +212,7 @@ def monitor_scene(
         if metrics_file.exists():
             end_mono = time.monotonic()
             process.wait(timeout=max(0.0, deadline - end_mono))
-            return start_mono, end_mono
+            return start_mono, end_mono, process.returncode
         if process.poll() is not None:
             raise RuntimeError(
                 f"Server exited before metrics. See {runtime_log} and {metrics_file}"
@@ -259,6 +267,7 @@ def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
     sampler_error = None
     start_mono = None
     end_mono = None
+    server_returncode = None
     client_pid = args.client_pid
     client_window = None
     frame_times = {"available": False, "reason": "PresentMon was not started"}
@@ -292,16 +301,21 @@ def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
         deadline = time.monotonic() + args.timeout
         if args.client:
             wait_for_ready(process, server_log, runtime_log, args.timeout, deadline)
-            with client_log.open("w") as log:
-                client_process = subprocess.Popen(
-                    [
-                        str(byond_executable(byond_bin, "DreamSeeker")),
-                        f"byond://127.0.0.1:{args.observe_port}",
-                    ],
-                    cwd=stage,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                )
+            try:
+                with client_log.open("w") as log:
+                    client_process = subprocess.Popen(
+                        [
+                            str(byond_executable(byond_bin, "DreamSeeker")),
+                            f"byond://127.0.0.1:{args.observe_port}",
+                        ],
+                        cwd=stage,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                    )
+            except OSError as exc:
+                raise RuntimeError(
+                    f"Failed to launch DreamSeeker. See {client_log} and {server_log}: {exc}"
+                ) from exc
             client_pid = client_process.pid
         if client_pid is None:
             frame_times["reason"] = "no client process sampled"
@@ -321,7 +335,7 @@ def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
             if presentmon is not None and client_pid is not None
             else None
         )
-        start_mono, end_mono = monitor_scene(
+        start_mono, end_mono, server_returncode = monitor_scene(
             process, logs, args.timeout, client_process, client_log, on_marker, deadline
         )
         if presentmon_process is not None:
@@ -358,6 +372,13 @@ def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
     # BYOND 516 on Windows can exit nonzero while tearing down the world after writing metrics.
     if not metrics_file.is_file():
         raise RuntimeError(f"Benchmark failed. See {server_log} and {runtime_log}")
+    if server_returncode not in (0, None):
+        print(
+            f"Warning: server exited with code {server_returncode}. "
+            f"See {server_log} and {runtime_log}",
+            file=sys.stderr,
+            flush=True,
+        )
     _, marker, measured = runtime_log.read_text(errors="replace").partition(MEASUREMENT_MARKER)
     if not marker or "runtime error:" in measured:
         raise RuntimeError(f"Benchmark runtime error or missing measurement marker in {runtime_log}")
@@ -379,6 +400,7 @@ def run_scene(stage, scene, repeat, args, byond_bin, presentmon):
     metrics["server_resources"] = {"samples": relative_samples, **summaries["server"]}
     if client_pid is not None:
         metrics["client_resources"] = {"samples": relative_samples, **summaries["client"]}
+    metrics["server_returncode"] = server_returncode
     metrics["client_window"] = client_window
     metrics["frame_times"] = frame_times
     metrics["resources_window_seconds"] = (
@@ -429,7 +451,7 @@ def _features_label(run, options):
         if options.get("features") is not None:
             return str(options["features"]) or "none"
         return "clean" if run.get("scene") == "render" else "n/a"
-    if options.get("scene") == "render":
+    if run.get("scene") == "render":
         if options.get("features"):
             return str(options["features"])
         return str(options.get("preset") or "default")

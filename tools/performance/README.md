@@ -10,7 +10,7 @@ is appended to the staged `performance.dme`.
 
 ## Requirements
 
-- Python 3 with only the standard library (no extra packages).
+- Python 3.10+ with only the standard library (no extra packages); annotations use PEP 604 unions and built-in generics without `from __future__ import annotations`.
 - A BYOND installation containing `DreamMaker`, `DreamDaemon` and `DreamSeeker`.
   Pass its `bin` directory with `--byond-bin PATH`, or have it on `PATH` /
   the standard install directories (`C:\Program Files (x86)\BYOND\bin`,
@@ -115,16 +115,29 @@ Without `--client` the runner starts the server in observe mode, prints the
 `byond://127.0.0.1:<port>` address, and waits. Connect DreamSeeker manually
 (e.g. `"C:\Program Files (x86)\BYOND\bin\DreamSeeker.exe" byond://127.0.0.1:7777`)
 once the server log contains `Performance scene ready for a DreamSeeker client`.
-To sample that client too, pass its process ID with `--client-pid`. A
-`--client-pid` process is only observed: the runner samples it but never kills
-it. `--client` and `--client-pid` are mutually exclusive, and `--client-pid`
-also requires `--observe-port`.
+That manual client is not sampled unless you pass its PID with `--client-pid`.
+A `--client-pid` process is only observed: the runner samples it from server
+startup but never kills it. `--client` and `--client-pid` are mutually
+exclusive, and `--client-pid` also requires `--observe-port`.
+
+With `--client-pid` the PID must already be known when the runner starts, so
+the order is:
+
+1. Start the DreamSeeker pager/process whose PID you will sample and note its
+   PID (e.g. `Get-Process DreamSeeker`). Do not connect it yet.
+2. Start the runner with `--client-pid <pid>`. It starts DreamDaemon and the
+   sampler immediately; the target simply reports `null` until the process is
+   visible.
+3. Once the server log shows `Performance scene ready for a DreamSeeker client`,
+   connect that DreamSeeker instance to `byond://127.0.0.1:<port>` (if the
+   connection opens a different DreamSeeker process, its PID is the one to
+   sample instead).
 
 ```powershell
-# Terminal 1: server waits for a manual client
+# Without sampling the client: runner waits, you connect DreamSeeker manually
 python tools/performance/run.py --scene render --variant current --preset default --observe-port 7777 --warmup 6 --seconds 12
 
-# Or, after starting DreamSeeker yourself, let the runner sample it:
+# Sampling an already running DreamSeeker PID: start it first, then run
 python tools/performance/run.py --scene render --variant current --preset default --observe-port 7777 --client-pid 12345 --warmup 6 --seconds 12
 ```
 
@@ -147,7 +160,8 @@ false` and a reason pointing at `presentmon.log`.
 - `--byond-bin PATH` — directory with BYOND binaries.
 - `--sample-interval SECONDS` — resource sampling interval (default `0.5`).
 - `--warmup N` / `--seconds N` — warmup and measurement in in-game seconds
-  (defaults 8/30; scene enforces at least 4 measured seconds).
+  (defaults 8/30). The runner's argument validation requires `warmup >= 1` and
+  `seconds >= 4`; the scene itself does not clamp the duration.
 - `--repeats N` — independent server runs per scene/variant (default 3).
 - `--timeout N` — wall-clock timeout per server run in seconds (default 240).
   Compilation has its own 600-second timeout.
@@ -175,10 +189,11 @@ false` and a reason pointing at `presentmon.log`.
 - `source_commit`, `options`, `environment` (OS, Python, GPU names/driver, CPU,
   BYOND version when available), and `runs`.
 - Each run includes scene metrics from `scene-metrics.json`:
-  `scene`, `fps`, `wall_seconds`, `game_seconds`, `pulses`, `sites`,
-  `particle_impacts`, `muzzle_flashes`, `laser_impacts`, `fixture_callbacks`,
-  peak visible holders/effects/sparks, `subsystem_fires`; for `render` also
-  `features` and `client_view`.
+  `scene`, `seed`, `fps`, `observers`, `wall_seconds`, `game_seconds`, `pulses`,
+  `sites`, `pulse_interval_ds`, `particle_impacts`, `muzzle_flashes`,
+  `laser_impacts`, `fixture_callbacks`, `peak_visible_holders`,
+  `peak_impact_smoke`, `peak_visible_effects`, `peak_sparks`, and
+  `subsystem_fires`; for `render` also `features` and `client_view`.
 - `server_resources` (and `client_resources` when a client PID was sampled):
   - `samples` — relative path to `scene-resource-samples.jsonl` (samples
     clipped to the measurement window).
@@ -213,7 +228,7 @@ maximum across engine types; dedicated/shared counters are summed per PID.
 | --- | --- |
 | Variant | `current` or `baseline` |
 | Scene | `particles`, `effects` or `render` |
-| Features/Preset | render feature list or preset name; `n/a` otherwise |
+| Features/Preset | render feature list (e.g. `filters,fov,parallax,particles`), the preset name when the resolved feature list is empty and a preset was given (e.g. `clean`), or `none` for an empty list from `--features ""`; `n/a` for non-render scenes |
 | Repeat | repeat index |
 | Server CPU mean/max % | server mean/max CPU as % of one core |
 | Server RSS peak MiB | server peak working set |
@@ -234,12 +249,14 @@ is listed at the bottom.
   second, so a 0.5 s `--sample-interval` cannot produce faster GPU data. PDH
   reports per-engine utilization (already an engine-cycle maximum over its
   sampling interval), and the stand records the maximum engine value per
-  sample. The first PowerShell tick and early samples can be delayed while the
-  counter sets warm up, so short measurement windows may contain fewer GPU
-  samples than CPU/RSS samples. For an idle or GPU-less PID the counters may
-  report `0.0` or empty engine maps; that is not an error. On non-Windows or
-  when GPU counter sets are missing, `gpu_supported` is `false` and GPU fields
-  are `null`.
+  sample. Every sample line contains both process fields (CPU/RSS) and GPU
+  fields for each target; there is no separate GPU sample counter. The first
+  PowerShell tick can be delayed while the counter sets warm up, so short
+  measurement windows may yield fewer total samples (and early samples can
+  show `0.0` or empty engine maps before counters warm up). For an idle or
+  GPU-less PID the counters may also report `0.0` or empty engine maps; that is
+  not an error. On non-Windows or when GPU counter sets are missing,
+  `gpu_supported` is `false` and GPU fields are `null`.
 - **Frame times need PresentMon.** Without PresentMon installed (or if it
   fails/needs elevated ETW permissions), `frame_times.available` is `false`
   with a reason. Frame times are derived from PresentMon's `msBetweenPresents`
@@ -264,10 +281,14 @@ is listed at the bottom.
 - **Linux sampler runtime is unverified.** The `/proc` sampler path exists and
   returns CPU/RSS without GPU data, but it is not exercised by the Windows GPU
   setup. GPU metrics and `client_window` are Windows-only.
-- **Staging/build.** Each run copies the working tree (tracked plus untracked
-  non-ignored files) into the output directory and compiles `performance.dme`
-  there with `DreamMaker` (up to 600 s). `--baseline` reads effect sources from
-  git and does not require checking out the old revision.
+- **Staging/build.** Staging and compilation happen once per selected variant
+  before the repeat loop, not per run: the working tree (tracked plus untracked
+  non-ignored files) is copied into the output directory and `performance.dme`
+  is compiled there with `DreamMaker` (up to 600 s). With `--variant baseline`
+  the three effect source files in the staged copy are replaced from
+  `--baseline-ref`; with `--variant both` the baseline stage starts as a copy
+  of the current stage with those three files replaced. No git checkout is
+  required; when both variants are selected they compile concurrently.
 
 ## Tests
 

@@ -21,7 +21,8 @@ SUBSYSTEM_DEF(circuit_component)
 		currentrun_index = 1
 
 	while(currentrun_index <= length(currentrun))
-		var/datum/callback/to_call = currentrun[currentrun_index++]
+		var/datum/callback/to_call = currentrun[currentrun_index]
+		currentrun[currentrun_index++] = null
 
 		if(!QDELETED(to_call))
 			to_call.user = null
@@ -73,6 +74,9 @@ SUBSYSTEM_DEF(circuit_component)
 		instant_run_callbacks_to_run = list()
 		for(var/i in 1 to length(instant_run_currentrun))
 			var/datum/callback/to_call = instant_run_currentrun[i]
+			instant_run_currentrun[i] = null
+			if(QDELETED(to_call))
+				continue
 			to_call.user = null
 			to_call.InvokeAsync(received_inputs)
 			qdel(to_call)

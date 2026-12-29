@@ -16,6 +16,7 @@ SUBSYSTEM_DEF(blackmarket)
 	var/list/obj/machinery/ltsrbt/telepads = list()
 	/// Currently queued purchases.
 	var/list/queued_purchases = list()
+	var/purchase_index = 1
 
 /datum/controller/subsystem/blackmarket/Initialize(timeofday)
 	for(var/market in subtypesof(/datum/blackmarket_market))
@@ -35,69 +36,65 @@ SUBSYSTEM_DEF(blackmarket)
 	. = ..()
 
 /datum/controller/subsystem/blackmarket/fire(resumed)
-	while(length(queued_purchases))
-		var/datum/blackmarket_purchase/purchase = queued_purchases[1]
-		queued_purchases.Cut(1,2)
-
-		// Uh oh, uplink is gone. We will just keep the money and you will not get your order.
-		if(!purchase.uplink || QDELETED(purchase.uplink))
-			queued_purchases -= purchase
-			qdel(purchase)
-			continue
-
-		switch(purchase.method)
-			// Find a ltsrbt pad and make it handle the shipping.
-			if(SHIPPING_METHOD_LTSRBT)
-				if(!telepads.len)
-					continue
-				// Prioritize pads that don't have a cooldown active.
-				var/free_pad_found = FALSE
-				for(var/obj/machinery/ltsrbt/pad in telepads)
-					if(pad.recharge_cooldown)
-						continue
-					pad.add_to_queue(purchase)
-					queued_purchases -= purchase
-					free_pad_found = TRUE
-					break
-
-				if(free_pad_found)
-					continue
-
-				var/obj/machinery/ltsrbt/pad = pick(telepads)
-
-				to_chat(recursive_loc_check(purchase.uplink.loc, /mob), span_notice("[purchase.uplink] flashes a message noting that the order is being processed by [pad]."))
-
-				queued_purchases -= purchase
-				pad.add_to_queue(purchase)
-			// Get random area, throw it somewhere there.
-			if(SHIPPING_METHOD_TELEPORT)
-				var/turf/targetturf = get_safe_random_station_turf()
-				// This shouldn't happen.
-				if (!targetturf)
-					continue
-
-				to_chat(recursive_loc_check(purchase.uplink.loc, /mob), span_notice("[purchase.uplink] flashes a message noting that the order is being teleported to [get_area(targetturf)] in 60 seconds."))
-
-				// do_teleport does not want to teleport items from nullspace, so it just forceMoves and does sparks.
-				addtimer(CALLBACK(src, /datum/controller/subsystem/blackmarket/proc/fake_teleport, purchase.entry.spawn_item(), targetturf), 60 SECONDS)
-				queued_purchases -= purchase
-				qdel(purchase)
-			// Get the current location of the uplink if it exists, then throws the item from space at the station from a random direction.
-			if(SHIPPING_METHOD_LAUNCH)
-				var/startSide = pick(GLOB.cardinals)
-				var/turf/T = get_turf(purchase.uplink)
-				var/pickedloc = spaceDebrisStartLoc(startSide, T.z)
-
-				var/atom/movable/item = purchase.entry.spawn_item(pickedloc)
-				item.throw_at(purchase.uplink, 3, 3, spin = FALSE)
-
-				to_chat(recursive_loc_check(purchase.uplink.loc, /mob), span_notice("[purchase.uplink] flashes a message noting the order is being launched at the station from [dir2text(startSide)]."))
-
-				queued_purchases -= purchase
-				qdel(purchase)
-
+	while(purchase_index <= length(queued_purchases))
+		var/datum/blackmarket_purchase/purchase = queued_purchases[purchase_index]
+		queued_purchases[purchase_index++] = null
+		process_purchase(purchase)
 		if(MC_TICK_CHECK)
 			break
+
+	// Compact only when at least half the queue has been consumed.
+	if(purchase_index > 1 && (purchase_index - 1) * 2 >= length(queued_purchases))
+		queued_purchases.Cut(1, purchase_index)
+		purchase_index = 1
+
+/datum/controller/subsystem/blackmarket/proc/process_purchase(datum/blackmarket_purchase/purchase)
+	// Uh oh, uplink is gone. We will just keep the money and you will not get your order.
+	if(!purchase.uplink || QDELETED(purchase.uplink))
+		qdel(purchase)
+		return
+
+	switch(purchase.method)
+		// Find a ltsrbt pad and make it handle the shipping.
+		if(SHIPPING_METHOD_LTSRBT)
+			if(!telepads.len)
+				return
+			// Prioritize pads that don't have a cooldown active.
+			for(var/obj/machinery/ltsrbt/pad in telepads)
+				if(pad.recharge_cooldown)
+					continue
+				pad.add_to_queue(purchase)
+				return
+
+			var/obj/machinery/ltsrbt/pad = pick(telepads)
+
+			to_chat(recursive_loc_check(purchase.uplink.loc, /mob), span_notice("[purchase.uplink] flashes a message noting that the order is being processed by [pad]."))
+
+			pad.add_to_queue(purchase)
+		// Get random area, throw it somewhere there.
+		if(SHIPPING_METHOD_TELEPORT)
+			var/turf/targetturf = get_safe_random_station_turf()
+			// This shouldn't happen.
+			if (!targetturf)
+				return
+
+			to_chat(recursive_loc_check(purchase.uplink.loc, /mob), span_notice("[purchase.uplink] flashes a message noting that the order is being teleported to [get_area(targetturf)] in 60 seconds."))
+
+			// do_teleport does not want to teleport items from nullspace, so it just forceMoves and does sparks.
+			addtimer(CALLBACK(src, /datum/controller/subsystem/blackmarket/proc/fake_teleport, purchase.entry.spawn_item(), targetturf), 60 SECONDS)
+			qdel(purchase)
+		// Get the current location of the uplink if it exists, then throws the item from space at the station from a random direction.
+		if(SHIPPING_METHOD_LAUNCH)
+			var/startSide = pick(GLOB.cardinals)
+			var/turf/T = get_turf(purchase.uplink)
+			var/pickedloc = spaceDebrisStartLoc(startSide, T.z)
+
+			var/atom/movable/item = purchase.entry.spawn_item(pickedloc)
+			item.throw_at(purchase.uplink, 3, 3, spin = FALSE)
+
+			to_chat(recursive_loc_check(purchase.uplink.loc, /mob), span_notice("[purchase.uplink] flashes a message noting the order is being launched at the station from [dir2text(startSide)]."))
+
+			qdel(purchase)
 
 /// Used to make a teleportation effect as do_teleport does not like moving items from nullspace.
 /datum/controller/subsystem/blackmarket/proc/fake_teleport(atom/movable/item, turf/target)

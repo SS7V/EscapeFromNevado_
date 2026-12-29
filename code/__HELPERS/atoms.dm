@@ -12,9 +12,9 @@
 /atom/proc/get_all_contents_type(type)
 	var/list/processing_list = list(src)
 	. = list()
-	while(length(processing_list))
-		var/atom/checked_atom = processing_list[1]
-		processing_list.Cut(1, 2)
+	var/i = 0
+	while(i < length(processing_list))
+		var/atom/checked_atom = processing_list[++i]
 		processing_list += checked_atom.contents
 		if(istype(checked_atom, type))
 			. += checked_atom

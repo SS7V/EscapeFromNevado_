@@ -7,23 +7,26 @@ SUBSYSTEM_DEF(radiation)
 	/// A list of radiation sources (/datum/radiation_pulse_information) that have yet to process.
 	/// Do not interact with this directly, use `radiation_pulse` instead.
 	var/list/datum/radiation_pulse_information/processing = list()
+	var/pulse_index = 1
 
 /datum/controller/subsystem/radiation/fire(resumed)
-	while (processing.len)
-		var/datum/radiation_pulse_information/pulse_information = popleft(processing)
-
-		var/datum/weakref/source_ref = pulse_information.source_ref
-		var/atom/source = source_ref.resolve()
-		if (isnull(source))
-			continue
-
-		pulse(source, pulse_information)
+	while (pulse_index <= length(processing))
+		var/datum/radiation_pulse_information/pulse_information = processing[pulse_index]
+		processing[pulse_index++] = null
+		var/atom/source = pulse_information.source_ref.resolve()
+		if (!isnull(source))
+			pulse(source, pulse_information)
 
 		if (MC_TICK_CHECK)
-			return
+			break
+
+	// Compact only when at least half the queue has been consumed.
+	if (pulse_index > 1 && (pulse_index - 1) * 2 >= length(processing))
+		processing.Cut(1, pulse_index)
+		pulse_index = 1
 
 /datum/controller/subsystem/radiation/stat_entry(msg)
-	msg = "[msg] | Pulses: [processing.len]"
+	msg = "[msg] | Pulses: [length(processing) - pulse_index + 1]"
 	return ..()
 
 /datum/controller/subsystem/radiation/proc/pulse(atom/source, datum/radiation_pulse_information/pulse_information)

@@ -5,6 +5,7 @@ SUBSYSTEM_DEF(circuit_component)
 
 	var/list/callbacks_to_invoke = list()
 	var/list/currentrun = list()
+	var/currentrun_index = 1
 
 	var/list/instant_run_stack = list()
 
@@ -17,21 +18,21 @@ SUBSYSTEM_DEF(circuit_component)
 	if(!resumed)
 		currentrun = callbacks_to_invoke.Copy()
 		callbacks_to_invoke.Cut()
+		currentrun_index = 1
 
-	while(length(currentrun))
-		var/datum/callback/to_call = currentrun[1]
-		currentrun.Cut(1,2)
+	while(currentrun_index <= length(currentrun))
+		var/datum/callback/to_call = currentrun[currentrun_index++]
 
-		if(QDELETED(to_call))
-			continue
-
-		to_call.user = null
-		to_call.InvokeAsync()
-		qdel(to_call)
-
+		if(!QDELETED(to_call))
+			to_call.user = null
+			to_call.InvokeAsync()
+			qdel(to_call)
 
 		if(MC_TICK_CHECK)
 			return
+
+	currentrun.Cut()
+	currentrun_index = 1
 
 /**
  * Adds a callback to be invoked when the next fire() is done. Used by the integrated circuit system.
@@ -70,9 +71,8 @@ SUBSYSTEM_DEF(circuit_component)
 	while(length(instant_run_callbacks_to_run))
 		var/list/instant_run_currentrun = instant_run_callbacks_to_run
 		instant_run_callbacks_to_run = list()
-		while(length(instant_run_currentrun))
-			var/datum/callback/to_call = instant_run_currentrun[1]
-			instant_run_currentrun.Cut(1,2)
+		for(var/i in 1 to length(instant_run_currentrun))
+			var/datum/callback/to_call = instant_run_currentrun[i]
 			to_call.user = null
 			to_call.InvokeAsync(received_inputs)
 			qdel(to_call)

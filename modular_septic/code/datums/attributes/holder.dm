@@ -133,12 +133,11 @@
  * Sets a mob as our owner
  */
 /datum/attribute_holder/proc/set_parent(mob/new_parent)
-	if(new_parent)
-		parent = new_parent
-		new_parent.attributes = src
-	else
+	if(parent?.attributes == src)
 		parent.attributes = null
-		parent = null
+	parent = new_parent
+	if(parent)
+		parent.attributes = src
 	update_attributes()
 
 /**
@@ -302,8 +301,7 @@
 		else
 			success_result = DICE_FAILURE
 	if(CHECK_MULTIPLE_BITFIELDS(return_flags, RETURN_DICE_SUCCESS|RETURN_DICE_DIFFERENCE))
-		return alist(RETURN_DICE_INDEX_SUCCESS = success_result, \
-					RETURN_DICE_INDEX_DIFFERENCE = difference)
+		return list(success_result, difference)
 	else if(return_flags & RETURN_DICE_DIFFERENCE)
 		return difference
 	return success_result

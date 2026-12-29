@@ -127,7 +127,7 @@
 	set_owner(null)
 	limb_flags |= BODYPART_CUT_AWAY
 
-	if(!phantom_owner.has_embedded_objects())
+	if(!QDELING(phantom_owner) && !phantom_owner.has_embedded_objects())
 		phantom_owner.clear_alert("embeddedobject")
 		SEND_SIGNAL(phantom_owner, COMSIG_CLEAR_MOOD_EVENT, "embedded")
 
@@ -168,7 +168,7 @@
 
 	cut_away_limb()
 	update_icon_dropped()
-	if(!(phantom_owner.status_flags & BUILDING_ORGANS))
+	if(!QDELING(phantom_owner) && !(phantom_owner.status_flags & BUILDING_ORGANS))
 		phantom_owner.update_health_hud() //update the healthdoll
 		phantom_owner.updatehealth()
 		phantom_owner.update_body()
@@ -413,6 +413,8 @@
 /obj/item/bodypart/proc/transfer_to_limb(obj/item/bodypart/new_limb, mob/living/carbon/was_owner)
 	if(owner)
 		drop_limb()
+	if(QDELETED(src))
+		return FALSE
 	if(new_limb)
 		forceMove(new_limb)
 	limb_flags &= ~BODYPART_CUT_AWAY

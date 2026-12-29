@@ -13,6 +13,11 @@
 	if(ispath(frill_blocker, /atom/movable/blocker) && GLOB.blocker_movables[frill_blocker])
 		vis_contents |= GLOB.blocker_movables[frill_blocker]
 
+/mob/Destroy()
+	. = ..()
+	if(istype(attributes))
+		QDEL_NULL(attributes)
+
 /mob/return_screentip(mob/user, params)
 	if(flags_1 & NO_SCREENTIPS_1)
 		return ""

@@ -323,9 +323,9 @@
 	QDEL_NULL(teeth_object)
 	QDEL_NULL(teeth_mod)
 	if(owner)
-		// The special flag is important, because otherwise mobs can die
-		// while undergoing transformation into different mobs.
-		drop_limb(FALSE, FALSE, FALSE, FALSE)
+		// The owner's teardown deletes its other limbs and organs separately.
+		var/owner_deleting = QDELING(owner)
+		drop_limb(special = owner_deleting, ignore_child_limbs = owner_deleting)
 	for(var/cavity_item in cavity_items)
 		qdel(cavity_item)
 		cavity_items -= cavity_item

@@ -3,21 +3,17 @@ GLOBAL_LIST_INIT(medicine_reagents, build_medicine_reagents())
 
 /proc/build_reagents_to_food()
 	. = list()
-	for (var/type in subtypesof(/obj/item/reagent_containers/food))
-		var/obj/item/reagent_containers/food/item = new type()
-		for(var/r in item.list_reagents)
+	// This index is built before atom initialization, so only type defaults are available.
+	for (var/obj/item/reagent_containers/food/food_type as anything in subtypesof(/obj/item/reagent_containers/food))
+		for(var/r in initial(food_type.list_reagents))
 			if (!.[r])
 				.[r] = list()
-			.[r] += type
-		qdel(item)
-	//dang plant snowflake
-	for (var/type in subtypesof(/obj/item/seeds))
-		var/obj/item/seeds/item = new type()
-		for(var/r in item.reagents_add)
+			.[r] += food_type
+	for (var/obj/item/seeds/seed_type as anything in subtypesof(/obj/item/seeds))
+		for(var/r in initial(seed_type.reagents_add))
 			if (!.[r])
 				.[r] = list()
-			.[r] += type
-		qdel(item)
+			.[r] += seed_type
 
 ///Just grab every craftable medicine you can think off
 /proc/build_medicine_reagents()

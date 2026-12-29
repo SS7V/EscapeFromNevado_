@@ -4488,6 +4488,7 @@
 #include "modular_septic\code\game\area\areas\space_areas.dm"
 #include "modular_septic\code\game\area\areas\space_station_13_areas.dm"
 #include "modular_septic\code\game\gamemodes\dynamic\dynamic_rulesets_roundstart.dm"
+#include "modular_septic\code\game\gamemodes\dynamic\concordia\dynamic_rulesets_roundstart.dm"
 #include "modular_septic\code\game\gamemodes\objectives\steal\_objective_item.dm"
 #include "modular_septic\code\game\gamemodes\objectives\steal\objective_items.dm"
 #include "modular_septic\code\game\gamemodes\objectives\steal\steal_objective.dm"

@@ -94,12 +94,12 @@
 // ~wound global lists
 // list in order of highest severity to lowest
 GLOBAL_LIST_INIT(global_wound_types, \
-		alist(WOUND_BLUNT = list(/datum/wound/blunt/critical, /datum/wound/blunt/severe, /datum/wound/blunt/moderate),
-		WOUND_ARTERY = list(/datum/wound/artery/dissect, /datum/wound/artery/tear),
-		WOUND_TENDON = list(/datum/wound/tendon/dissect, /datum/wound/tendon/tear),
-		WOUND_NERVE = list(/datum/wound/nerve/dissect, /datum/wound/nerve/tear),
-		WOUND_TEETH = list(/datum/wound/teeth),
-		WOUND_SPILL = list(/datum/wound/spill/brain, /datum/wound/spill/gut)))
+		list(list(/datum/wound/blunt/critical, /datum/wound/blunt/severe, /datum/wound/blunt/moderate),
+		list(/datum/wound/artery/dissect, /datum/wound/artery/tear),
+		list(/datum/wound/tendon/dissect, /datum/wound/tendon/tear),
+		list(/datum/wound/nerve/dissect, /datum/wound/nerve/tear),
+		list(/datum/wound/teeth),
+		list(/datum/wound/spill/brain, /datum/wound/spill/gut)))
 
 // every single type of wound that can be rolled naturally, in case you need to pull a random one
 GLOBAL_LIST_INIT(global_all_wound_types, \

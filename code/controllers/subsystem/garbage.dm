@@ -179,16 +179,23 @@ SUBSYSTEM_DEF(garbage)
 			break // Everything else is newer, skip them
 		count++
 
+		#if DM_VERSION < 515
+		var/ref_id = L[GC_QUEUE_ITEM_REF]
+		var/datum/D = locate(ref_id)
+		// A reused reference must still belong to the same deletion.
+		if(!D || D.gc_destroyed != L[GC_QUEUE_ITEM_GCD_DESTROYED])
+		#else
 		var/datum/D = L[GC_QUEUE_ITEM_REF]
-
+		var/ref_id = ref(D)
 		// 1 from the hard reference in the queue, and 1 from the variable used before this
 		// If that's all we've got, send er off
-		if (refcount(D) == REFS_WE_EXPECT)
+		if(refcount(D) == REFS_WE_EXPECT)
+		#endif
 			++gcedlasttick
 			++totalgcs
 			pass_counts[level]++
 			#ifdef REFERENCE_TRACKING
-			reference_find_on_fail -= ref(D) //It's deleted we don't care anymore.
+			reference_find_on_fail -= ref_id
 			#endif
 			if (MC_TICK_CHECK)
 				return
@@ -206,8 +213,12 @@ SUBSYSTEM_DEF(garbage)
 				#ifdef REFERENCE_TRACKING
 				// Decides how many refs to look for (potentially)
 				// Based off the remaining and the ones we can account for
+				#if DM_VERSION < 515
+				var/remaining_refs = INFINITY
+				#else
 				var/remaining_refs = refcount(D) - REFS_WE_EXPECT
-				if(reference_find_on_fail[ref(D)])
+				#endif
+				if(reference_find_on_fail[ref_id])
 					INVOKE_ASYNC(D, TYPE_PROC_REF(/datum,find_references), remaining_refs)
 					ref_searching = TRUE
 				#ifdef GC_FAILURE_HARD_LOOKUP
@@ -215,13 +226,16 @@ SUBSYSTEM_DEF(garbage)
 					INVOKE_ASYNC(D, TYPE_PROC_REF(/datum,find_references), remaining_refs)
 					ref_searching = TRUE
 				#endif
-				reference_find_on_fail -= ref(D)
+				reference_find_on_fail -= ref_id
 				#endif
 				var/type = D.type
 				var/datum/qdel_item/I = items[type]
 
-				var/message = "## TESTING: GC: -- [ref(D)] | [type] was unable to be GC'd -- (ref count of [refcount(D)])"
-				log_world(message)
+				#if DM_VERSION < 515
+				log_world("## TESTING: GC: -- [ref_id] | [type] was unable to be GC'd")
+				#else
+				log_world("## TESTING: GC: -- [ref_id] | [type] was unable to be GC'd -- (ref count of [refcount(D)])")
+				#endif
 
 				var/detail = D.dump_harddel_info()
 				if(detail)
@@ -275,7 +289,11 @@ SUBSYSTEM_DEF(garbage)
 		D.gc_destroyed = queue_time
 
 	var/list/queue = queues[level]
+	#if DM_VERSION < 515
+	queue[++queue.len] = list(queue_time, ref(D), D.gc_destroyed)
+	#else
 	queue[++queue.len] = list(queue_time, D, D.gc_destroyed) // not += for byond reasons
+	#endif
 
 //this is mainly to separate things profile wise.
 /datum/controller/subsystem/garbage/proc/HardDelete(datum/D)

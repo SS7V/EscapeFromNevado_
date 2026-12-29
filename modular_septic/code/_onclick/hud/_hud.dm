@@ -142,6 +142,7 @@
 	QDEL_NULL(noise)
 	QDEL_NULL(sadness)
 	QDEL_NULL(pain_flash)
+	QDEL_NULL(fog_blocker)
 	QDEL_NULL(fov_holder)
 	QDEL_NULL(lookup)
 	QDEL_NULL(surrender)

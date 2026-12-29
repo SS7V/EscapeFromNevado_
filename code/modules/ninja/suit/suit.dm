@@ -85,9 +85,21 @@
 	cell.icon_state = "bscell"
 
 /obj/item/clothing/suit/space/space_ninja/Destroy()
+	set_energy_katana(null)
 	QDEL_NULL(spark_system)
 	QDEL_NULL(cell)
 	return ..()
+
+/obj/item/clothing/suit/space/space_ninja/proc/set_energy_katana(obj/item/energy_katana/new_katana)
+	if(energyKatana)
+		UnregisterSignal(energyKatana, COMSIG_PARENT_QDELETING)
+	energyKatana = new_katana
+	if(energyKatana)
+		RegisterSignal(energyKatana, COMSIG_PARENT_QDELETING, PROC_REF(on_katana_deleted))
+
+/obj/item/clothing/suit/space/space_ninja/proc/on_katana_deleted(datum/source)
+	SIGNAL_HANDLER
+	set_energy_katana(null)
 
 // seal the cell in the ninja outfit
 /obj/item/clothing/suit/space/space_ninja/toggle_spacesuit_cell(mob/user)

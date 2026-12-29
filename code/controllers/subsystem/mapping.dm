@@ -65,6 +65,12 @@ SUBSYSTEM_DEF(mapping)
 		if(!config || config.defaulted)
 			to_chat(world, span_boldannounce("Unable to load next or default map config, defaulting to Meta Station."))
 			config = old_config
+	for(var/ruleset_path in config.dynamic_forced_roundstart_rulesets)
+		GLOB.dynamic_forced_roundstart_ruleset += new ruleset_path
+	if(length(config.dynamic_forced_roundstart_rulesets))
+		var/english_rulesets = english_list(config.dynamic_forced_roundstart_rulesets)
+		log_admin("Current map ([config.map_name]) forces roundstart rulesets ([english_rulesets]).")
+		message_admins("Current map ([config.map_name]) forces roundstart rulesets ([english_rulesets]).")
 	initialize_biomes()
 	loadWorld()
 	repopulate_sorted_areas()

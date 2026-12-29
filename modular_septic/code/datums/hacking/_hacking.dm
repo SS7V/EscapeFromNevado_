@@ -285,6 +285,8 @@
 
 /datum/hacking/proc/unset_holder(atom/previous_holder)
 	holder = null
+	if(previous_holder.hacking == src)
+		previous_holder.hacking = null
 	UnregisterSignal(previous_holder, COMSIG_PARENT_QDELETING)
 	stop_hacking()
 

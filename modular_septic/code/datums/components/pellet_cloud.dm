@@ -75,13 +75,7 @@
 			// while buckshot may reach a target or miss it all in one tick, we also have to account for possible ricochets
 			// that may take a bit longer to hit the target
 			if(isnull(wound_info_by_part[hit_part]))
-				wound_info_by_part[hit_part] = alist(\
-					CLOUD_POSITION_DAMAGE = 0, \
-					CLOUD_POSITION_W_BONUS = 0, \
-					CLOUD_POSITION_BW_BONUS = 0, \
-					CLOUD_POSITION_O_BONUS = 0, \
-					CLOUD_POSITION_BO_BONUS = 0, \
-					CLOUD_POSITION_SHARPNESS = 0)
+				wound_info_by_part[hit_part] = list(0, 0, 0, 0, 0, 0)
 			// these account for decay
 			var/sharpness = projectile.get_sharpness()
 			var/armor_block = hit_carbon.run_armor_check(hit_part.body_zone, projectile.flag, sharpness = sharpness)

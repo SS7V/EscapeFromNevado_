@@ -110,7 +110,8 @@
 	if (cell)
 		QDEL_NULL(cell)
 	STOP_PROCESSING(SSobj, src)
-	return ..()
+	. = ..()
+	ammo_type = null // The parent deletes the casings in contents.
 
 /obj/item/gun/energy/handle_atom_del(atom/A)
 	if(A == cell)

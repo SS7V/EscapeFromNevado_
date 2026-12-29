@@ -310,6 +310,10 @@ SUBSYSTEM_DEF(performance_scene)
 		metrics["features"] = render_features
 		metrics["client_view"] = render_client_view
 	WRITE_FILE(file("[GLOB.log_directory]/scene-metrics.json"), json_encode(metrics))
+	// Close opened UIs while the client is still valid; world teardown logs out after client state is gone.
+	if(scene == "render" && ("tgui" in render_features))
+		for(var/client/viewer in GLOB.clients)
+			SStgui.close_user_uis(viewer.mob, viewer.prefs)
 	del(world)
 
 /datum/controller/subsystem/performance_scene/proc/subsystem_counts()

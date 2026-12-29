@@ -72,7 +72,7 @@ SUBSYSTEM_DEF(liquids)
 			phase_queue = active_immutables.Copy()
 		while(phase_index <= phase_queue.len)
 			var/turf/processing = phase_queue[phase_index++]
-			if(processing)
+			if(processing?.liquids?.immutable && active_immutables[processing])
 				processing.process_immutable_liquid()
 			if(MC_TICK_CHECK)
 				return
@@ -86,7 +86,7 @@ SUBSYSTEM_DEF(liquids)
 				evaporation_counter = 0
 		while(phase_index <= length(phase_queue))
 			var/turf/evaporating = phase_queue[phase_index++]
-			if(evaporating?.liquids && prob(EVAPORATION_CHANCE))
+			if(evaporating?.liquids && evaporation_queue[evaporating] && prob(EVAPORATION_CHANCE))
 				evaporating.liquids.process_evaporation()
 			if(MC_TICK_CHECK)
 				return
@@ -100,7 +100,7 @@ SUBSYSTEM_DEF(liquids)
 				fire_counter = 0
 		while(phase_index <= length(phase_queue))
 			var/turf/processing = phase_queue[phase_index++]
-			if(processing?.liquids)
+			if(processing?.liquids && processing_fire[processing])
 				processing.liquids.process_fire()
 			if(MC_TICK_CHECK)
 				return

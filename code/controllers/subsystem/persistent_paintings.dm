@@ -19,6 +19,23 @@ SUBSYSTEM_DEF(persistent_paintings)
 
 	return ..()
 
+/// Resolve the one-based TGUI selection against the current gallery.
+/datum/controller/subsystem/persistent_paintings/proc/get_portrait(tab, selected)
+	var/static/list/folders = list("library", "library_secure", "library_private")
+	if(!isnum(tab) || tab != round(tab) || tab < 1 || tab > folders.len)
+		return
+	var/folder = folders[tab]
+	var/list/gallery = paintings[folder]
+	if(!islist(gallery) || !isnum(selected) || selected != round(selected) || selected < 1 || selected > gallery.len)
+		return
+	var/list/portrait = gallery[selected]
+	if(!islist(portrait) || !portrait["md5"])
+		return
+	var/png = "data/paintings/[folder]/[portrait["md5"]].png"
+	if(!fexists(png))
+		return
+	return list("png" = png, "author" = portrait["author"], "title" = portrait["title"])
+
 /// Saves all persistent paintings
 /datum/controller/subsystem/persistent_paintings/proc/save_paintings()
 	for(var/obj/structure/sign/painting/painting_frame as anything in painting_frames)

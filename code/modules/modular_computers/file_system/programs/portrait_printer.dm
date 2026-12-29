@@ -37,7 +37,7 @@
 
 /datum/computer_file/program/portrait_printer/ui_act(action, params)
 	. = ..()
-	if(.)
+	if(. || action != "select")
 		return
 
 	//printer check!
@@ -50,16 +50,14 @@
 	if(printer.stored_paper < CANVAS_PAPER_COST)
 		to_chat(usr, span_notice("Printing error: Your printer needs at least [CANVAS_PAPER_COST] paper to print a canvas."))
 		return
-	printer.stored_paper -= CANVAS_PAPER_COST
 
 	//canvas printing!
-	var/list/tab2key = list("library", "library_secure", "library_private")
-	var/folder = tab2key[params["tab"]]
-	var/list/current_list = SSpersistent_paintings.paintings[folder]
-	var/list/chosen_portrait = current_list[params["selected"]]
+	var/list/chosen_portrait = SSpersistent_paintings.get_portrait(params["tab"], params["selected"])
+	if(!chosen_portrait)
+		return
 	var/author = chosen_portrait["author"]
 	var/title = chosen_portrait["title"]
-	var/png = "data/paintings/[folder]/[chosen_portrait["md5"]].png"
+	var/png = chosen_portrait["png"]
 	var/icon/art_icon = new(png)
 	var/obj/item/canvas/printed_canvas
 	var/art_width = art_icon.Width()
@@ -69,6 +67,9 @@
 		if(initial(printed_canvas.width) == art_width && initial(printed_canvas.height) == art_height)
 			printed_canvas = new canvas_type(get_turf(computer.physical))
 			break
+	if(!istype(printed_canvas))
+		return
+	printer.stored_paper -= CANVAS_PAPER_COST
 	printed_canvas.fill_grid_from_icon(art_icon)
 	printed_canvas.generated_icon = art_icon
 	printed_canvas.icon_generated = TRUE

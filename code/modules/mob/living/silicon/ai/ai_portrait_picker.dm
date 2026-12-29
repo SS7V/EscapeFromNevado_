@@ -48,11 +48,10 @@
 		return
 	switch(action)
 		if("select")
-			var/list/tab2key = list("library", "library_secure", "library_private")
-			var/folder = tab2key[params["tab"]]
-			var/list/current_list = SSpersistent_paintings.paintings[folder]
-			var/list/chosen_portrait = current_list[params["selected"]]
-			var/png = "data/paintings/[folder]/[chosen_portrait["md5"]].png"
+			var/list/chosen_portrait = SSpersistent_paintings.get_portrait(params["tab"], params["selected"])
+			if(!chosen_portrait)
+				return
+			var/png = chosen_portrait["png"]
 			var/icon/portrait_icon = new(png)
 			var/mob/living/ai = holder.mob
 			var/w = portrait_icon.Width()

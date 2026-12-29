@@ -35,17 +35,16 @@
 	. = ..()
 	add_filter("vision_cone", 1, alpha_mask_filter(render_source = FIELD_OF_VISION_MASK_RENDER_TARGET, flags = MASK_INVERSE))
 
-/atom/movable/screen/plane_master/game_world/backdrop(mob/mymob)
-	. = ..()
-	remove_filter("AO")
-	remove_filter("AO2")
-	remove_filter("AO3")
-	remove_filter("AO4")
-	if(istype(mymob) && mymob.client?.prefs.read_preference(/datum/preference/toggle/ambient_occlusion))
+/atom/movable/screen/plane_master/apply_ambient_occlusion(mob/mymob)
+	if(mymob?.client?.prefs?.read_preference(/datum/preference/toggle/ambient_occlusion))
+		if(get_filter("AO") && get_filter("AO2") && get_filter("AO3") && get_filter("AO4"))
+			return
 		add_filter("AO", 1, GENERAL_AMBIENT_OCCLUSION1)
 		add_filter("AO2", 2, GENERAL_AMBIENT_OCCLUSION2)
 		add_filter("AO3", 3, GENERAL_AMBIENT_OCCLUSION3)
 		add_filter("AO4", 4, GENERAL_AMBIENT_OCCLUSION4)
+	else if(get_filter("AO") || get_filter("AO2") || get_filter("AO3") || get_filter("AO4"))
+		remove_filter(list("AO", "AO2", "AO3", "AO4"))
 
 /atom/movable/screen/plane_master/game_world_bloom
 	name = "game world bloom plane master"
@@ -204,18 +203,6 @@
 	appearance_flags = PLANE_MASTER //should use client color
 	blend_mode = BLEND_OVERLAY
 	render_relay_plane = GAME_PLANE_BLOOM
-
-/atom/movable/screen/plane_master/runechat/backdrop(mob/mymob)
-	. = ..()
-	remove_filter("AO")
-	remove_filter("AO2")
-	remove_filter("AO3")
-	remove_filter("AO4")
-	if(istype(mymob) && mymob.client?.prefs.read_preference(/datum/preference/toggle/ambient_occlusion))
-		add_filter("AO", 1, GENERAL_AMBIENT_OCCLUSION1)
-		add_filter("AO2", 2, GENERAL_AMBIENT_OCCLUSION2)
-		add_filter("AO3", 3, GENERAL_AMBIENT_OCCLUSION3)
-		add_filter("AO4", 4, GENERAL_AMBIENT_OCCLUSION4)
 
 /atom/movable/screen/plane_master/sound_hint
 	name = "sound hint plane"

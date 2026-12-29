@@ -310,5 +310,6 @@
 		return
 	invisibility = is_station_level(posobj.z) ? 0 : INVISIBILITY_ABSTRACT
 
-/atom/movable/screen/parallax_layer/planet/update_o()
-	return //Shit won't move
+/atom/movable/screen/parallax_layer/planet/update_o(view)
+	// The planet needs no tiled overlays, but it still participates in view checks.
+	view_sized = view

@@ -108,9 +108,14 @@
 	if(!client)
 		return
 	var/atom/movable/plane_master_controller/game_plane_master_controller = hud_used.plane_master_controllers[PLANE_MASTERS_GAME]
+	// The controller fans each change out to every game plane. Reuse the
+	// current filter while the clamped radius stays the same.
+	var/list/current_blur = LAZYACCESS(game_plane_master_controller.filter_data, "eye_blur")
 	if(eye_blurry)
-		game_plane_master_controller.add_filter("eye_blur", 1, gauss_blur_filter(clamp(eye_blurry * 0.1, 0.6, 3)))
-	else
+		var/radius = clamp(eye_blurry * 0.1, 0.6, 3)
+		if(!current_blur || current_blur["size"] != radius)
+			game_plane_master_controller.add_filter("eye_blur", 1, gauss_blur_filter(radius))
+	else if(current_blur)
 		game_plane_master_controller.remove_filter("eye_blur")
 
 ///Adjust the drugginess of a mob

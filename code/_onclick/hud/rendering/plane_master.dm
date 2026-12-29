@@ -29,6 +29,11 @@
 	if(!isnull(render_relay_plane))
 		relay_render_to_plane(mymob, render_relay_plane)
 
+/atom/movable/screen/plane_master/proc/apply_ambient_occlusion(mob/mymob)
+	remove_filter("AO")
+	if(istype(mymob) && mymob.client?.prefs?.read_preference(/datum/preference/toggle/ambient_occlusion))
+		add_filter("AO", 1, drop_shadow_filter(x = 0, y = -2, size = 4, color = "#04080FAA"))
+
 ///Things rendered on "openspace"; holes in multi-z
 /atom/movable/screen/plane_master/openspace
 	name = "open space plane master"
@@ -62,9 +67,7 @@
 
 /atom/movable/screen/plane_master/game_world/backdrop(mob/mymob)
 	. = ..()
-	remove_filter("AO")
-	if(istype(mymob) && mymob.client?.prefs?.read_preference(/datum/preference/toggle/ambient_occlusion))
-		add_filter("AO", 1, drop_shadow_filter(x = 0, y = -2, size = 4, color = "#04080FAA"))
+	apply_ambient_occlusion(mymob)
 
 
 /atom/movable/screen/plane_master/massive_obj
@@ -199,9 +202,7 @@
 
 /atom/movable/screen/plane_master/runechat/backdrop(mob/mymob)
 	. = ..()
-	remove_filter("AO")
-	if(istype(mymob) && mymob.client?.prefs?.read_preference(/datum/preference/toggle/ambient_occlusion))
-		add_filter("AO", 1, drop_shadow_filter(x = 0, y = -2, size = 4, color = "#04080FAA"))
+	apply_ambient_occlusion(mymob)
 
 /atom/movable/screen/plane_master/gravpulse
 	name = "gravpulse plane"

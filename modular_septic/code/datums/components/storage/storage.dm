@@ -50,7 +50,7 @@
 
 /datum/component/storage/standard_orient_objs(rows = 0, cols = 0, list/obj/item/numerical_display_contents)
 	var/datum/component/storage/master = master()
-	boxes.screen_loc = "[screen_start_x]:[screen_pixel_x],[screen_start_y]:[screen_pixel_y] to [screen_start_x+cols-1]:[screen_pixel_x],[screen_start_y-rows+1]:[screen_pixel_y]"
+	closer.layout_window_background(boxes, "[screen_start_x]:[screen_pixel_x],[screen_start_y-rows+1]:[screen_pixel_y]", "[screen_start_x+cols-1]:[screen_pixel_x],[screen_start_y]:[screen_pixel_y]")
 	if(master.tetris)
 		var/mutable_appearance/bound_underlay
 		var/screen_loc
@@ -160,7 +160,33 @@
 												params)
 	if((!force && !can_be_inserted(storing, TRUE, user, worn_check, params = params)) || (storing == parent))
 		return FALSE
+	if(!force && user && storing == user.get_active_held_item() && is_worn_pack(user))
+		INVOKE_ASYNC(src, PROC_REF(stow_in_worn_pack), storing, user, silent, params, FALSE)
+		return TRUE
 	return handle_item_insertion(storing, silent, user, params = params, storage_click = FALSE)
+
+/// Satchels and chest rigs keep their usual quick access.
+/datum/component/storage/proc/is_worn_pack(mob/user)
+	return istype(parent, /obj/item/storage/backpack) && !istype(parent, /obj/item/storage/backpack/satchel) && user?.get_item_by_slot(ITEM_SLOT_BACK) == parent
+
+/datum/component/storage/proc/stow_in_worn_pack(obj/item/storing, mob/user, quiet, params, storage_click)
+	var/obj/item/storage/backpack/pack = parent
+	if(QDELETED(storing) || user.incapacitated() || storing != user.get_active_held_item() || !is_worn_pack(user))
+		return
+	var/original_cell
+	if(storage_click)
+		var/list/modifiers = params2list(params)
+		original_cell = screen_loc_to_tetris_coordinates(modifiers[SCREEN_LOC])
+	if(!do_after(user, 1.5 SECONDS, target = pack))
+		return
+	if(QDELETED(src) || QDELETED(pack) || QDELETED(storing) || !is_worn_pack(user) || storing != user.get_active_held_item() || user.incapacitated())
+		return
+	if(storage_click)
+		var/list/modifiers = params2list(params)
+		if(original_cell != screen_loc_to_tetris_coordinates(modifiers[SCREEN_LOC]))
+			return
+	if(can_be_inserted(storing, FALSE, user, TRUE, params, storage_click))
+		handle_item_insertion(storing, quiet, user, params = params, storage_click = storage_click)
 
 /datum/component/storage/can_be_inserted(obj/item/storing, stop_messages, mob/user, worn_check = FALSE, params, storage_click = FALSE)
 	if(!istype(storing) || (storing.item_flags & ABSTRACT))
@@ -302,6 +328,9 @@
 		if(LAZYLEN(real_location.contents) >= max_items) //don't use items on the backpack if they don't fit
 			return TRUE
 		return FALSE
+	if(is_worn_pack(user))
+		INVOKE_ASYNC(src, PROC_REF(stow_in_worn_pack), attacking_item, user, FALSE, params, storage_click)
+		return TRUE
 	return handle_item_insertion(attacking_item, FALSE, user, params = params, storage_click = storage_click)
 
 /datum/component/storage/on_move()
@@ -322,6 +351,8 @@
 
 /datum/component/storage/proc/worn_check(obj/item/storer, mob/user, no_message = FALSE)
 	. = TRUE
+	if(storer == parent && is_worn_pack(user))
+		return TRUE
 	if(!istype(storer) || !istype(user) || !CHECK_BITFIELD(storage_flags, STORAGE_NO_WORN_ACCESS|STORAGE_NO_EQUIPPED_ACCESS))
 		return TRUE
 
@@ -336,6 +367,8 @@
 
 /datum/component/storage/proc/worn_check_aggressive(obj/item/storer, mob/user, no_message = FALSE)
 	. = TRUE
+	if(storer == parent && is_worn_pack(user))
+		return TRUE
 	if(!istype(storer) || !istype(user) || !CHECK_BITFIELD(storage_flags, STORAGE_NO_WORN_ACCESS|STORAGE_NO_EQUIPPED_ACCESS))
 		return TRUE
 
@@ -378,31 +411,5 @@
 		. += stored.get_carry_weight()
 
 /datum/component/storage/proc/update_closer(rows = 0, cols = 0)
-	closer.cut_overlays()
-	closer.icon_state = "close"
-	var/half = (cols - 1)/2
-	var/half_ceiling = CEILING(half, 1)
-	var/half_floor = FLOOR(half, 1)
-	closer.screen_loc = "[src.screen_start_x+half_floor]:[src.screen_pixel_x],[src.screen_start_y+1]:[src.screen_pixel_y]"
-	switch(cols)
-		if(-INFINITY to 1)
-			closer.icon_state = "close"
-		if(2)
-			closer.icon_state = "close_left"
-		if(3 to INFINITY)
-			closer.icon_state = "close_mid"
-	var/image/offset_image
-	for(var/overlayer in 1 to half_floor)
-		var/state = (overlayer >= half_floor) ? "close_left" : "close_mid"
-		offset_image = image(closer.icon, state)
-		offset_image.transform = offset_image.transform.Translate(world.icon_size * -overlayer, 0)
-		closer.add_overlay(offset_image)
-	for(var/overlayer in 1 to half_ceiling)
-		var/state = (overlayer >= half_ceiling) ? "close_right" : "close_mid"
-		offset_image = image(closer.icon, state)
-		offset_image.transform = offset_image.transform.Translate(world.icon_size * overlayer, 0)
-		closer.add_overlay(offset_image)
-	if(cols > 1)
-		var/image/close_overlay = image(closer.icon, "close_overlay")
-		close_overlay.transform = close_overlay.transform.Translate(world.icon_size * (half - half_floor), 0)
-		closer.add_overlay(close_overlay)
+	var/atom/container = parent
+	closer.layout_window_header(screen_start_x, screen_start_y + 1, screen_pixel_x, screen_pixel_y, cols, rows, container.name, container)

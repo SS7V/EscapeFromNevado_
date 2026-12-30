@@ -93,7 +93,7 @@
 #define ui_fov "WEST+4,SOUTH+1"
 
 //Expand inventory bookmark
-#define ui_bookmark_off "WEST,SOUTH+1"
+#define ui_bookmark_off "WEST+11,SOUTH+2"
 #define ui_bookmark_on "WEST+4,SOUTH+1"
 
 //Pop-up inventory
@@ -105,10 +105,10 @@
 #define ui_head "WEST+5,SOUTH"
 #define ui_id "WEST+6,SOUTH"
 #define ui_belt "WEST+7,SOUTH"
-#define ui_sstore1 "WEST+8,SOUTH"
-#define ui_back "WEST+9,SOUTH"
-#define ui_storage2 "WEST+10,SOUTH" //right pocket
-#define ui_storage1 "WEST+13,SOUTH" //left pocket
+#define ui_sstore1 "WEST+9,SOUTH"
+#define ui_back "WEST+8,SOUTH"
+#define ui_storage2 "WEST+13,SOUTH" //right pocket
+#define ui_storage1 "WEST+10,SOUTH" //left pocket
 #define ui_neck "WEST,SOUTH+1"
 #define ui_glasses "WEST+1,SOUTH+1"
 #define ui_ears "WEST+2,SOUTH+1"

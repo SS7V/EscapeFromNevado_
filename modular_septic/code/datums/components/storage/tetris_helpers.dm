@@ -60,10 +60,10 @@
 			final_x = screen_x+current_x
 			final_y = screen_y+current_y
 			final_coordinates = "[final_x],[final_y]"
-			if(final_x >= (screen_max_columns*tetris_box_ratio))
+			if(final_x < 0 || final_x >= (screen_max_columns*tetris_box_ratio))
 				testing("validate_tetris_coordinates FAILED, final_x >= screen_max_columns, final_coordinates: ([final_coordinates])")
 				return FALSE
-			if(final_y >= (screen_max_rows*tetris_box_ratio))
+			if(final_y < 0 || final_y >= (screen_max_rows*tetris_box_ratio))
 				testing("validate_tetris_coordinates FAILED, final_y >= screen_max_rows, final_coordinates: ([final_coordinates])")
 				return FALSE
 			var/existing_item = LAZYACCESS(tetris_coordinates_to_item, final_coordinates)

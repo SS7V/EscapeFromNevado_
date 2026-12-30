@@ -132,6 +132,9 @@
 	game_world_processing.transition_filter("red", time, list("x" = red_x, "y" = red_y), easing, loop)
 
 /datum/hud/proc/destroy_remaining_hud()
+	if(istype(src, /datum/hud/human))
+		var/datum/hud/human/human_hud = src
+		human_hud.close_inventory_panel()
 	QDEL_LIST_ASSOC(inv_slots)
 	QDEL_LIST(upper_inventory)
 	QDEL_NULL(peeper)

@@ -3,28 +3,29 @@ set -x
 
 original_dir=$PWD
 cd "$1"
-. dependencies.sh
+. ./dependencies.sh
 cd "$original_dir"
 
 # install cargo if needed
-if ! [ -x "$has_cargo" ]; then
+if ! [ -x "$HOME/.cargo/bin/rustup" ]; then
 	echo "Installing rust..."
-	curl https://sh.rustup.rs -sSf | sh -s -- -y
+	curl https://sh.rustup.rs -sSf | sh -s -- -y --profile minimal --default-toolchain "$RUST_G_TOOLCHAIN"
 	. ~/.profile
 fi
 
-# apt packages, libssl needed by rust-g but not included in TGS barebones install
-if ! ( [ -x "$has_git" ] && [ -x "$has_grep" ] && [ -f "/usr/lib/i386-linux-gnu/libssl.so" ] ); then
+# Native build dependencies for the 32-bit BYOND server.
+has_sudo="$(command -v sudo || true)"
+if ! ( command -v git && dpkg -s gcc-multilib zlib1g-dev:i386 pkg-config >/dev/null 2>&1 ); then
 	echo "Installing apt dependencies..."
 	if ! [ -x "$has_sudo" ]; then
 		dpkg --add-architecture i386
 		apt-get update
-		apt-get install -y git libssl-dev:i386
+		apt-get install -y git gcc-multilib zlib1g-dev:i386 pkg-config
 		rm -rf /var/lib/apt/lists/*
 	else
 		sudo dpkg --add-architecture i386
 		sudo apt-get update
-		sudo apt-get install -y git libssl-dev:i386
+		sudo apt-get install -y git gcc-multilib zlib1g-dev:i386 pkg-config
 		sudo rm -rf /var/lib/apt/lists/*
 	fi
 fi
@@ -34,17 +35,16 @@ if [ ! -d "rust-g" ]; then
 	echo "Cloning rust-g..."
 	git clone https://github.com/tgstation/rust-g
 	cd rust-g
-	~/.cargo/bin/rustup target add i686-unknown-linux-gnu
 else
 	echo "Fetching rust-g..."
 	cd rust-g
 	git fetch
-	~/.cargo/bin/rustup target add i686-unknown-linux-gnu
 fi
 
 echo "Deploying rust-g..."
-git checkout "$RUST_G_VERSION"
-env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo build --release --target=i686-unknown-linux-gnu
+git checkout --detach "refs/tags/$RUST_G_VERSION"
+~/.cargo/bin/rustup toolchain install "$RUST_G_TOOLCHAIN" --profile minimal --target i686-unknown-linux-gnu
+env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo "+$RUST_G_TOOLCHAIN" build --locked --release --target=i686-unknown-linux-gnu
 mv target/i686-unknown-linux-gnu/release/librust_g.so "$1/librust_g.so"
 cd ..
 

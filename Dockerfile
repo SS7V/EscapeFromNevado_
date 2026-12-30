@@ -1,5 +1,5 @@
 # base = ubuntu + full apt update
-FROM ubuntu:xenial AS base
+FROM ubuntu:24.04 AS base
 RUN dpkg --add-architecture i386 \
     && apt-get update \
     && apt-get upgrade -y \
@@ -20,7 +20,7 @@ RUN apt-get install -y --no-install-recommends \
 COPY dependencies.sh .
 
 RUN . ./dependencies.sh \
-    && curl "http://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_MAJOR}.${BYOND_MINOR}_byond_linux.zip" -o byond.zip \
+    && curl -fsSL "https://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_MAJOR}.${BYOND_MINOR}_byond_linux.zip" -o byond.zip \
     && unzip byond.zip \
     && cd byond \
     && sed -i 's|install:|&\n\tmkdir -p $(MAN_DIR)/man6|' Makefile \
@@ -44,9 +44,10 @@ RUN env TG_BOOTSTRAP_NODE_LINUX=1 tools/build/build \
 
 # rust = base + rustc and i686 target
 FROM base AS rust
-RUN apt-get install -y --no-install-recommends \
+COPY dependencies.sh /dependencies.sh
+RUN . /dependencies.sh && apt-get install -y --no-install-recommends \
         curl && \
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal \
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "$RUST_G_TOOLCHAIN" \
     && ~/.cargo/bin/rustup target add i686-unknown-linux-gnu
 
 # rust_g = base + rust_g compiled to /rust_g
@@ -54,26 +55,24 @@ FROM rust AS rust_g
 WORKDIR /rust_g
 
 RUN apt-get install -y --no-install-recommends \
-        pkg-config:i386 \
-        libssl-dev:i386 \
+        pkg-config \
+        zlib1g-dev:i386 \
         gcc-multilib \
         git \
     && git init \
     && git remote add origin https://github.com/tgstation/rust-g
 
-COPY dependencies.sh .
-
-RUN . ./dependencies.sh \
+RUN . /dependencies.sh \
     && git fetch --depth 1 origin "${RUST_G_VERSION}" \
     && git checkout FETCH_HEAD \
-    && env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo build --release --target i686-unknown-linux-gnu
+    && env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo build --locked --release --target i686-unknown-linux-gnu
 
 # final = byond + runtime deps + rust_g + build
 FROM byond
 WORKDIR /tgstation
 
 RUN apt-get install -y --no-install-recommends \
-        libssl1.0.0:i386 \
+        libgcc-s1:i386 \
         zlib1g:i386
 
 COPY --from=build /deploy ./

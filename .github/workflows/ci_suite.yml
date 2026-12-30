@@ -69,7 +69,7 @@ jobs:
   run_all_tests:
     if: "!contains(github.event.head_commit.message, '[ci skip]')"
     name: Integration Tests
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     services:
       mysql:
         image: mysql:latest
@@ -79,9 +79,9 @@ jobs:
           - 3306
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Restore BYOND cache
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: ~/BYOND
           key: ${{ runner.os }}-byond-${{ secrets.CACHE_PURGE_KEY }}
@@ -96,12 +96,20 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt update || true
-          sudo apt install -o APT::Immediate-Configure=false libssl1.1:i386
+          sudo apt install -y libstdc++6:i386 libgcc-s1:i386 zlib1g:i386
+          source dependencies.sh
+          echo "$RUST_G_WINDOWS_SHA256  rust_g.dll" | sha256sum -c -
           bash tools/ci/install_rust_g.sh
       - name: Compile and run tests
         run: |
           bash tools/ci/install_byond.sh
           source $HOME/BYOND/byond/bin/byondsetup
+          set -o pipefail
+          DreamMaker tools/ci/rust_g_test.dme
+          export LD_LIBRARY_PATH="$HOME/.byond/bin:$LD_LIBRARY_PATH"
+          DreamDaemon tools/ci/rust_g_test.dmb -close -trusted -verbose 2>&1 | tee "$RUNNER_TEMP/rust_g_console.log"
+          grep -Fq 'rust-g checks passed' "$RUNNER_TEMP/rust_g_console.log"
+          if grep -Fq 'runtime error:' "$RUNNER_TEMP/rust_g_console.log"; then exit 1; fi
           tools/build/build --ci dm -DCIBUILDING
           bash tools/ci/run_server.sh
 

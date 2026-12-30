@@ -27,6 +27,25 @@ tools/build/build --help
 - On Linux, install Node using your package manager or from <https://nodejs.org/en/download/>.
 - On Linux, unless using tgs4 or later you will need to compile rust-g on the server and obtain a .so file, for instructions see https://github.com/tgstation/rust-g
 
+### Updating rust-g
+
+Use the 32-bit assets from the [rust-g release](https://github.com/tgstation/rust-g/releases).
+Keep the tracked `rust_g.dll`, release tag, Rust toolchain and both SHA-256 digests in
+`dependencies.sh` in sync. The official 7.1.0 Windows DLL reports 7.0.0 through
+`get_version`, so verify the asset digest before deployment. TGS and Docker build the
+tag with its Cargo.lock. Linux CI uses the release library on Ubuntu 24.04.
+
+Run `tools/ci/rust_g_test.dme` in a separate DreamDaemon with the library on its search
+path. Look for `rust-g checks passed`. The test registers a static graph that cannot be
+reset within the same process. It does not change the game's pathfinding subsystem.
+
+For Windows PowerShell with BYOND 515 or 516 on PATH, run from the project root:
+
+```powershell
+dm.exe tools/ci/rust_g_test.dme
+dd.exe tools/ci/rust_g_test.dmb -close -trusted -verbose
+```
+
 ## Why?
 
 We used to include compiled versions of the tgui JavaScript code in the Git repository so that the project could be compiled using BYOND only. These pre-compiled files tended to have merge conflicts for no good reason. Using a build script lets us avoid this problem, while keeping builds convenient for people who are not modifying tgui.

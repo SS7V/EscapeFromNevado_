@@ -71,8 +71,15 @@
 	#define text2file(text, fname) rustg_file_append(text, "[fname]")
 #endif
 
-#define rustg_git_revparse(rev) LIBCALL(RUST_G, "rg_git_revparse")(rev)
-#define rustg_git_commit_date(rev) LIBCALL(RUST_G, "rg_git_commit_date")(rev)
+/proc/rustg_git_revparse(rev)
+	var/result = LIBCALL(RUST_G, "rg_git_revparse")(rev)
+	if(findtext(result, "failed to open repository:") != 1)
+		return result
+
+/proc/rustg_git_commit_date(rev)
+	var/result = LIBCALL(RUST_G, "rg_git_commit_date")(rev, "%F")
+	if(findtext(result, "failed to open repository:") != 1)
+		return result
 
 #define RUSTG_HTTP_METHOD_GET "get"
 #define RUSTG_HTTP_METHOD_PUT "put"
@@ -90,10 +97,58 @@
 
 #define rustg_json_is_valid(text) (LIBCALL(RUST_G, "json_is_valid")(text) == "true")
 
-#define rustg_log_write(fname, text, format) LIBCALL(RUST_G, "log_write")(fname, text, format)
+#define rustg_log_write(fname, text, format) LIBCALL(RUST_G, "log_write")(fname, text, format, "")
 /proc/rustg_log_close_all() return LIBCALL(RUST_G, "log_close_all")()
 
 #define rustg_noise_get_at_coordinates(seed, x, y) LIBCALL(RUST_G, "noise_get_at_coordinates")(seed, x, y)
+
+/// One static graph per DreamDaemon. rust-g appends on registration and compares goals by XY.
+/// Node IDs are zero-based. Edges are directed, so include both directions for two-way travel.
+/proc/rustg_register_nodes_astar(list/nodes)
+	var/static/registered = 0
+	if(registered || !islist(nodes) || !length(nodes))
+		return 0
+	var/list/positions = list()
+	for(var/i in 1 to length(nodes))
+		var/list/node = nodes[i]
+		if(!islist(node) || !isnum(node["unique_id"]) || node["unique_id"] != i - 1)
+			return 0
+		for(var/axis in list("x", "y", "z"))
+			var/value = node[axis]
+			if(!isnum(value) || value < 0 || value > 32767 || round(value) != value)
+				return 0
+		var/position = "[node["x"]],[node["y"]],[node["z"]]"
+		if(positions[position])
+			return 0
+		positions[position] = 1
+		var/list/links = node["connected_nodes_id"]
+		if(!islist(links))
+			return 0
+		var/list/seen = list()
+		for(var/id in links)
+			if(!isnum(id) || id != round(id) || id < 0 || id >= length(nodes) || id == i - 1 || seen["[id]"])
+				return 0
+			var/list/neighbor = nodes[id + 1]
+			if(!islist(neighbor) || neighbor["z"] != node["z"])
+				return 0
+			seen["[id]"] = 1
+	registered = LIBCALL(RUST_G, "register_nodes_astar")(json_encode(nodes)) == "1"
+	return registered
+
+/// Return IDs in travel order, including both endpoints. Missing or unreachable nodes return null.
+/proc/rustg_generate_path_astar(start_id, goal_id)
+	if(!isnum(start_id) || !isnum(goal_id))
+		return null
+	var/result = LIBCALL(RUST_G, "generate_path_astar")("[start_id]", "[goal_id]")
+	if(copytext(result, 1, 2) != "\[")
+		return null
+	var/list/path = json_decode(result)
+	if(!length(path) || path[1] != goal_id || path[length(path)] != start_id)
+		return null
+	var/list/route = list()
+	for(var/i = length(path), i >= 1, i--)
+		route += path[i]
+	return route
 
 #define rustg_sql_connect_pool(options) LIBCALL(RUST_G, "sql_connect_pool")(options)
 #define rustg_sql_query_async(handle, query, params) LIBCALL(RUST_G, "sql_query_async")(handle, query, params)
@@ -102,7 +157,10 @@
 #define rustg_sql_disconnect_pool(handle) LIBCALL(RUST_G, "sql_disconnect_pool")(handle)
 #define rustg_sql_check_query(job_id) LIBCALL(RUST_G, "sql_check_query")("[job_id]")
 
-#define rustg_read_toml_file(path) json_decode(LIBCALL(RUST_G, "toml_file_to_json")(path) || "null")
+/proc/rustg_read_toml_file(path)
+	var/list/result = json_decode(LIBCALL(RUST_G, "toml_file_to_json")(path) || "null")
+	if(result && result["success"])
+		return json_decode(result["content"])
 
 #define rustg_url_encode(text) LIBCALL(RUST_G, "url_encode")("[text]")
 #define rustg_url_decode(text) LIBCALL(RUST_G, "url_decode")(text)

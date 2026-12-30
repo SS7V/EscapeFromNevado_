@@ -1,6 +1,6 @@
 /obj/machinery/autolathe
-	name = "autolathe"
-	desc = "It produces items using iron, glass, plastic and maybe some more."
+	name = "автолат"
+	desc = "Производит предметы из железа, стекла, пластика и, возможно, других материалов."
 	icon_state = "autolathe"
 	density = TRUE
 	use_power = IDLE_POWER_USE

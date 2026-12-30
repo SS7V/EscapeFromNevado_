@@ -18,8 +18,8 @@
 	ADD_TRAIT(src, TRAIT_APC_SHOCKING, INNATE_TRAIT)
 
 /obj/item/kitchen/fork
-	name = "fork"
-	desc = "Pointy."
+	name = "вилка"
+	desc = "Острая."
 	icon_state = "fork"
 	force = 4
 	w_class = WEIGHT_CLASS_TINY
@@ -120,8 +120,8 @@
 /* Trays  moved to /obj/item/storage/bag */
 
 /obj/item/kitchen/spoon
-	name = "spoon"
-	desc = "Just be careful your food doesn't melt the spoon first."
+	name = "ложка"
+	desc = "Смотри, чтобы еда не расплавила ложку раньше, чем ты успеешь её съесть."
 	icon_state = "spoon"
 	w_class = WEIGHT_CLASS_TINY
 	flags_1 = CONDUCT_1

@@ -62,8 +62,8 @@
 // CATTLE REVOLVER
 /obj/item/gun/ballistic/revolver/gado
 	name = "\improper револьвер de Gado"
-	desc = "An efficient revolver with multiple new systems in-place, if the hammer wasn't enough, there's now a safety exclusively for people who put the gun in their holster way too fast and shoot their own damn leg. \
-			It has a unique system for the hammer and cylinder. It's used for slaughtering cattle."
+	desc = "Надёжный револьвер с несколькими новыми системами. Одного курка было мало: теперь есть ещё и предохранитель — специально для тех, кто слишком резко убирает оружие в кобуру и простреливает себе чёртову ногу. \
+			У него особый механизм курка и барабана. Используется для забоя скота."
 	icon_state = "bladerunner"
 	base_icon_state = "bladerunner"
 	uncocked_icon_state = FALSE

@@ -132,8 +132,8 @@
 	new /obj/effect/spawner/random/trash/grime(loc)
 
 /obj/structure/closet/crate/internals
-	desc = "An internals crate."
-	name = "internals crate"
+	desc = "Ящик со снаряжением для дыхания."
+	name = "ящик со снаряжением для дыхания"
 	icon_state = "o2crate"
 
 /obj/structure/closet/crate/trashcart //please make this a generic cart path later after things calm down a little

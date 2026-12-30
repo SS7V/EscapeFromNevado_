@@ -22,8 +22,8 @@
  */
 
 /obj/item/storage/box
-	name = "box"
-	desc = "It's just an ordinary box."
+	name = "коробка"
+	desc = "Самая обычная коробка."
 	icon_state = "box"
 	inhand_icon_state = "syringe_kit"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -192,8 +192,8 @@
 		new /obj/item/clothing/mask/surgical(src)
 
 /obj/item/storage/box/syringes
-	name = "box of syringes"
-	desc = "A box full of syringes."
+	name = "коробка шприцев"
+	desc = "Коробка, полная шприцев."
 	illustration = "syringe"
 
 /obj/item/storage/box/syringes/PopulateContents()
@@ -229,7 +229,7 @@
 		new /obj/item/reagent_containers/hypospray/medipen/stimpack(src)
 
 /obj/item/storage/box/beakers
-	name = "box of beakers"
+	name = "коробка мензурок"
 	illustration = "beaker"
 
 /obj/item/storage/box/beakers/PopulateContents()
@@ -441,8 +441,8 @@
 		new /obj/item/reagent_containers/food/drinks/sillycup( src )
 
 /obj/item/storage/box/donkpockets
-	name = "box of donk-pockets"
-	desc = "<B>Instructions:</B> <I>Heat in microwave. Product will cool if not eaten within seven minutes.</I>"
+	name = "коробка донк-покетов"
+	desc = "<B>Инструкция:</B> <I>Разогреть в микроволновке. Продукт остынет, если не съесть его за семь минут.</I>"
 	icon_state = "donkpocketbox"
 	illustration=null
 	var/donktype = /obj/item/food/donkpocket
@@ -462,12 +462,12 @@
 	donktype = /obj/item/food/donkpocket/spicy
 
 /obj/item/storage/box/donkpockets/donkpocketteriyaki
-	name = "box of teriyaki-flavoured donk-pockets"
+	name = "коробка донк-покетов со вкусом терияки"
 	icon_state = "donkpocketboxteriyaki"
 	donktype = /obj/item/food/donkpocket/teriyaki
 
 /obj/item/storage/box/donkpockets/donkpocketpizza
-	name = "box of pizza-flavoured donk-pockets"
+	name = "коробка донк-покетов со вкусом пиццы"
 	icon_state = "donkpocketboxpizza"
 	donktype = /obj/item/food/donkpocket/pizza
 
@@ -524,8 +524,8 @@
 		new /obj/item/food/monkeycube/gorilla(src)
 
 /obj/item/storage/box/ids
-	name = "box of spare IDs"
-	desc = "Has so many empty IDs."
+	name = "коробка запасных удостоверений"
+	desc = "Полна пустых удостоверений."
 	illustration = "id"
 
 /obj/item/storage/box/ids/PopulateContents()
@@ -534,8 +534,8 @@
 
 //Some spare PDAs in a box
 /obj/item/storage/box/pdas
-	name = "spare PDAs"
-	desc = "A box of spare PDA microcomputers."
+	name = "запасные КПК"
+	desc = "Коробка с запасными карманными компьютерами."
 	illustration = "pda"
 
 /obj/item/storage/box/pdas/PopulateContents()
@@ -551,8 +551,8 @@
 	new newcart(src)
 
 /obj/item/storage/box/silver_ids
-	name = "box of spare silver IDs"
-	desc = "Shiny IDs for important people."
+	name = "коробка запасных серебряных удостоверений"
+	desc = "Блестящие удостоверения для важных персон."
 	illustration = "id"
 
 /obj/item/storage/box/silver_ids/PopulateContents()
@@ -616,8 +616,8 @@
 		new /obj/item/firing_pin/tag/blue(src)
 
 /obj/item/storage/box/handcuffs
-	name = "box of spare handcuffs"
-	desc = "A box full of handcuffs."
+	name = "коробка запасных наручников"
+	desc = "Коробка, полная наручников."
 	icon_state = "secbox"
 	illustration = "handcuff"
 

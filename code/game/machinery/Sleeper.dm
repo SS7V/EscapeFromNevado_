@@ -278,8 +278,8 @@
 	base_icon_state = "oldpod"
 
 /obj/machinery/sleeper/party
-	name = "party pod"
-	desc = "'Sleeper' units were once known for their healing properties, until a lengthy investigation revealed they were also dosing patients with deadly lead acetate. This appears to be one of those old 'sleeper' units repurposed as a 'Party Pod'. It’s probably not a good idea to use it."
+	name = "капсула для вечеринок"
+	desc = "Когда-то капсулы «Sleeper» лечили пациентов. Долгое расследование показало, что им ещё и вводили смертельный ацетат свинца. Похоже, одну такую капсулу переоборудовали в «Party Pod». Пользоваться ею, вероятно, не стоит."
 	icon_state = "partypod"
 	base_icon_state = "partypod"
 	idle_power_usage = 3000

@@ -231,7 +231,7 @@
 // Formatting is the same as food.
 
 /obj/item/reagent_containers/food/drinks/coffee
-	name = "robust coffee"
+	name = "кофе Robust"
 	desc = "Осторожно: напиток очень горячий."
 	icon_state = "coffee"
 	list_reagents = list(/datum/reagent/consumable/coffee = 30)
@@ -266,8 +266,8 @@
 	return ..()
 
 /obj/item/reagent_containers/food/drinks/mug/tea
-	name = "Duke Purple tea"
-	desc = "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea."
+	name = "чай Duke Purple"
+	desc = "Оскорбить Duke Purple — всё равно что оскорбить Космическую Королеву! Любой порядочный джентльмен вызовет тебя на дуэль, если ты испортишь этот чай."
 	list_reagents = list(/datum/reagent/consumable/tea = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/coco
@@ -289,7 +289,7 @@
 	custom_price = PAYCHECK_ASSISTANT * 0.9
 
 /obj/item/reagent_containers/food/drinks/waterbottle
-	name = "bottle of water"
+	name = "бутылка воды"
 	desc = "Бутылка воды, разлитой на старом земном заводе."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "smallbottle"
@@ -422,8 +422,8 @@
 
 // Admin spawn
 /obj/item/reagent_containers/food/drinks/waterbottle/relic
-	name = "mysterious bottle"
-	desc = "A bottle quite similar to a water bottle, but with some words scribbled on with a marker. It seems to be radiating some kind of energy."
+	name = "таинственная бутылка"
+	desc = "Бутылка очень похожа на бутылку с водой, но на ней что-то написано маркером. Кажется, она излучает какую-то энергию."
 	flip_chance = 100 // FLIPP
 
 /obj/item/reagent_containers/food/drinks/waterbottle/relic/Initialize(mapload)
@@ -594,8 +594,8 @@
 // icon states.
 
 /obj/item/reagent_containers/food/drinks/shaker
-	name = "shaker"
-	desc = "A metal shaker to mix drinks in."
+	name = "шейкер"
+	desc = "Металлический шейкер для смешивания напитков."
 	icon_state = "shaker"
 	custom_materials = list(/datum/material/iron=1500)
 	amount_per_transfer_from_this = 10
@@ -624,8 +624,8 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/whiskey = 30)
 
 /obj/item/reagent_containers/food/drinks/britcup
-	name = "cup"
-	desc = "A cup with the british flag emblazoned on it."
+	name = "чашка"
+	desc = "Чашка с изображением британского флага."
 	icon_state = "britcup"
 	volume = 30
 	spillable = TRUE

@@ -90,8 +90,8 @@
 	rename_with_volume = TRUE
 
 /obj/item/reagent_containers/pill/cyanide
-	name = "cyanide pill"
-	desc = "Don't swallow this."
+	name = "таблетка цианида"
+	desc = "Не глотать."
 	icon_state = "pill5"
 	list_reagents = list(/datum/reagent/toxin/cyanide = 50)
 
@@ -256,12 +256,12 @@
 
 ///Black and white pills that spawn in maintenance and have random reagent contents
 /obj/item/reagent_containers/pill/maintenance
-	name = "maintenance pill"
-	desc = "A strange pill found in the depths of maintenance."
+	name = "таблетка из техтоннелей"
+	desc = "Странная таблетка, найденная в глубине техтоннелей."
 	icon_state = "pill21"
-	var/static/list/names = list("maintenance pill", "floor pill", "mystery pill", "suspicious pill", "strange pill", "lucky pill", "ominous pill", "eerie pill")
-	var/static/list/descs = list("Your feeling is telling you no, but...","Drugs are expensive, you can't afford not to eat any pills that you find."\
-	, "Surely, there's no way this could go bad.", "Winners don't do dr- oh what the heck!", "Free pills? At no cost, how could I lose?")
+	var/static/list/names = list("таблетка из техтоннелей", "таблетка с пола", "таинственная таблетка", "подозрительная таблетка", "странная таблетка", "счастливая таблетка", "зловещая таблетка", "жуткая таблетка")
+	var/static/list/descs = list("Внутренний голос велит не принимать её, но...", "Наркотики дорогие — нельзя позволить себе не съесть найденные таблетки."\
+	, "Да ладно, что вообще может пойти не так?", "Победители не принимают нар... да и ладно!", "Бесплатные таблетки? Дарёному коню в зубы не смотрят!")
 
 /obj/item/reagent_containers/pill/maintenance/Initialize(mapload)
 	list_reagents = list(get_random_reagent_id() = rand(10,50)) //list_reagents is called before init, because init generates the reagents using list_reagents

@@ -149,7 +149,7 @@
 	is_editable = TRUE
 
 /obj/structure/sign/departments/evac
-	name = "\improper Evacuation sign"
+	name = "\improper указатель эвакуации"
 	sign_change_name = "Location - Evacuation"
 	desc = "Знак, указывающий на зону проведения эвакуационных процедур."
 	icon_state = "evac"

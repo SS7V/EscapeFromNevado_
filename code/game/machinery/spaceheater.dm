@@ -264,8 +264,8 @@
 /obj/machinery/space_heater/improvised_chem_heater
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "sheater-off"
-	name = "Improvised chem heater"
-	desc = "A space heater hacked to reroute heating to a water bath on the top."
+	name = "самодельный химический нагреватель"
+	desc = "Космический нагреватель, переделанный для подогрева водяной бани сверху."
 	panel_open = TRUE //This is always open - since we've injected wires in the panel
 	//We inherit the cell from the heater prior
 	cell = null

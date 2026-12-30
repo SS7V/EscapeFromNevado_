@@ -1,6 +1,6 @@
 /obj/machinery/ecto_sniffer
-	name = "ectoscopic sniffer"
-	desc = "A highly sensitive parascientific instrument calibrated to detect the slightest whiff of ectoplasm."
+	name = "эктоскопический детектор"
+	desc = "Высокочувствительный паранаучный прибор, настроенный улавливать малейший запах эктоплазмы."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "ecto_sniffer"
 	density = FALSE

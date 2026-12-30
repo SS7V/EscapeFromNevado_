@@ -151,8 +151,8 @@
 
 /obj/item/storage/firstaid/morango
 	name = "аптечка Morango"
-	desc = "A kevlar bag containing lifesaving equipment secured with only simple clip. Usually contains enough medical equipment to perform the suturing of a tendon on the field while \
-	also being able to stabalize bruises, cuts, etc. The intense, overpowering smell of strawberry radiates off of it."
+	desc = "Кевларовая сумка с жизненно важными средствами, закреплённая простой защёлкой. Обычно в ней достаточно мединструментов, чтобы зашить сухожилие в полевых условиях и \
+	обработать ушибы, порезы и другие раны. От неё исходит сильный, всепоглощающий запах клубники."
 	icon = 'modular_septic/icons/obj/items/firstaid.dmi'
 	lefthand_file = 'modular_septic/icons/mob/inhands/remis_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/mob/inhands/remis_righthand.dmi'

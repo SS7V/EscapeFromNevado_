@@ -11,21 +11,21 @@
 	is_editable = TRUE
 
 /obj/structure/sign/warning/securearea
-	name = "\improper SECURE AREA sign"
+	name = "\improper табличка «ОХРАНЯЕМАЯ ЗОНА»"
 	sign_change_name = "Warning - Secure Area"
-	desc = "A warning sign which reads 'SECURE AREA'."
+	desc = "Предупреждающая табличка с надписью «ОХРАНЯЕМАЯ ЗОНА»."
 	is_editable = TRUE
 
 /obj/structure/sign/warning/docking
-	name = "\improper KEEP CLEAR: DOCKING AREA sign"
+	name = "\improper табличка «НЕ ЗАГРОМОЖДАТЬ: ДОК»"
 	sign_change_name = "Warning - Docking Area"
-	desc = "A warning sign which reads 'KEEP CLEAR OF DOCKING AREA'."
+	desc = "Предупреждающая табличка с надписью «НЕ ЗАГРОМОЖДАТЬ ДОК»."
 	is_editable = TRUE
 
 /obj/structure/sign/warning/biohazard
-	name = "\improper BIOHAZARD sign"
+	name = "\improper табличка «БИООПАСНОСТЬ»"
 	sign_change_name = "Warning - Biohazard"
-	desc = "A warning sign which reads 'BIOHAZARD'."
+	desc = "Предупреждающая табличка с надписью «БИООПАСНОСТЬ»."
 	icon_state = "bio"
 	is_editable = TRUE
 
@@ -73,9 +73,9 @@
 	is_editable = TRUE
 
 /obj/structure/sign/warning/nosmoking
-	name = "\improper NO SMOKING sign"
+	name = "\improper табличка «НЕ КУРИТЬ»"
 	sign_change_name = "Warning - No Smoking"
-	desc = "A warning sign which reads 'NO SMOKING'."
+	desc = "Предупреждающая табличка с надписью «НЕ КУРИТЬ»."
 	icon_state = "nosmoking2"
 	resistance_flags = FLAMMABLE
 	is_editable = TRUE

@@ -4,8 +4,8 @@
 ///////////
 
 /obj/structure/easel
-	name = "easel"
-	desc = "Only for the finest of art!"
+	name = "мольберт"
+	desc = "Только для величайших произведений искусства!"
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "easel"
 	density = TRUE
@@ -36,8 +36,8 @@
 		painting = null
 
 /obj/item/canvas
-	name = "canvas"
-	desc = "Draw out your soul on this canvas!"
+	name = "холст"
+	desc = "Выложи душу на этом холсте!"
 	icon = 'icons/obj/artstuff.dmi'
 	icon_state = "11x11"
 	flags_1 = UNPAINTABLE_1
@@ -220,7 +220,7 @@
 	framed_offset_y = 8
 
 /obj/item/canvas/twentythree_twentythree
-	name = "canvas (23x23)"
+	name = "холст (23×23)"
 	icon_state = "23x23"
 	width = 23
 	height = 23

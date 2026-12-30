@@ -1,9 +1,9 @@
 /obj/machinery/recharger
-	name = "recharger"
+	name = "зарядная станция"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "recharger"
 	base_icon_state = "recharger"
-	desc = "A charging dock for energy based weaponry."
+	desc = "Док-станция для зарядки энергетического оружия."
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 4
 	active_power_usage = 250

@@ -19,8 +19,8 @@
 	food_reagents = list(/datum/reagent/drug/saturnx = 10)
 
 /obj/item/food/drug/moon_rock
-	name = "moon rock"
-	desc = "A small hard lump of kronkaine freebase.\nIt is said the average kronkaine addict causes as much criminal damage as four cat burglars, two arsonists and one rabid pit bull terrier combined."
+	name = "лунный камень"
+	desc = "Небольшой твёрдый комок кронкаина.\nГоворят, средний зависимый от кронкаина наносит столько ущерба, сколько четыре домушника, два поджигателя и одна бешеная бойцовая собака вместе взятые."
 	icon_state = "moon_rock1"
 	food_reagents = list(/datum/reagent/drug/kronkaine = 10)
 

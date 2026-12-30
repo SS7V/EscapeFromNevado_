@@ -23,7 +23,7 @@
 
 
 /obj/structure/frame/machine
-	name = "machine frame"
+	name = "каркас машины"
 	var/list/components = null
 	var/list/req_components = null
 	var/list/req_component_names = null // user-friendly names of components

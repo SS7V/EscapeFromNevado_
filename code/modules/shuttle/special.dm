@@ -406,8 +406,8 @@
 	environment_smash = ENVIRONMENT_SMASH_NONE
 
 /obj/effect/decal/hammerandsickle
-	name = "hammer and sickle"
-	desc = "Communism powerful force."
+	name = "серп и молот"
+	desc = "Коммунизм — могучая сила."
 	icon = 'icons/effects/96x96.dmi'
 	icon_state = "communist"
 	layer = ABOVE_OPEN_TURF_LAYER

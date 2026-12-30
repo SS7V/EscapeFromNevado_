@@ -10,9 +10,9 @@ GLOBAL_LIST_INIT(rod_recipes, list ( \
 	))
 
 /obj/item/stack/rods
-	name = "iron rod"
-	desc = "Some rods. Can be used for building or something."
-	singular_name = "iron rod"
+	name = "железный прут"
+	desc = "Несколько прутьев. Можно что-нибудь построить или ещё что-то."
+	singular_name = "железный прут"
 	icon_state = "rods"
 	inhand_icon_state = "rods"
 	flags_1 = CONDUCT_1

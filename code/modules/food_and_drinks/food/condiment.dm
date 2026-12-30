@@ -128,8 +128,8 @@
 	. += span_notice("[flour_required] flour, [eggyolk_required] egg yolk (or soy milk), [sugar_required] sugar makes cake dough. You can make pie dough from it.")
 
 /obj/item/reagent_containers/food/condiment/saltshaker //Separate from above since it's a small shaker rather then
-	name = "salt shaker" // a large one.
-	desc = "Salt. From space oceans, presumably."
+	name = "солонка" // a large one.
+	desc = "Соль. Наверное, из космических океанов."
 	icon_state = "saltshakersmall"
 	icon_empty = "emptyshaker"
 	inhand_icon_state = ""
@@ -162,8 +162,8 @@
 		return
 
 /obj/item/reagent_containers/food/condiment/peppermill
-	name = "pepper mill"
-	desc = "Often used to flavor food or make people sneeze."
+	name = "перечница"
+	desc = "Для приправы блюд и вызывания чихания."
 	icon_state = "peppermillsmall"
 	icon_empty = "emptyshaker"
 	inhand_icon_state = ""
@@ -235,8 +235,8 @@
 	fill_icon_thresholds = null
 
 /obj/item/reagent_containers/food/condiment/bbqsauce
-	name = "bbq sauce"
-	desc = "Hand wipes not included."
+	name = "соус барбекю"
+	desc = "Салфетки для рук в комплект не входят."
 	icon_state = "bbqsauce"
 	list_reagents = list(/datum/reagent/consumable/bbqsauce = 50)
 
@@ -248,8 +248,8 @@
 	fill_icon_thresholds = null
 
 /obj/item/reagent_containers/food/condiment/mayonnaise
-	name = "mayonnaise"
-	desc = "An oily condiment made from egg yolks."
+	name = "майонез"
+	desc = "Маслянистая приправа из яичных желтков."
 	icon_state = "mayonnaise"
 	list_reagents = list(/datum/reagent/consumable/mayonnaise = 50)
 	fill_icon_thresholds = null
@@ -262,8 +262,8 @@
 	fill_icon_thresholds = null
 
 /obj/item/reagent_containers/food/condiment/quality_oil
-	name = "quality oil"
-	desc = "For the fancy chef inside everyone."
+	name = "качественное масло"
+	desc = "Для гурмана, который живёт в каждом поваре."
 	icon_state = "oliveoil"
 	list_reagents = list(/datum/reagent/consumable/quality_oil = 50)
 	fill_icon_thresholds = null

@@ -9,7 +9,7 @@
 #define TUT_MISSING 10
 
 /obj/machinery/chem_heater
-	name = "reaction chamber" //Maybe this name is more accurate?
+	name = "реакционная камера" //Maybe this name is more accurate?
 	density = TRUE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "mixer0b"
@@ -483,7 +483,7 @@ To continue set your target temperature to 390K."}
 
 //map load types
 /obj/machinery/chem_heater/withbuffer
-	desc = "This Reaction Chamber comes with a bit of buffer to help get you started."
+	desc = "В этой реакционной камере есть небольшой запас реагентов для начала работы."
 
 /obj/machinery/chem_heater/withbuffer/Initialize(mapload)
 	. = ..()

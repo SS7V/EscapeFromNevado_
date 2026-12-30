@@ -11,15 +11,15 @@
  * Filing Cabinets
  */
 /obj/structure/filingcabinet
-	name = "filing cabinet"
-	desc = "A large cabinet with drawers."
+	name = "картотечный шкаф"
+	desc = "Большой шкаф с выдвижными ящиками."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "filingcabinet"
 	density = TRUE
 	anchored = TRUE
 
 /obj/structure/filingcabinet/chestdrawer
-	name = "chest drawer"
+	name = "комод"
 	icon_state = "chestdrawer"
 
 /obj/structure/filingcabinet/chestdrawer/wheeled

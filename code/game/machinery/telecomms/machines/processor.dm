@@ -7,9 +7,9 @@
 */
 
 /obj/machinery/telecomms/processor
-	name = "processor unit"
+	name = "процессорный модуль"
 	icon_state = "processor"
-	desc = "This machine is used to process large quantities of information."
+	desc = "Машина обрабатывает большие объёмы информации."
 	density = TRUE
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 30

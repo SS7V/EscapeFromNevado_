@@ -41,14 +41,12 @@
 
 /obj/item/ammo_casing/shotgun/ap
 	name = "бронебойная пуля для дробовика"
-	desc = "A 12 gauge solid steel armor-piercing slug. \
-			There's a label on the shell itself, AP-20."
+	desc = "Цельностальная бронебойная пуля 12-го калибра. На самой гильзе стоит маркировка AP-20."
 	projectile_type = /obj/projectile/bullet/shotgun_slug/ap
 
 /obj/item/ammo_casing/shotgun/bolas
 	name =	"пуля Consumidor de Buceta, 4-й калибр"
-	desc = "A 4 guage destructive slug designed with the purpose of destroying armored structures at a range. \
-			But It can destroy flesh, too."
+	desc = "Разрушительная пуля 4-го калибра, предназначенная для поражения бронированных конструкций на расстоянии. Но и живую плоть она тоже пробивает."
 	icon_state = "8gauge"
 	base_icon_state = "8gauge"
 	world_icon_state = "8gshell"

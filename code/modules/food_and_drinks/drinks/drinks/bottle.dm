@@ -154,8 +154,8 @@
 	AddComponent(/datum/component/butchering, 200, 55)
 
 /obj/item/reagent_containers/food/drinks/bottle/beer
-	name = "space beer"
-	desc = "Beer. In space."
+	name = "космическое пиво"
+	desc = "Пиво. В космосе."
 	icon_state = "beer"
 	volume = 30
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer = 30)
@@ -172,7 +172,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/ale
 	name = "Magm-Ale"
-	desc = "A true dorf's drink of choice."
+	desc = "Напиток, который выбирает каждый настоящий дворф."
 	icon_state = "alebottle"
 	volume = 30
 	list_reagents = list(/datum/reagent/consumable/ethanol/ale = 30)
@@ -186,8 +186,8 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/gin = 100)
 
 /obj/item/reagent_containers/food/drinks/bottle/whiskey
-	name = "Uncle Git's special reserve"
-	desc = "A premium single-malt whiskey, gently matured inside the tunnels of a nuclear shelter. TUNNEL WHISKEY RULES."
+	name = "особый резерв Uncle Git"
+	desc = "Премиальный односолодовый виски, выдержанный в туннелях ядерного убежища. ТУННЕЛЬНЫЙ ВИСКИ — ЛУЧШИЙ."
 	icon_state = "whiskeybottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/whiskey = 100)
 
@@ -202,14 +202,14 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/whiskey/candycorn = 100)
 
 /obj/item/reagent_containers/food/drinks/bottle/vodka
-	name = "Tunguska triple distilled"
+	name = "Tunguska, тройная перегонка"
 	desc = "А-а, водка. Любимый напиток И ТОПЛИВО русских по всему миру."
 	icon_state = "vodkabottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/vodka = 100)
 
 /obj/item/reagent_containers/food/drinks/bottle/vodka/badminka
-	name = "Badminka vodka"
-	desc = "The label's written in Cyrillic. All you can make out is the name and a word that looks vaguely like 'Vodka'."
+	name = "водка Badminka"
+	desc = "Этикетка написана кириллицей. Можно разобрать название и слово, отдалённо похожее на «водка»."
 	icon_state = "badminka"
 	list_reagents = list(/datum/reagent/consumable/ethanol/vodka = 100)
 
@@ -240,8 +240,8 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/rum = 100)
 
 /obj/item/reagent_containers/food/drinks/bottle/maltliquor
-	name = "\improper Rabid Bear malt liquor"
-	desc = "A 40 full of malt liquor. Kicks stronger than, well, a rabid bear."
+	name = "\improper солодовый ликёр Rabid Bear"
+	desc = "Полная сороковка солодового ликёра. Бьёт сильнее, чем, собственно, бешеный медведь."
 	icon_state = "maltliquorbottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer/maltliquor = 100)
 	custom_price = PAYCHECK_EASY
@@ -283,8 +283,8 @@
 	list_reagents = list(/datum/reagent/consumable/ethanol/cognac = 100)
 
 /obj/item/reagent_containers/food/drinks/bottle/wine
-	name = "Doublebeard's bearded special wine"
-	desc = "A faint aura of unease and asspainery surrounds the bottle."
+	name = "особое бородатое вино Doublebeard"
+	desc = "От бутылки исходит слабая аура тревоги и задолбанности."
 	icon_state = "winebottle"
 	list_reagents = list(/datum/reagent/consumable/ethanol/wine = 100)
 	foodtype = FRUIT | ALCOHOL
@@ -516,7 +516,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/champagne
 	name = "Eau d' Dandy Brut Champagne"
-	desc = "Finely sourced from only the most pretentious French vineyards."
+	desc = "Собрано на самых претенциозных виноградниках Франции."
 	icon_state = "champagne_bottle"
 	base_icon_state = "champagne_bottle"
 	reagent_flags = TRANSPARENT

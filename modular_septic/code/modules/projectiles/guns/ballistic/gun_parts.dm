@@ -9,7 +9,7 @@
 	icon_state = "sdceiver"
 
 /obj/item/ballistic_mechanisms/visor
-	name = "\"Touro-5\" bulletproof faceshield"
-	desc = "A multi-hit ballistic faceshield for the Touro-5 helmet, just snap it on through uhhh...the uh... crafting menu...In uhh... weaponry...yeah..."
+	name = "пулестойкий щиток «Touro-5»"
+	desc = "Пулестойкий щиток для шлема Touro-5, выдерживает несколько попаданий. Просто установи его через... э-э... меню крафта... в разделе... оружия... ну да."
 	icon = 'modular_septic/icons/obj/clothing/hats.dmi'
 	icon_state = "visoritem"

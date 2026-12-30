@@ -169,8 +169,8 @@ LINEN BINS
 	dream_messages = list("authority", "a silvery ID", "handcuffs", "a baton", "a flashbang", "sunglasses", "the head of security")
 
 /obj/item/bedsheet/hop
-	name = "head of personnel's bedsheet"
-	desc = "It is decorated with a key emblem. For those rare moments when you can rest and cuddle with Ian without someone screaming for you over the radio."
+	name = "простыня главы персонала"
+	desc = "Украшена эмблемой с ключом. Для редких минут отдыха и объятий с Ианом, когда по рации никто не орёт, требуя твоего внимания."
 	icon_state = "sheethop"
 	inhand_icon_state = "sheethop"
 	dream_messages = list("authority", "a silvery ID", "obligation", "a computer", "an ID", "a corgi", "the head of personnel")
@@ -214,15 +214,15 @@ LINEN BINS
 	dream_messages = list("a unique ID", "authority", "artillery", "an ending")
 
 /obj/item/bedsheet/syndie
-	name = "syndicate bedsheet"
-	desc = "It has a syndicate emblem and it has an aura of evil."
+	name = "простыня Синдиката"
+	desc = "На ней эмблема Синдиката и зловещая аура."
 	icon_state = "sheetsyndie"
 	inhand_icon_state = "sheetsyndie"
 	dream_messages = list("a green disc", "a red crystal", "a glowing blade", "a wire-covered ID")
 
 /obj/item/bedsheet/cult
-	name = "cultist's bedsheet"
-	desc = "You might dream of Nar'Sie if you sleep with this. It seems rather tattered and glows of an eldritch presence."
+	name = "простыня культиста"
+	desc = "Если заснуть под ней, могут присниться Нар-Си. Простыня изрядно потрёпана и светится потусторонним сиянием."
 	icon_state = "sheetcult"
 	inhand_icon_state = "sheetcult"
 	dream_messages = list("a tome", "a floating red crystal", "a glowing sword", "a bloody symbol", "a massive humanoid figure")
@@ -247,8 +247,8 @@ LINEN BINS
 	dream_messages = list("a dog", "a corgi", "woof", "bark", "arf")
 
 /obj/item/bedsheet/cosmos
-	name = "cosmic space bedsheet"
-	desc = "Made from the dreams of those who wonder at the stars."
+	name = "космическая простыня"
+	desc = "Соткана из мечтаний тех, кто любуется звёздами."
 	icon_state = "sheetcosmos"
 	inhand_icon_state = "sheetcosmos"
 	dream_messages = list("the infinite cosmos", "Hans Zimmer music", "a flight through space", "the galaxy", "being fabulous", "shooting stars")
@@ -282,8 +282,8 @@ LINEN BINS
 
 /obj/item/bedsheet/dorms
 	icon_state = "random_bedsheet"
-	name = "random dorms bedsheet"
-	desc = "If you're reading this description ingame, something has gone wrong! Honk!"
+	name = "случайная простыня из общежития"
+	desc = "Если ты читаешь это описание в игре, что-то пошло не так! Хонк!"
 	bedsheet_type = BEDSHEET_DOUBLE
 	slot_flags = null
 

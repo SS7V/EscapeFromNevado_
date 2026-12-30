@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/batteries
-    name = "double ay battery"
-    desc = "Finally, I can get that fucking gas analyzer."
+    name = "двойная батарейка"
+    desc = "Наконец-то я смогу починить этот чёртов газоанализатор."
     icon = 'modular_septic/icons/obj/items/ammo/batteries.dmi'
     world_icon_state = 'modular_septic/icons/obj/items/ammo/batteries.dmi'
     icon_state = "BB"
@@ -14,8 +14,8 @@
     w_class = WEIGHT_CLASS_TINY
 
 /obj/item/ammo_casing/batteries/bigvolt
-    name = "single ay battery"
-    desc = "that's a very chunky battery"
+    name = "одинарная батарейка"
+    desc = "Здоровенная батарейка."
     icon = 'modular_septic/icons/obj/items/ammo/batteries.dmi'
     world_icon_state = 'modular_septic/icons/obj/items/ammo/batteries.dmi'
     icon_state = "AA"

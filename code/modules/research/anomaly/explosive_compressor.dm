@@ -11,8 +11,8 @@
  * Uses the standard ordnance/tank explosion scaling to compress raw anomaly cores into completed ones. The required explosion radius increases as more cores of that type are created.
  */
 /obj/machinery/research/explosive_compressor
-	name = "implosion compressor"
-	desc = "An advanced machine capable of implosion-compressing raw anomaly cores into finished artifacts."
+	name = "компрессор имплозии"
+	desc = "Продвинутая машина, сжимающая необработанные ядра аномалий имплозией и превращающая их в готовые артефакты."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "explosive_compressor"
 	density = TRUE

@@ -5,8 +5,8 @@ GLOBAL_DATUM_INIT(keycard_events, /datum/events, new)
 #define KEYCARD_BSA_UNLOCK "Bluespace Artillery Unlock"
 
 /obj/machinery/keycard_auth
-	name = "Keycard Authentication Device"
-	desc = "This device is used to trigger station functions, which require more than one ID card to authenticate."
+	name = "устройство подтверждения картами доступа"
+	desc = "Устройство запускает функции станции, для которых нужно подтвердить запрос несколькими картами доступа."
 	icon = 'icons/obj/monitors.dmi'
 	icon_state = "auth_off"
 	use_power = IDLE_POWER_USE

@@ -170,41 +170,41 @@
 //Dog bed
 
 /obj/structure/bed/dogbed
-	name = "dog bed"
+	name = "лежанка для собаки"
 	icon_state = "dogbed"
-	desc = "A comfy-looking dog bed. You can even strap your pet in, in case the gravity turns off."
+	desc = "На вид уютная лежанка для собаки. Питомца можно даже пристегнуть, если отключится гравитация."
 	anchored = FALSE
 	buildstacktype = /obj/item/stack/sheet/mineral/wood
 	buildstackamount = 10
 	var/owned = FALSE
 
 /obj/structure/bed/dogbed/ian
-	desc = "Ian's bed! Looks comfy."
-	name = "Ian's bed"
+	desc = "Лежанка Иана! На вид уютная."
+	name = "лежанка Иана"
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/cayenne
-	desc = "Seems kind of... fishy."
-	name = "Cayenne's bed"
+	desc = "Что-то тут... подозрительное."
+	name = "лежанка Кайенны"
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/lia
-	desc = "Seems kind of... fishy."
-	name = "Lia's bed"
+	desc = "Что-то тут... подозрительное."
+	name = "лежанка Лии"
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/renault
-	desc = "Renault's bed! Looks comfy. A foxy person needs a foxy pet."
-	name = "Renault's bed"
+	desc = "Лежанка Рено! На вид уютная. У человека-лиса должен быть лисий питомец."
+	name = "лежанка Рено"
 	anchored = TRUE
 
 /obj/structure/bed/dogbed/mcgriff
-	desc = "McGriff's bed, because even crimefighters sometimes need a nap."
-	name = "McGriff's bed"
+	desc = "Лежанка Макгриффа: даже борцам с преступностью иногда надо вздремнуть."
+	name = "лежанка Макгриффа"
 
 /obj/structure/bed/dogbed/runtime
-	desc = "A comfy-looking cat bed. You can even strap your pet in, in case the gravity turns off."
-	name = "Runtime's bed"
+	desc = "На вид уютная лежанка для кошки. Питомца можно даже пристегнуть, если отключится гравитация."
+	name = "лежанка Рантайм"
 	anchored = TRUE
 
 ///Used to set the owner of a dogbed, returns FALSE if called on an owned bed or an invalid one, TRUE if the possesion succeeds
@@ -212,8 +212,8 @@
 	if(owned || type != /obj/structure/bed/dogbed) //Only marked beds work, this is hacky but I'm a hacky man
 		return FALSE //Failed
 	owned = TRUE
-	name = "[M]'s bed"
-	desc = "[M]'s bed! Looks comfy."
+	name = "лежанка [M]"
+	desc = "Лежанка [M]! На вид уютная."
 	return TRUE //Let any callers know that this bed is ours now
 
 /obj/structure/bed/dogbed/buckle_mob(mob/living/M, force, check_loc)
@@ -221,8 +221,8 @@
 	update_owner(M)
 
 /obj/structure/bed/maint
-	name = "dirty mattress"
-	desc = "An old grubby mattress. You try to not think about what could be the cause of those stains."
+	name = "грязный матрас"
+	desc = "Старый грязный матрас. Стараешься не думать, откуда взялись эти пятна."
 	icon_state = "dirty_mattress"
 
 /obj/structure/bed/maint/Initialize(mapload)
@@ -231,6 +231,6 @@
 
 //Double Beds, for luxurious sleeping, i.e. the captain and maybe heads- if people use this for ERP, send them to skyrat
 /obj/structure/bed/double
-	name = "double bed"
-	desc = "A luxurious double bed, for those too important for small dreams."
+	name = "двуспальная кровать"
+	desc = "Роскошная двуспальная кровать для тех, кому тесны маленькие мечты."
 	icon_state = "bed_double"

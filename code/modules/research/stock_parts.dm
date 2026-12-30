@@ -200,26 +200,26 @@ If you create T5+ please take a pass at mech_fabricator.dm. The parts being good
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=50)
 
 /obj/item/stock_parts/scanning_module
-	name = "scanning module"
-	desc = "A compact, high resolution scanning module used in the construction of certain devices."
+	name = "сканирующий модуль"
+	desc = "Компактный сканирующий модуль высокого разрешения, используемый при сборке некоторых устройств."
 	icon_state = "scan_module"
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=20)
 
 /obj/item/stock_parts/manipulator
-	name = "micro-manipulator"
-	desc = "A tiny little manipulator used in the construction of certain devices."
+	name = "микроманипулятор"
+	desc = "Крошечный манипулятор, используемый при сборке некоторых устройств."
 	icon_state = "micro_mani"
 	custom_materials = list(/datum/material/iron=30)
 
 /obj/item/stock_parts/micro_laser
-	name = "micro-laser"
-	desc = "A tiny laser used in certain devices."
+	name = "микролазер"
+	desc = "Крошечный лазер, используемый в некоторых устройствах."
 	icon_state = "micro_laser"
 	custom_materials = list(/datum/material/iron=10, /datum/material/glass=20)
 
 /obj/item/stock_parts/matter_bin
-	name = "matter bin"
-	desc = "A container designed to hold compressed matter awaiting reconstruction."
+	name = "контейнер материи"
+	desc = "Контейнер для хранения сжатой материи, ожидающей восстановления."
 	icon_state = "matter_bin"
 	custom_materials = list(/datum/material/iron=80)
 

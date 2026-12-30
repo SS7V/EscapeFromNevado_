@@ -2,7 +2,7 @@
 
 /obj/item/reagent_containers/glass/bottle
 	name = "bottle"
-	desc = "A small bottle."
+	desc = "Маленькая бутылка."
 	icon_state = "bottle"
 	fill_icon_state = "bottle"
 	inhand_icon_state = "atoxinbottle"
@@ -18,8 +18,8 @@
 	update_appearance()
 
 /obj/item/reagent_containers/glass/bottle/epinephrine
-	name = "epinephrine bottle"
-	desc = "A small bottle. Contains epinephrine - used to stabilize patients."
+	name = "бутылка с эпинефрином"
+	desc = "Маленькая бутылка с эпинефрином для стабилизации состояния пациентов."
 	list_reagents = list(/datum/reagent/medicine/epinephrine = 30)
 
 /obj/item/reagent_containers/glass/bottle/toxin

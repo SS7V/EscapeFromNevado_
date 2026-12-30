@@ -62,8 +62,8 @@
  */
 
 /obj/item/stack/package_wrap
-	name = "package wrapper"
-	singular_name = "wrapping sheet"
+	name = "упаковочная бумага"
+	singular_name = "лист упаковочной бумаги"
 	desc = "Этим можно оборачивать предметы."
 	icon = 'icons/obj/stack_objects.dmi'
 	icon_state = "deliveryPaper"

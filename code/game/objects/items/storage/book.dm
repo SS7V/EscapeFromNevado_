@@ -31,8 +31,8 @@ GLOBAL_LIST_INIT(bibleitemstates, list("bible", "koran", "scrapbook", "burning",
 	return 0
 
 /obj/item/storage/book/bible
-	name = "bible"
-	desc = "Apply to head repeatedly."
+	name = "библия"
+	desc = "Прикладывать к голове повторно."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "bible"
 	inhand_icon_state = "bible"
@@ -254,7 +254,7 @@ GLOBAL_LIST_INIT(bibleitemstates, list("bible", "koran", "scrapbook", "burning",
 			qdel(sword)
 
 /obj/item/storage/book/bible/booze
-	desc = "To be applied to the head repeatedly."
+	desc = "Прикладывать к голове повторно."
 
 /obj/item/storage/book/bible/booze/PopulateContents()
 	new /obj/item/reagent_containers/food/drinks/bottle/whiskey(src)

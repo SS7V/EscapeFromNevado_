@@ -1,7 +1,7 @@
 
 /obj/machinery/vending/cola
-	name = "\improper Robust Softdrinks"
-	desc = "A softdrink vendor provided by Robust Industries, LLC."
+	name = "\improper Напитки Robust"
+	desc = "Автомат с газировкой от Robust Industries, LLC."
 	icon_state = "Cola_Machine"
 	panel_type = "panel2"
 	product_slogans = "Robust Softdrinks: More robust than a toolbox to the head!"
@@ -57,8 +57,8 @@
 
 /obj/machinery/vending/cola/space_up
 	icon_state = "space_up"
-	name = "\improper Space-up! Vendor"
-	desc = "Indulge in an explosion of flavor."
+	name = "\improper автомат Space-up!"
+	desc = "Насладись взрывом вкуса."
 	product_slogans = "Space-up! Like a hull breach in your mouth."
 	light_mask = "space_up-light-mask"
 	light_color = COLOR_DARK_MODERATE_LIME_GREEN
@@ -87,8 +87,8 @@
 	light_color = COLOR_STRONG_VIOLET
 
 /obj/machinery/vending/cola/shamblers
-	name = "\improper Shambler's Vendor"
-	desc = "~Shake me up some of that Shambler's Juice!~"
+	name = "\improper автомат Shambler's"
+	desc = "~Взболтай мне Shambler's Juice!~"
 	icon_state = "shamblers_juice"
 	products = list(/obj/item/reagent_containers/food/drinks/soda_cans/cola = 10,
 					/obj/item/reagent_containers/food/drinks/soda_cans/space_mountain_wind = 10,

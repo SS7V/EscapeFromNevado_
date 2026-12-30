@@ -1,7 +1,7 @@
 /obj/machinery/computer/exports
 	name = "\improper RobinHood"
-	desc = "A terminal used to keep up to date with the ever changing capitalist universe.\n\
-			<i>Buy high, sell low!</i>"
+	desc = "Терминал для отслеживания вечно меняющейся капиталистической вселенной.\n\
+			<i>Покупай дорого, продавай дёшево!</i>"
 	icon = 'modular_septic/icons/obj//machinery/computer.dmi'
 	icon_state = "computer_small"
 	icon_screen = "exports"

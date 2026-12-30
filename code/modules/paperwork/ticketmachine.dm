@@ -2,11 +2,11 @@
 //Simply set this up in the hopline and you can serve people based on ticket numbers
 
 /obj/machinery/ticket_machine
-	name = "ticket machine"
+	name = "аппарат талонов"
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "ticketmachine"
 	base_icon_state = "ticketmachine"
-	desc = "A marvel of bureaucratic engineering encased in an efficient plastic shell. It can be refilled with a hand labeler refill roll and linked to buttons with a multitool."
+	desc = "Чудо бюрократической инженерии в компактном пластиковом корпусе. Заправляется рулоном для ручного маркиратора и подключается к кнопкам мультитулом."
 	density = FALSE
 	maptext_height = 26
 	maptext_width = 32

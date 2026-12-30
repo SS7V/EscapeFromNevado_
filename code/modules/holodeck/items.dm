@@ -35,7 +35,7 @@
 //BASKETBALL OBJECTS
 
 /obj/item/toy/beach_ball/holoball
-	name = "basketball"
+	name = "баскетбольный мяч"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "basketball"
 	inhand_icon_state = "basketball"
@@ -63,8 +63,8 @@
 //
 
 /obj/structure/holohoop
-	name = "basketball hoop"
-	desc = "Boom, shakalaka!"
+	name = "баскетбольное кольцо"
+	desc = "Бум, шакалака!"
 	icon = 'icons/obj/basketball.dmi'
 	icon_state = "hoop"
 	anchored = TRUE

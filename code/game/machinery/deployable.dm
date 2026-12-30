@@ -62,7 +62,7 @@
 /////BARRICADE TYPES///////
 
 /obj/structure/barricade/wooden
-	name = "wooden barricade"
+	name = "деревянная баррикада"
 	desc = "Проход перекрыт деревянной баррикадой."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "woodenbarricade"
@@ -87,8 +87,8 @@
 
 
 /obj/structure/barricade/wooden/crude
-	name = "crude plank barricade"
-	desc = "This space is blocked off by a crude assortment of planks."
+	name = "баррикада из грубо сколоченных досок"
+	desc = "Проход завален кое-как сложенными досками."
 	icon_state = "woodenbarricade-old"
 	drop_amount = 1
 	max_integrity = 50

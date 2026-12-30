@@ -1,5 +1,5 @@
 /obj/machinery/button
-	name = "button"
+	name = "кнопка"
 	desc = "Переключатель дистанционного управления."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "doorctrl"

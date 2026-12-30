@@ -298,3 +298,7 @@
 ## Проверки
 
 Изменения ограничены перечисленными полями `name` и `desc`. Соседние свойства и параметры типов скрипты не меняли; DMM этой партии не редактировались. Три перевода растений, внесённые партией меню до этой правки, сохранены.
+
+## Дополнение: добыча `lootshoot`
+
+Проверены списки `/obj/effect/spawner/random/lootshoot` и его подтипов `rare`, `clothing`, `clothing/rare` в `modular_septic/code/game/objects/effects/spawners/random/lootshoot.dm`. Переведены реально выпадающие предметы: батарейки и 40-мм выстрелы (`modular_septic/code/modules/projectiles/ammunition/ballistic/`), щиток Touro-5 и Solitario R5 (`modular_septic/code/modules/projectiles/guns/ballistic/`), разбитый ЖК-экран и банка рагу (`modular_septic/code/game/objects/`), а также активные определения Solitario R5/R2/Saber, Bastardo, Aniquilador, Peneloppe CYM, Bowling 3000, Belador 2021, AN-12 Abyss и Destruidor de Bolas в тех же `modular_septic` файлах оружия. Марки, модели и калибровки сохранены. Похожие определения в `modular_zebtic/code/modules/ballistic/{pistol,shotgun,smg}.dm` не включены в `tgstation.dme` и не менялись. Сам спавнер, вероятности, составы и число добычи не менялись. Случайная зубная щётка формирует `name` из `picked_color`, который также входит в `icon_state`; для локализации имени отдельно от ключа иконки нужен рефакторинг, поэтому её оставил.

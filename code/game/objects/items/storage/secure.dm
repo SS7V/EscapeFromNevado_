@@ -121,13 +121,13 @@
 //        Secure Briefcase
 // -----------------------------
 /obj/item/storage/secure/briefcase
-	name = "secure briefcase"
+	name = "защищённый портфель"
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "secure"
 	inhand_icon_state = "sec-case"
 	lefthand_file = 'icons/mob/inhands/equipment/briefcase_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/briefcase_righthand.dmi'
-	desc = "A large briefcase with a digital locking system."
+	desc = "Большой портфель с цифровым замком."
 	force = 8
 	hitsound = "swing_hit"
 	throw_speed = 2

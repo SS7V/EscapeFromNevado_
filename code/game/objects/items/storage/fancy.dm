@@ -175,7 +175,7 @@
 //CIG PACK//
 ////////////
 /obj/item/storage/fancy/cigarettes
-	name = "\improper Space Cigarettes packet"
+	name = "\improper пачка Space Cigarettes"
 	desc = "Самая популярная марка сигарет и спонсор Космической олимпиады. На пачке написано, что это единственные сигареты, которые можно курить в вакууме."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "cig"
@@ -302,8 +302,8 @@
 	spawn_type = /obj/item/clothing/mask/cigarette/uplift
 
 /obj/item/storage/fancy/cigarettes/cigpack_robust
-	name = "\improper Robust packet"
-	desc = "Smoked by the robust."
+	name = "\improper пачка «Robust»"
+	desc = "Для самых крутых."
 	icon_state = "robust"
 	base_icon_state = "robust"
 	spawn_type = /obj/item/clothing/mask/cigarette/robust
@@ -323,8 +323,8 @@
 	spawn_type = /obj/item/clothing/mask/cigarette/carp
 
 /obj/item/storage/fancy/cigarettes/cigpack_syndicate
-	name = "cigarette packet"
-	desc = "An obscure brand of cigarettes."
+	name = "пачка сигарет"
+	desc = "Сигареты неизвестной марки."
 	icon_state = "syndie"
 	base_icon_state = "syndie"
 	spawn_type = /obj/item/clothing/mask/cigarette/syndicate

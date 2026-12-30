@@ -1,5 +1,5 @@
 /obj/structure/girder
-	name = "girder"
+	name = "каркас"
 	icon_state = "girder"
 	desc = "Крупная металлическая конструкция. Чтобы она считалась стеной, её нужно покрыть слоем железа."
 	anchored = TRUE
@@ -319,7 +319,7 @@
 	qdel(src)
 
 /obj/structure/girder/displaced
-	name = "displaced girder"
+	name = "сдвинутый каркас"
 	icon_state = "displaced"
 	anchored = FALSE
 	state = GIRDER_DISPLACED
@@ -327,7 +327,7 @@
 	max_integrity = 120
 
 /obj/structure/girder/reinforced
-	name = "reinforced girder"
+	name = "усиленный каркас"
 	icon_state = "reinforced"
 	state = GIRDER_REINF
 	girderpasschance = 0
@@ -338,8 +338,8 @@
 //////////////////////////////////////////// cult girder //////////////////////////////////////////////
 
 /obj/structure/girder/cult
-	name = "runed girder"
-	desc = "Framework made of a strange and shockingly cold metal. It doesn't seem to have any bolts."
+	name = "рунный каркас"
+	desc = "Каркас из странного, пугающе холодного металла. Похоже, болтов на нём нет."
 	icon = 'icons/obj/cult.dmi'
 	icon_state= "cultgirder"
 	can_displace = FALSE

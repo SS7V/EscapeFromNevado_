@@ -1,6 +1,6 @@
 /obj/item/banner
-	name = "banner"
-	desc = "A banner with Nanotrasen's logo on it."
+	name = "знамя"
+	desc = "Знамя с эмблемой «Нанотрейзен»."
 	icon = 'icons/obj/banner.dmi'
 	icon_state = "banner"
 	inhand_icon_state = "banner"
@@ -236,13 +236,13 @@
 	category = CAT_MISC
 
 /obj/item/banner/red
-	name = "red banner"
+	name = "красное знамя"
 	icon_state = "banner-red"
 	inhand_icon_state = "banner-red"
 	desc = "Знамя с символом красного божества."
 
 /obj/item/banner/blue
-	name = "blue banner"
+	name = "синее знамя"
 	icon_state = "banner-blue"
 	inhand_icon_state = "banner-blue"
 	desc = "A banner with the logo of the blue deity."

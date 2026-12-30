@@ -25,8 +25,8 @@ GLOBAL_LIST_EMPTY(req_console_ckey_departments)
 #define REQ_EMERGENCY_MEDICAL 3
 
 /obj/machinery/requests_console
-	name = "requests console"
-	desc = "A console intended to send requests to different departments on the station."
+	name = "консоль запросов"
+	desc = "Консоль для отправки запросов в разные отделы станции."
 	icon = 'icons/obj/terminals.dmi'
 	icon_state = "req_comp0"
 	base_icon_state = "req_comp"

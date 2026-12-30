@@ -9,8 +9,8 @@
 	return TRUE
 
 /obj/item/shield/riot
-	name = "riot shield"
-	desc = "A shield adept at blocking blunt objects from connecting with the torso of the shield wielder."
+	name = "щит для подавления беспорядков"
+	desc = "Щит хорошо защищает туловище владельца от ударов тупыми предметами."
 	icon_state = "riot"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/shields_righthand.dmi'
@@ -102,8 +102,8 @@
 	new /obj/item/stack/sheet/iron(get_turf(src))
 
 /obj/item/shield/riot/buckler
-	name = "wooden buckler"
-	desc = "A medieval wooden buckler."
+	name = "деревянный баклер"
+	desc = "Средневековый деревянный баклер."
 	icon_state = "buckler"
 	inhand_icon_state = "buckler"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'
@@ -241,8 +241,8 @@
 	return COMPONENT_NO_DEFAULT_MESSAGE
 
 /obj/item/shield/riot/tele
-	name = "telescopic shield"
-	desc = "An advanced riot shield made of lightweight materials that collapses for easy storage."
+	name = "телескопический щит"
+	desc = "Усовершенствованный щит из лёгких материалов, который складывается для удобного хранения."
 	icon_state = "teleriot"
 	worn_icon_state = "teleriot"
 	lefthand_file = 'icons/mob/inhands/equipment/shields_lefthand.dmi'

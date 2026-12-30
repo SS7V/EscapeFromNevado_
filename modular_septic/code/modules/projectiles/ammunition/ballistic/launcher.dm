@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/l40mm
-	name = "40mm HE shell"
-	desc = "A cased high explosive grenade that can only be activated once fired out of a grenade launcher."
+	name = "гильза 40-мм фугасного выстрела"
+	desc = "Граната с бризантным зарядом в гильзе. Срабатывает только после выстрела из гранатомёта."
 	caliber = CALIBER_40MM
 	icon = 'modular_septic/icons/obj/items/ammo/casings.dmi'
 	world_icon = 'modular_septic/icons/obj/items/ammo/casings.dmi'
@@ -29,8 +29,8 @@
 	projectile_type = /obj/projectile/bullet/smoke40mm
 
 /obj/item/ammo_casing/l40mm/inc
-	name = "40mm INC shell"
-	desc = "A cased incindary grenade that can only be activated once fired out of a grenade launcher."
+	name = "гильза 40-мм зажигательного выстрела"
+	desc = "Зажигательная граната в гильзе. Срабатывает только после выстрела из гранатомёта."
 	world_icon_state = "40mmINC"
 	icon_state = "40mmINC"
 	base_icon_state = "40mmINC"

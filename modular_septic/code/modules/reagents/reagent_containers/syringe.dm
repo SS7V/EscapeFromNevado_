@@ -136,8 +136,8 @@
 
 /obj/item/reagent_containers/syringe/copium
 	name = "шприц с копиумом"
-	desc = "Contains copium.\
-			\n<b>Do not inject more or equal to 15u at once.</b>"
+	desc = "Содержит копиум.\
+			\n<b>Не вводить 15 единиц или больше за один раз.</b>"
 	custom_premium_price = PAYCHECK_HARD * 3
 	list_reagents = list(/datum/reagent/medicine/copium = 15)
 

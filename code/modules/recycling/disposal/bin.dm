@@ -279,7 +279,7 @@
 // Can hold items and human size things, no other draggables
 
 /obj/machinery/disposal/bin
-	name = "disposal unit"
+	name = "установка утилизации"
 	desc = "Пневматическая установка для утилизации отходов."
 	icon_state = "disposal"
 

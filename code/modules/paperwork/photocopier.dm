@@ -16,8 +16,8 @@
 #define MAX_COPIES_AT_ONCE 10
 
 /obj/machinery/photocopier
-	name = "photocopier"
-	desc = "Used to copy important documents and anatomy studies."
+	name = "копировальный аппарат"
+	desc = "Копирует важные документы и материалы для изучения анатомии."
 	icon = 'icons/obj/library.dmi'
 	icon_state = "photocopier"
 	density = TRUE

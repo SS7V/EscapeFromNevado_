@@ -712,7 +712,7 @@
 #define PANCAKE_MAX_STACK 10
 
 /obj/item/food/pancakes
-	name = "pancake"
+	name = "блин"
 	desc = "Пышный панкейк. Более мягкий и совершенный родственник вафли."
 	icon_state = "pancakes_1"
 	inhand_icon_state = "pancakes"

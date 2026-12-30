@@ -208,16 +208,16 @@
 // SECURITY MONITORS
 
 /obj/machinery/computer/security/wooden_tv
-	name = "security camera monitor"
-	desc = "An old TV hooked into the station's camera network."
+	name = "монитор камер наблюдения"
+	desc = "Старый телевизор, подключённый к сети камер станции."
 	icon_state = "television"
 	icon_keyboard = null
 	icon_screen = "detective_tv"
 	pass_flags = PASSTABLE
 
 /obj/machinery/computer/security/mining
-	name = "outpost camera console"
-	desc = "Used to access the various cameras on the outpost."
+	name = "консоль камер форпоста"
+	desc = "Для доступа к камерам форпоста."
 	icon_screen = "mining"
 	icon_keyboard = "mining_key"
 	network = list("mine", "auxbase")

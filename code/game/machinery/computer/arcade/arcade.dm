@@ -635,8 +635,8 @@ GLOBAL_LIST_INIT(arcade_prize_pool, list(
 // ** AMPUTATION ** //
 
 /obj/machinery/computer/arcade/amputation
-	name = "Mediborg's Amputation Adventure"
-	desc = "A picture of a blood-soaked medical cyborg flashes on the screen. The mediborg has a speech bubble that says, \"Put your hand in the machine if you aren't a <b>coward!</b>\""
+	name = "Приключение Медиборга: ампутация"
+	desc = "На экране вспыхивает окровавленный медицинский киборг. В облачке написано: \"Засунь руку в аппарат, если ты не <b>трус!</b>\""
 	icon_state = "arcade"
 	circuit = /obj/item/circuitboard/computer/arcade/amputation
 

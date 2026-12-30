@@ -252,8 +252,8 @@
 #define ACTIVE_SETUPFIELDS 1
 #define ACTIVE_HASFIELDS 2
 /obj/machinery/power/shieldwallgen
-	name = "shield wall generator"
-	desc = "A shield generator."
+	name = "генератор силовой стены"
+	desc = "Генератор силовой стены."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "shield_wall_gen"
 	anchored = FALSE

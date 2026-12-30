@@ -260,7 +260,7 @@
 
 /obj/item/bombcore
 	name = "bomb payload"
-	desc = "A powerful secondary explosive of syndicate design and unknown composition, it should be stable under normal conditions..."
+	desc = "Мощный вторичный заряд синдиката неизвестного состава. В обычных условиях должен оставаться стабильным..."
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "bombcore"
 	inhand_icon_state = "eshield0"
@@ -362,7 +362,7 @@
 	..()
 
 /obj/item/bombcore/large
-	name = "large bomb payload"
+	name = "крупный заряд"
 	range_heavy = 5
 	range_medium = 10
 	range_light = 20

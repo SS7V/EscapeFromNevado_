@@ -2,8 +2,8 @@
  * Photo album
  */
 /obj/item/storage/photo_album
-	name = "photo album"
-	desc = "A big book used to store photos and mementos."
+	name = "фотоальбом"
+	desc = "Большая книга для хранения фотографий и памятных вещей."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "album"
 	inhand_icon_state = "album"
@@ -97,7 +97,7 @@
 	persistence_id = "bar"
 
 /obj/item/storage/photo_album/syndicate
-	name = "photo album (Syndicate)"
+	name = "фотоальбом (Синдикат)"
 	icon_state = "album_red"
 	persistence_id = "syndicate"
 

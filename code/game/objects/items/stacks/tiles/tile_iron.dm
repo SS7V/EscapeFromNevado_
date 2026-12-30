@@ -1,7 +1,7 @@
 /obj/item/stack/tile/iron
-	name = "floor tile"
-	singular_name = "floor tile"
-	desc = "The ground you walk on."
+	name = "напольная плитка"
+	singular_name = "напольная плитка"
+	desc = "То, по чему ты ходишь."
 	icon_state = "tile"
 	inhand_icon_state = "tile"
 	force = 6
@@ -160,8 +160,8 @@
 	merge_type = /obj/item/stack/tile/iron/textured_large
 
 /obj/item/stack/tile/iron/dark
-	name = "dark tile"
-	singular_name = "dark floor tile"
+	name = "тёмная плитка"
+	singular_name = "тёмная напольная плитка"
 	icon_state = "tile_dark"
 	turf_type = /turf/open/floor/iron/dark
 	merge_type = /obj/item/stack/tile/iron/dark
@@ -214,8 +214,8 @@
 	tile_rotate_dirs = list(SOUTH, NORTH, EAST, WEST)
 
 /obj/item/stack/tile/iron/checker
-	name = "checker tile"
-	singular_name = "checker floor tile"
+	name = "шахматная плитка"
+	singular_name = "шахматная напольная плитка"
 	icon_state = "tile_checker"
 	turf_type = /turf/open/floor/iron/checker
 	merge_type = /obj/item/stack/tile/iron/checker

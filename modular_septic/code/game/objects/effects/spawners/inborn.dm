@@ -1,6 +1,6 @@
 /obj/effect/mob_spawn/human/inborn
-	name = "inborn's spawner"
-	desc = "wow this is fantastic!"
+	name = "капсула инборна"
+	desc = "Ух ты, просто чудесно!"
 	random = TRUE
 	icon = 'icons/obj/lavaland/survival_pod.dmi'
 	icon_state = "bed"

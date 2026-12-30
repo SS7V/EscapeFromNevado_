@@ -1,6 +1,6 @@
 /obj/machinery/fat_sucker
 	name = "lipid extractor"
-	desc = "Safely and efficiently extracts excess fat from a subject."
+	desc = "Безопасно и эффективно удаляет излишки жира."
 	icon = 'icons/obj/machines/fat_sucker.dmi'
 	icon_state = "fat"
 	circuit = /obj/item/circuitboard/machine/fat_sucker

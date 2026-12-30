@@ -63,13 +63,13 @@
 		qdel(src)
 
 /obj/structure/reagent_dispensers/watertank
-	name = "water tank"
-	desc = "A water tank."
+	name = "бак с водой"
+	desc = "Бак с водой."
 	icon_state = "water"
 
 /obj/structure/reagent_dispensers/watertank/high
-	name = "high-capacity water tank"
-	desc = "A highly pressurized water tank made to hold gargantuan amounts of water."
+	name = "вместительный бак с водой"
+	desc = "Бак с водой под высоким давлением, рассчитанный на огромный объём."
 	icon_state = "water_high" //I was gonna clean my room...
 	tank_volume = 100000
 
@@ -81,8 +81,8 @@
 	tank_volume = 500
 
 /obj/structure/reagent_dispensers/fueltank
-	name = "fuel tank"
-	desc = "A tank full of industrial welding fuel. Do not consume."
+	name = "топливный бак"
+	desc = "Бак с промышленным топливом для сварки. Не пить."
 	icon_state = "fuel"
 	reagent_id = /datum/reagent/fuel
 /* SEPTIC EDIT REMOVAL
@@ -146,8 +146,8 @@
 	return ..()
 
 /obj/structure/reagent_dispensers/fueltank/large
-	name = "high capacity fuel tank"
-	desc = "A tank full of a high quantity of welding fuel. Keep away from open flames."
+	name = "вместительный топливный бак"
+	desc = "Бак с большим запасом топлива для сварки. Беречь от открытого огня."
 	icon_state = "fuel_high"
 	tank_volume = 5000
 
@@ -156,8 +156,8 @@
 	qdel(src)
 
 /obj/structure/reagent_dispensers/peppertank
-	name = "pepper spray refiller"
-	desc = "Contains condensed capsaicin for use in law \"enforcement.\""
+	name = "заправка для перцового баллончика"
+	desc = "Содержит концентрированный капсаицин для поддержания «правопорядка»."
 	icon_state = "pepper"
 	anchored = TRUE
 	density = FALSE
@@ -185,8 +185,8 @@
 		desc = "IT'S PEPPER TIME, BITCH!"
 
 /obj/structure/reagent_dispensers/water_cooler
-	name = "liquid cooler"
-	desc = "A machine that dispenses liquid to drink."
+	name = "кулер с напитками"
+	desc = "Автомат, который разливает напитки."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "water_cooler"
 	anchored = TRUE
@@ -215,8 +215,8 @@
 	paper_cups--
 
 /obj/structure/reagent_dispensers/beerkeg
-	name = "beer keg"
-	desc = "Beer is liquid bread, it's good for you..."
+	name = "пивная бочка"
+	desc = "Пиво — жидкий хлеб, оно полезно..."
 	icon_state = "beer"
 	reagent_id = /datum/reagent/consumable/ethanol/beer
 

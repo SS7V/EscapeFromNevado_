@@ -171,8 +171,8 @@
 
 
 /obj/structure/sign/picture_frame/showroom
-	name = "distinguished crew display"
-	desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished."
+	name = "доска почёта экипажа"
+	desc = "Фотографии членов экипажа, отличившихся при исполнении обязанностей. ВНИМАНИЕ: за несанкционированное вмешательство последует суровое наказание."
 	can_decon = FALSE
 
 /// This used to be a plaque portrait of a monkey. Now it's been revamped into something more.

@@ -1,6 +1,6 @@
 /obj/machinery/mech_bay_recharge_port
-	name = "mech bay power port"
-	desc = "This port recharges a mech's internal power cell."
+	name = "порт питания меха"
+	desc = "Этот порт заряжает внутреннюю энергоячейку меха."
 	density = TRUE
 	dir = EAST
 	icon = 'icons/mecha/mech_bay.dmi'
@@ -68,8 +68,8 @@
 	return ..()
 
 /obj/machinery/computer/mech_bay_power_console
-	name = "mech bay power control console"
-	desc = "Displays the status of mechs connected to the recharge station."
+	name = "консоль питания мехов"
+	desc = "Показывает состояние мехов, подключённых к зарядной станции."
 	icon_screen = "recharge_comp"
 	icon_keyboard = "rd_key"
 	circuit = /obj/item/circuitboard/computer/mech_bay_power_console

@@ -257,8 +257,8 @@
 	list_reagents = list(/datum/reagent/medicine/c2/syriniver = 15)
 
 /obj/item/reagent_containers/syringe/contraband
-	name = "unlabeled syringe"
-	desc = "A syringe containing some sort of unknown chemical cocktail."
+	name = "безымянный шприц"
+	desc = "Шприц с неизвестным коктейлем химикатов."
 
 /obj/item/reagent_containers/syringe/contraband/space_drugs
 	list_reagents = list(/datum/reagent/drug/space_drugs = 15)

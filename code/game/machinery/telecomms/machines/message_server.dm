@@ -9,7 +9,7 @@
 /obj/machinery/blackbox_recorder
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "blackbox"
-	name = "Blackbox Recorder"
+	name = "чёрный ящик"
 	density = TRUE
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 10

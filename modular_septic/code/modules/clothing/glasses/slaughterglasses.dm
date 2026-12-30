@@ -1,9 +1,9 @@
 /obj/item/clothing/glasses/sunglasses/slaughter
 	name = "\improper очки резни"
-	desc = "Imputatively produced and Clean goggles with ballistic glass, protecting the eyes from shrapnel and even bullets. \
-	There's a label on the interior of the goggles written with black ink. \
-	JUST DO. \
-	WHAT COMES NATURAL."
+	desc = "Добротные чистые очки с пулестойкими стёклами защищают глаза от осколков и даже пуль. \
+	На внутренней стороне чёрными чернилами написано: \
+	ПРОСТО ДЕЛАЙ. \
+	ТО, ЧТО ПОДСКАЗЫВАЕТ ИНСТИНКТ."
 	icon = 'modular_septic/icons/obj/clothing/glasses.dmi'
 	icon_state = "glowing"
 	worn_icon = 'modular_septic/icons/mob/clothing/eyes.dmi'

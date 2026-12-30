@@ -73,8 +73,8 @@
 
 /obj/structure/soapmount
 	name = "крепление для мыльницы"
-	desc = "A mount for a soap dispenser. Commonly seen in buisnesses, schools, malls and pools. Basically everywhere that has a bathroom, you'd have one of these. \
-	Your peers would be disappointed in you If you did a <b>devious lick.</b>"
+	desc = "Крепление для мыльницы. Такие часто встречаются в офисах, школах, торговых центрах и бассейнах — в общем, везде, где есть туалет. \
+	Товарищи разочаруются в тебе, если ты устроишь <b>devious lick.</b>"
 	icon = 'modular_septic/icons/obj/structures/deviouslick.dmi'
 	icon_state = "soapmount_occupied"
 	anchored = TRUE
@@ -129,8 +129,8 @@
 	pixel_x = -32
 
 /obj/item/deviouslick/broken_lcd
-	name = "broken LCD"
-	desc = "A shattered LCD with valuable components inside. Barely, valuable. Who the hell would steal this?"
+	name = "разбитый ЖК-экран"
+	desc = "Разбитый ЖК-экран, внутри есть ценные детали. Ну, почти ценные. Кому вообще взбрело бы это красть?"
 	icon = 'modular_septic/icons/obj/items/deviouslick.dmi'
 	icon_state = "lcd"
 	tetris_width = 64

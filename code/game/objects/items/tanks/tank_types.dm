@@ -12,7 +12,7 @@
  * Oxygen
  */
 /obj/item/tank/internals/oxygen
-	name = "oxygen tank"
+	name = "кислородный баллон"
 	desc = "Баллон с кислородом. Этот — синий."
 	icon_state = "oxygen"
 	tank_holder_icon_state = "holder_oxygen"

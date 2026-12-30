@@ -2,7 +2,7 @@
 
 /obj/machinery/recycler
 	name = "recycler"
-	desc = "A large crushing machine used to recycle small items inefficiently. There are lights on the side."
+	desc = "Большая дробилка, неэффективно перерабатывающая мелкие предметы. По бокам установлены лампы."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "grinder-o0"
 	plane = ABOVE_GAME_PLANE
@@ -212,7 +212,7 @@
 	L.adjustBruteLoss(crush_damage)
 
 /obj/machinery/recycler/deathtrap
-	name = "dangerous old crusher"
+	name = "опасный старый пресс"
 	obj_flags = CAN_BE_HIT | EMAGGED
 	crush_damage = 120
 	flags_1 = NODECONSTRUCT_1

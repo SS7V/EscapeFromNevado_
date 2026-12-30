@@ -9,8 +9,8 @@
  * First Aid Kits
  */
 /obj/item/storage/firstaid
-	name = "first-aid kit"
-	desc = "It's an emergency medical kit for those serious boo-boos."
+	name = "аптечка"
+	desc = "Медицинский набор для экстренной помощи при серьёзных травмах."
 	icon_state = "firstaid"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
@@ -23,7 +23,7 @@
 
 /obj/item/storage/firstaid/regular
 	icon_state = "firstaid"
-	desc = "A first aid kit with the ability to heal common types of injuries."
+	desc = "Аптечка для лечения обычных травм."
 
 /obj/item/storage/firstaid/regular/suicide_act(mob/living/carbon/user)
 	user.visible_message(span_suicide("[user] begins giving [user.p_them()]self aids with \the [src]! It looks like [user.p_theyre()] trying to commit suicide!"))
@@ -153,8 +153,8 @@
 	empty = TRUE // long since been ransacked by hungry powergaming assistants breaking into med storage
 
 /obj/item/storage/firstaid/fire
-	name = "burn treatment kit"
-	desc = "A specialized medical kit for when the ordnance lab <i>-spontaneously-</i> burns down."
+	name = "набор для лечения ожогов"
+	desc = "Специальный медицинский набор на случай, если лаборатория вооружения <i>внезапно</i> сгорит."
 	icon_state = "ointment"
 	inhand_icon_state = "firstaid-ointment"
 	damagetype_healed = BURN
@@ -253,8 +253,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/firstaid/advanced
-	name = "advanced first aid kit"
-	desc = "An advanced kit to help deal with advanced wounds."
+	name = "расширенная аптечка"
+	desc = "Расширенный набор для обработки серьёзных ран."
 	icon_state = "radfirstaid"
 	inhand_icon_state = "firstaid-rad"
 	custom_premium_price = PAYCHECK_HARD * 6
@@ -271,8 +271,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/firstaid/tactical
-	name = "combat medical kit"
-	desc = "I hope you've got insurance."
+	name = "тактическая аптечка"
+	desc = "Надеюсь, страховка у тебя есть."
 	icon_state = "bezerk"
 	damagetype_healed = "all"
 
@@ -450,8 +450,8 @@
 		new /obj/item/reagent_containers/pill/happy(src)
 
 /obj/item/storage/pill_bottle/lsd
-	name = "suspicious pill bottle"
-	desc = "There is a crude drawing which could be either a mushroom, or a deformed moon."
+	name = "подозрительный пузырёк с таблетками"
+	desc = "На нём грубый рисунок: то ли гриб, то ли луна странной формы."
 
 /obj/item/storage/pill_bottle/lsd/PopulateContents()
 	for(var/i in 1 to 5)
@@ -491,13 +491,13 @@
 		new /obj/item/reagent_containers/pill/neurine(src)
 
 /obj/item/storage/pill_bottle/maintenance_pill
-	name = "bottle of maintenance pills"
-	desc = "An old pill bottle. It smells musty."
+	name = "пузырёк с таблетками из техотсека"
+	desc = "Старый пузырёк для таблеток с затхлым запахом."
 
 /obj/item/storage/pill_bottle/maintenance_pill/Initialize(mapload)
 	. = ..()
 	var/obj/item/reagent_containers/pill/P = locate() in src
-	name = "bottle of [P.name]s"
+	name = "пузырёк с таблетками «[P.name]»"
 
 /obj/item/storage/pill_bottle/maintenance_pill/PopulateContents()
 	for(var/i in 1 to rand(1,7))

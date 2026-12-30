@@ -145,8 +145,8 @@
 
 /obj/item/food/grown/harebell
 	seed = /obj/item/seeds/harebell
-	name = "harebell"
-	desc = "\"I'll sweeten thy sad grave: thou shalt not lack the flower that's like thy face, pale primrose, nor the azured hare-bell, like thy veins; no, nor the leaf of eglantine, whom not to slander, out-sweeten'd not thy breath.\""
+	name = "колокольчик"
+	desc = "«Утешу я могилу твою: не будет ей недоставать цветов — бледной примулы, голубого колокольчика, что подобен твоим жилам, и шиповника, чей аромат не уступает твоему дыханию»."
 	icon_state = "harebell"
 	slot_flags = ITEM_SLOT_HEAD
 	alternate_worn_layer = ABOVE_BODY_FRONT_HEAD_LAYER
@@ -175,8 +175,8 @@
 
 /obj/item/grown/sunflower // FLOWER POWER!
 	seed = /obj/item/seeds/sunflower
-	name = "sunflower"
-	desc = "It's beautiful! A certain person might beat you to death if you trample these."
+	name = "подсолнух"
+	desc = "Красота! Один знакомый может забить тебя до смерти, если ты их растопчешь."
 	icon_state = "sunflower"
 	lefthand_file = 'icons/mob/inhands/weapons/plants_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/plants_righthand.dmi'

@@ -935,7 +935,7 @@
 	registered_account = SSeconomy.get_dep_account(ACCOUNT_CAR)
 
 /obj/item/card/id/advanced/prisoner
-	name = "prisoner ID card"
+	name = "удостоверение заключённого"
 	desc = "Ты всего лишь номер. Ты не свободный человек."
 	icon_state = "card_prisoner"
 	worn_icon_state = "card_prisoner"

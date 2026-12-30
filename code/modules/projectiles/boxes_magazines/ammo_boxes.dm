@@ -1,6 +1,6 @@
 /obj/item/ammo_box/a357
-	name = "speed loader (.357)"
-	desc = "Designed to quickly reload revolvers."
+	name = "скорозарядник (.357)"
+	desc = "Для быстрой перезарядки револьверов."
 	icon_state = "357"
 	ammo_type = /obj/item/ammo_casing/a357
 	max_ammo = 7

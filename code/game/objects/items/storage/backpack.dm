@@ -112,8 +112,8 @@
 
 
 /obj/item/storage/backpack/cultpack
-	name = "trophy rack"
-	desc = "It's useful for both carrying extra gear and proudly declaring your insanity."
+	name = "рюкзак с трофеями"
+	desc = "В нём удобно носить снаряжение и с гордостью заявлять о своём безумии."
 	icon_state = "cultpack"
 	inhand_icon_state = "backpack"
 
@@ -226,8 +226,8 @@
  */
 
 /obj/item/storage/backpack/satchel
-	name = "satchel"
-	desc = "A trendy looking satchel."
+	name = "сумка"
+	desc = "Стильная сумка."
 	icon_state = "satchel-norm"
 	inhand_icon_state = "satchel-norm"
 
@@ -287,8 +287,8 @@
 	inhand_icon_state = "satchel-hyd"
 
 /obj/item/storage/backpack/satchel/sec
-	name = "security satchel"
-	desc = "A robust satchel for security related needs."
+	name = "сумка службы безопасности"
+	desc = "Прочная сумка для нужд службы безопасности."
 	icon_state = "satchel-sec"
 	inhand_icon_state = "satchel-sec"
 
@@ -305,8 +305,8 @@
 	inhand_icon_state = "satchel-cap"
 
 /obj/item/storage/backpack/satchel/flat
-	name = "smuggler's satchel"
-	desc = "A very slim satchel that can easily fit into tight spaces."
+	name = "плоская сумка контрабандиста"
+	desc = "Очень тонкая сумка, которая легко пролезет в узкие места."
 	icon_state = "satchel-flat"
 	inhand_icon_state = "satchel-flat"
 	w_class = WEIGHT_CLASS_NORMAL //Can fit in backpacks itself.
@@ -493,8 +493,8 @@
 	resistance_flags = FIRE_PROOF
 
 /obj/item/storage/backpack/duffelbag/syndie
-	name = "suspicious looking duffel bag"
-	desc = "A large duffel bag for holding extra tactical supplies."
+	name = "подозрительная на вид спортивная сумка"
+	desc = "Большая сумка для дополнительного тактического снаряжения."
 	icon_state = "duffel-syndie"
 	inhand_icon_state = "duffel-syndieammo"
 	slowdown = 0

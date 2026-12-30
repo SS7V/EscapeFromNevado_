@@ -6,9 +6,9 @@
 */
 
 /obj/machinery/telecomms/server
-	name = "telecommunication server"
+	name = "сервер связи"
 	icon_state = "comm_server"
-	desc = "A machine used to store data and network statistics."
+	desc = "Машина для хранения данных и сетевой статистики."
 	density = TRUE
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 15

@@ -1,6 +1,6 @@
 /obj/machinery/computer/tram_controls
-	name = "tram controls"
-	desc = "An interface for the tram that lets you tell the tram where to go and hopefully it makes it there. I'm here to describe the controls to you, not to inspire confidence."
+	name = "управление трамваем"
+	desc = "Пульт задаёт трамваю маршрут и надеется, что он туда доедет. Я тут описываю управление, а не вселяю уверенность."
 	icon_screen = "tram"
 	icon_keyboard = "atmos_key"
 	circuit = /obj/item/circuitboard/computer/tram_controls

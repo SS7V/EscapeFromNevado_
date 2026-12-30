@@ -1,7 +1,7 @@
 /// Basic machine used to paint PDAs and re-trim ID cards.
 /obj/machinery/pdapainter
-	name = "\improper PDA & ID Painter"
-	desc = "A painting machine that can be used to paint PDAs and trim IDs. To use, simply insert the item and choose the desired preset."
+	name = "\improper станок для покраски КПК и ID-карт"
+	desc = "Станок красит КПК и ID-карты. Вставь предмет и выбери нужный шаблон."
 	icon = 'icons/obj/pda.dmi'
 	icon_state = "pdapainter"
 	base_icon_state = "pdapainter"

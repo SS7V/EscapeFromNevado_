@@ -1,6 +1,6 @@
 /obj/structure/window
-	name = "window"
-	desc = "A window."
+	name = "окно"
+	desc = "Обычное окно."
 	icon_state = "window"
 	density = TRUE
 	layer = ABOVE_OBJ_LAYER //Just above doors
@@ -512,8 +512,8 @@
 	state = WINDOW_OUT_OF_FRAME
 
 /obj/structure/window/plasma
-	name = "plasma window"
-	desc = "A window made out of a plasma-silicate alloy. It looks insanely tough to break and burn through."
+	name = "плазменное окно"
+	desc = "Окно из сплава плазмы и силикатов. Его чрезвычайно трудно разбить или прожечь."
 	icon_state = "plasmawindow"
 	reinf = FALSE
 	heat_resistance = 25000
@@ -549,8 +549,8 @@
 	anchored = FALSE
 
 /obj/structure/window/reinforced/plasma
-	name = "reinforced plasma window"
-	desc = "A window made out of a plasma-silicate alloy and a rod matrix. It looks hopelessly tough to break and is most likely nigh fireproof."
+	name = "усиленное плазменное окно"
+	desc = "Окно из сплава плазмы и силикатов, усиленное прутьями. Похоже, его почти невозможно разбить или прожечь."
 	icon_state = "plasmarwindow"
 	reinf = TRUE
 	heat_resistance = 50000
@@ -701,7 +701,7 @@
 	anchored = FALSE
 
 /obj/structure/window/reinforced/plasma/plastitanium
-	name = "plastitanium window"
+	name = "пластитаниевое окно"
 	desc = "На вид прочное окно из сплава плазмы и титана."
 	icon = 'icons/obj/smooth_structures/plastitanium_window.dmi'
 	icon_state = "plastitanium_window-0"

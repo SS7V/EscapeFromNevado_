@@ -1,7 +1,6 @@
 /obj/item/clothing/suit/armor/vest/alt/discrete
 	name = "скрытый бронежилет"
-	desc = "A discrete armor vest for when you don't want to scare the children. \
-			Fake muscles not included."
+	desc = "Незаметный бронежилет для тех случаев, когда не хочется пугать детей. Накладные мышцы в комплект не входят."
 	icon_state = "discrete"
 	worn_icon_state = "discrete"
 	custom_materials = list(/datum/material/iron = 1000, \

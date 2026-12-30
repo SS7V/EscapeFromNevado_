@@ -1,6 +1,6 @@
 /obj/item/storage/toolbox
-	name = "toolbox"
-	desc = "Danger. Very robust."
+	name = "ящик для инструментов"
+	desc = "Осторожно. Очень прочный."
 	icon_state = "toolbox_default"
 	inhand_icon_state = "toolbox_default"
 	lefthand_file = 'icons/mob/inhands/equipment/toolbox_lefthand.dmi'
@@ -42,7 +42,7 @@
 	return (BRUTELOSS)
 
 /obj/item/storage/toolbox/emergency
-	name = "emergency toolbox"
+	name = "аварийный ящик для инструментов"
 	icon_state = "red"
 	inhand_icon_state = "toolbox_red"
 	material_flags = NONE
@@ -67,7 +67,7 @@
 	material_flags = NONE
 
 /obj/item/storage/toolbox/mechanical
-	name = "mechanical toolbox"
+	name = "механический ящик для инструментов"
 	icon_state = "blue"
 	inhand_icon_state = "toolbox_blue"
 	material_flags = NONE
@@ -131,7 +131,7 @@
 	new /obj/item/clothing/gloves/color/yellow(src)
 
 /obj/item/storage/toolbox/electrical
-	name = "electrical toolbox"
+	name = "электрический ящик для инструментов"
 	icon_state = "yellow"
 	inhand_icon_state = "toolbox_yellow"
 	material_flags = NONE
@@ -244,8 +244,8 @@
 	new /obj/item/gun_maintenance_supplies(src)
 
 /obj/item/storage/toolbox/infiltrator
-	name = "insidious case"
-	desc = "Bearing the emblem of the Syndicate, this case contains a full infiltrator stealth suit, and has enough room to fit weaponry if necessary."
+	name = "хитрый кейс"
+	desc = "На кейсе эмблема Синдиката. Внутри — полный комплект стелс-костюма диверсанта; при необходимости поместится и оружие."
 	icon_state = "infiltrator_case"
 	inhand_icon_state = "infiltrator_case"
 	force = 15

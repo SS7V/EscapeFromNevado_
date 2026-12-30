@@ -196,8 +196,8 @@ GLOBAL_LIST_EMPTY(allCasters)
 
 
 /obj/machinery/newscaster
-	name = "newscaster"
-	desc = "A standard Nanotrasen-licensed newsfeed handler for use in commercial space stations. All the news you absolutely have no use for, in one place!"
+	name = "новостная панель"
+	desc = "Стандартный обработчик новостной ленты по лицензии Nanotrasen для коммерческих космических станций. Все новости, которые вам совершенно ни к чему, в одном месте!"
 	icon = 'icons/obj/terminals.dmi'
 	icon_state = "newscaster_normal"
 	base_icon_state = "newscaster"

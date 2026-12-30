@@ -125,7 +125,7 @@
 			SSexplosions.low_mov_atom += contents
 
 /obj/structure/guncase/shotgun
-	name = "shotgun locker"
+	name = "шкаф для дробовиков"
 	desc = "Шкаф для дробовиков."
 	case_type = "shotgun"
 	gun_category = /obj/item/gun/ballistic/shotgun

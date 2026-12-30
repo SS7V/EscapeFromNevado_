@@ -231,7 +231,7 @@
 	icon_state = "poster6"
 
 /obj/structure/sign/poster/contraband/smoke
-	name = "Smoke"
+	name = "Смоук"
 	desc = "Плакат рекламирует сигареты конкурирующей корпорации."
 	icon_state = "poster7"
 

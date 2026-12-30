@@ -18,8 +18,8 @@
 
 /obj/item/food/grown/banana
 	seed = /obj/item/seeds/banana
-	name = "banana"
-	desc = "It's an excellent prop for a clown."
+	name = "банан"
+	desc = "Отличный реквизит для клоуна."
 	icon_state = "banana"
 	inhand_icon_state = "banana"
 	trash_type = /obj/item/grown/bananapeel
@@ -91,8 +91,8 @@
 
 /obj/item/food/grown/banana/mime
 	seed = /obj/item/seeds/banana/mime
-	name = "mimana"
-	desc = "It's an excellent prop for a mime."
+	name = "миман"
+	desc = "Отличный реквизит для мима."
 	icon_state = "mimana"
 	trash_type = /obj/item/grown/bananapeel/mimanapeel
 	distill_reagent = /datum/reagent/consumable/ethanol/silencer

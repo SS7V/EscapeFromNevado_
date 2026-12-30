@@ -1,6 +1,6 @@
 /obj/effect/mob_spawn/human/denominator
-	name = "denominator's spawner"
-	desc = "A nice comfy bed."
+	name = "капсула деноминатора"
+	desc = "Уютная мягкая постель."
 	random = TRUE
 	icon = 'icons/obj/lavaland/survival_pod.dmi'
 	icon_state = "bed"

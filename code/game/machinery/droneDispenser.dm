@@ -3,8 +3,8 @@
 #define DRONE_READY "ready"
 
 /obj/machinery/drone_dispenser //Most customizable machine 2015
-	name = "drone shell dispenser"
-	desc = "A hefty machine that, when supplied with iron and glass, will periodically create a drone shell. Does not need to be manually operated."
+	name = "раздатчик оболочек дронов"
+	desc = "Массивный аппарат, который периодически создаёт оболочку дрона, если загрузить в него железо и стекло. Ручное управление не требуется."
 
 	icon = 'icons/obj/machines/droneDispenser.dmi'
 	icon_state = "on"

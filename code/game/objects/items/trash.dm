@@ -3,7 +3,7 @@
 	icon = 'icons/obj/janitor.dmi'
 	lefthand_file = 'icons/mob/inhands/misc/food_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/food_righthand.dmi'
-	desc = "This is rubbish."
+	desc = "Это мусор."
 	w_class = WEIGHT_CLASS_TINY
 	resistance_flags = FLAMMABLE
 	item_flags = NOBLUDGEON
@@ -21,11 +21,11 @@
 	return ..()
 
 /obj/item/trash/raisins
-	name = "\improper 4no raisins"
+	name = "\improper изюм 4no"
 	icon_state= "4no_raisins"
 
 /obj/item/trash/candy
-	name = "candy"
+	name = "конфета"
 	icon_state= "candy"
 
 /obj/item/trash/cheesie
@@ -33,7 +33,7 @@
 	icon_state = "cheesie_honkers"
 
 /obj/item/trash/chips
-	name = "chips"
+	name = "чипсы"
 	icon_state = "chips"
 
 /obj/item/trash/shrimp_chips
@@ -66,11 +66,11 @@
 	icon_state = "waffles"
 
 /obj/item/trash/pistachios
-	name = "pistachios pack"
+	name = "пачка фисташек"
 	icon_state = "pistachios_pack"
 
 /obj/item/trash/semki
-	name = "semki pack"
+	name = "пачка семечек"
 	icon_state = "semki_pack"
 
 /obj/item/trash/tray
@@ -84,7 +84,7 @@
 	icon_state = "candle4"
 
 /obj/item/trash/can
-	name = "crushed can"
+	name = "смятая банка"
 	icon_state = "cola"
 	resistance_flags = NONE
 	grind_results = list(/datum/reagent/aluminium = 10)
@@ -114,7 +114,7 @@
 	icon_state = "peanuts"
 
 /obj/item/trash/cnds
-	name = "\improper C&Ds packet"
+	name = "\improper пачка C&Ds"
 	icon_state = "cnds"
 
 /obj/item/trash/can/food/envirochow

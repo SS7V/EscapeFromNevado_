@@ -266,8 +266,8 @@
 //Stool
 
 /obj/structure/chair/stool
-	name = "stool"
-	desc = "Apply butt."
+	name = "табурет"
+	desc = "Прикладывай зад."
 	icon_state = "stool"
 	can_buckle = FALSE
 	buildstackamount = 1
@@ -431,7 +431,7 @@
 	return //sturdy enough to ignore a god
 
 /obj/item/chair/wood
-	name = "wooden chair"
+	name = "деревянный стул"
 	icon_state = "wooden_chair_toppled"
 	inhand_icon_state = "woodenchair"
 	resistance_flags = FLAMMABLE

@@ -1,10 +1,10 @@
 /// The light switch. Can have multiple per area.
 /obj/machinery/light_switch
-	name = "light switch"
+	name = "выключатель света"
 	icon = 'icons/obj/power.dmi'
 	icon_state = "light1"
 	base_icon_state = "light"
-	desc = "Make dark."
+	desc = "Сделать темно."
 	power_channel = AREA_USAGE_LIGHT
 	/// Set this to a string, path, or area instance to control that area
 	/// instead of the switch's location.

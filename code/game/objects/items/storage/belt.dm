@@ -30,8 +30,8 @@
 	update_appearance()
 
 /obj/item/storage/belt/utility
-	name = "toolbelt" //Carn: utility belt is nicer, but it bamboozles the text parsing.
-	desc = "Holds tools."
+	name = "пояс для инструментов" //Carn: utility belt is nicer, but it bamboozles the text parsing.
+	desc = "Для инструментов."
 	icon_state = "utility"
 	inhand_icon_state = "utility"
 	worn_icon_state = "utility"
@@ -400,8 +400,8 @@
 	worn_icon_state = "cummerbund"
 
 /obj/item/storage/belt/military
-	name = "chest rig"
-	desc = "A set of tactical webbing worn by Syndicate boarding parties."
+	name = "нагрудная разгрузка"
+	desc = "Комплект тактических ремней, который носят абордажные группы Синдиката."
 	icon_state = "militarywebbing"
 	inhand_icon_state = "militarywebbing"
 	worn_icon_state = "militarywebbing"
@@ -605,8 +605,8 @@
 	new /obj/item/melee/flyswatter(src)
 
 /obj/item/storage/belt/bandolier
-	name = "bandolier"
-	desc = "A bandolier for holding rifle and shotgun ammunition."
+	name = "патронташ"
+	desc = "Для винтовочных и дробовых патронов."
 	icon_state = "bandolier"
 	inhand_icon_state = "bandolier"
 	worn_icon_state = "bandolier"

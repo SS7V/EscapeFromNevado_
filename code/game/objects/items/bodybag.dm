@@ -1,6 +1,6 @@
 
 /obj/item/bodybag
-	name = "body bag"
+	name = "мешок для тела"
 	desc = "Складной мешок для хранения и перевозки трупов."
 	icon = 'icons/obj/bodybag.dmi'
 	icon_state = "bodybag_folded"

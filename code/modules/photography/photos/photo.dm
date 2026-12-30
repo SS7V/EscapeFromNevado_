@@ -2,7 +2,7 @@
  * Photo
  */
 /obj/item/photo
-	name = "photo"
+	name = "фотография"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "photo"
 	inhand_icon_state = "paper"

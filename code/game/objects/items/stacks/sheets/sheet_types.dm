@@ -124,9 +124,9 @@ GLOBAL_LIST_INIT(metal_recipes, list ( \
 ))
 
 /obj/item/stack/sheet/iron
-	name = "iron"
-	desc = "Sheets made out of iron."
-	singular_name = "iron sheet"
+	name = "железо"
+	desc = "Листы железа."
+	singular_name = "лист железа"
 	icon_state = "sheet-metal"
 	inhand_icon_state = "sheet-metal"
 	mats_per_unit = list(/datum/material/iron=MINERAL_MATERIAL_AMOUNT)

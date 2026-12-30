@@ -73,4 +73,9 @@
 
   // Goonchat styles
   @include meta.load-css('../goon/chat-light.scss');
+
+  // Dark panel background from main.scss makes black light-theme text unreadable
+  .Layout__content {
+    background-image: none;
+  }
 }

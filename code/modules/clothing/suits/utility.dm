@@ -47,8 +47,8 @@
 	slowdown = 1.5
 
 /obj/item/clothing/suit/fire/atmos
-	name = "firesuit"
-	desc = "An expensive firesuit that protects against even the most deadly of station fires. Designed to protect even if the wearer is set aflame."
+	name = "пожарный костюм"
+	desc = "Дорогой пожарный костюм защищает даже от самых опасных станционных пожаров. Рассчитан на случай, если владелец загорится."
 	icon_state = "atmos_firesuit"
 	inhand_icon_state = "firesuit_atmos"
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT

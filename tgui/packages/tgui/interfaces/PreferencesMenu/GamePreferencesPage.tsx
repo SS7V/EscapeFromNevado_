@@ -84,11 +84,21 @@ export const GamePreferencesPage = (props, context) => {
       = binaryInsertPreference(gamePreferences[category] || [], entry);
   }
 
+  const categoryLabels: Record<string, string> = {
+    GAMEPLAY: "Игровые настройки",
+    UI: "Интерфейс",
+    CHAT: "Чат",
+    SOUND: "Звук",
+    RUNECHAT: "Речь над персонажами",
+    GHOST: "Наблюдатели",
+  };
+
   const gamePreferenceEntries: [string, InfernoNode][] = sortByName(
     Object.entries(gamePreferences)
   ).map(
     ([category, preferences]) => {
-      return [category, preferences.map(entry => entry.children)];
+      const categoryLabel = categoryLabels[category] || category;
+      return [categoryLabel, preferences.map(entry => entry.children)];
     });
 
   return (

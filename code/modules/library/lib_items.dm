@@ -15,10 +15,10 @@
  */
 
 /obj/structure/bookcase
-	name = "bookcase"
+	name = "книжный шкаф"
 	icon = 'icons/obj/library.dmi'
 	icon_state = "bookempty"
-	desc = "A great place for storing knowledge."
+	desc = "Отличное место для хранения знаний."
 	anchored = FALSE
 	density = TRUE
 	opacity = FALSE

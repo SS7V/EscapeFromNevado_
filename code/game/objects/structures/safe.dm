@@ -12,7 +12,7 @@ FLOOR SAFES
 //SAFES
 /obj/structure/safe
 	name = "safe"
-	desc = "A huge chunk of metal with a dial embedded in it. Fine print on the dial reads \"Scarborough Arms - 2 tumbler safe, guaranteed thermite resistant, explosion resistant, and assistant resistant.\""
+	desc = "Огромная металлическая глыба со встроенным диском. Мелкий шрифт гласит: «Scarborough Arms — сейф с двумя штифтами, устойчив к термиту, взрывам и ассистентам»."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "safe"
 	anchored = TRUE

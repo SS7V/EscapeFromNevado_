@@ -1,5 +1,5 @@
 /obj/item/shuttle_card
-	name = "Card"
+	name = "карта"
 	desc = "Карта управления системами орбитального шаттла."
 	icon = 'icons/obj/card.dmi'
 	icon_state = "data_3"

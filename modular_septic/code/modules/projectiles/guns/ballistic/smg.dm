@@ -87,8 +87,8 @@
 	custom_price = 10000
 
 /obj/item/gun/ballistic/automatic/remis/smg/bastardo
-	name = "\improper Feio Bastardo R1 submachine gun"
-	desc = "A fully-automatic submachine gun issued to ZoomTech officers and military force with an accelerated fire delay, comes with a folding stock, and a threaded barrel for suppression."
+	name = "\improper пистолет-пулемёт Feio Bastardo R1"
+	desc = "Пистолет-пулемёт для офицеров и военных ZoomTech с высокой скорострельностью. Оснащён складным прикладом и резьбой для установки глушителя."
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/smg_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/smg_righthand.dmi'
@@ -134,8 +134,8 @@
 	custom_price = 20000
 
 /obj/item/gun/ballistic/automatic/remis/smg/thump
-	name = "\improper Cesno Thump R2 submachine gun"
-	desc = "A fully-automatic submachine gun that fires in optional three-round bursts, comes with a threaded barrel, and was engineered as a direct upgrade to the Solitario to .45 ACP."
+	name = "\improper пистолет-пулемёт Cesno Thump R2"
+	desc = "Пистолет-пулемёт с выбором режима огня и очередью по три выстрела. Ствол с резьбой. Создан как прямое улучшение Solitario под патрон .45 ACP."
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/smg_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/smg_righthand.dmi'
@@ -173,8 +173,8 @@
 
 // SUPPRESSED HK SMG
 /obj/item/gun/ballistic/automatic/remis/smg/solitario/suppressed
-	name = "Solitario-SD Inseguro R7 \"Saber\" submachine gun"
-	desc = "An integrally suppressed version of the Solitario, changed post-factory to be chambered in .380, however. This has made the drum mags incompatible."
+	name = "Пистолет-пулемёт Solitario-SD Inseguro R7 «Saber»"
+	desc = "Версия Solitario со встроенным глушителем. После выпуска оружие переделали под патрон .380 ACP, поэтому барабанные магазины к нему не подходят."
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	fire_sound = 'modular_septic/sound/weapons/guns/smg/hksmg380_silenced.ogg'
 	suppressed_sound = 'modular_septic/sound/weapons/guns/smg/hksmg380_silenced.ogg'
@@ -206,7 +206,7 @@
 
 // KAKAKAKAKAKAKAKAKAKKAKAKAKAKAKAKA REALLYGOODCOMICS GUN I LOVE REALLYGOODCOMICS YES SIR I AM AN AIR MARSHAL
 /obj/item/gun/ballistic/automatic/remis/smg/bolsa
-	name = "\improper Bolsa R6 submachine gun"
+	name = "\improper Пистолет-пулемёт Bolsa R6"
 	desc = "Старинный компактный пистолет-пулемёт, запрещённый для гражданских на многих станциях. Снят с производства, но у него всё ещё есть достоинства: выдвижной приклад и компактность."
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/smg_lefthand.dmi'

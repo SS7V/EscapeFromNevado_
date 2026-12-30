@@ -1,5 +1,5 @@
 /obj/machinery/computer/camera_advanced
-	name = "advanced camera console"
+	name = "улучшенная консоль камер"
 	desc = "Позволяет просматривать изображение с камер станции."
 	icon_screen = "cameras"
 	icon_keyboard = "security_key"

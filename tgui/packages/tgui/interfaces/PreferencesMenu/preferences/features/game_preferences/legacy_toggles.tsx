@@ -87,49 +87,49 @@ export const sound_adminhelp: FeatureToggle = {
 };
 
 export const sound_ambience: FeatureToggle = {
-  name: "Enable ambience",
+  name: "Включить звуковое окружение",
   category: "SOUND",
   component: CheckboxInput,
 };
 
 export const sound_announcements: FeatureToggle = {
-  name: "Enable announcement sounds",
+  name: "Звуки объявлений",
   category: "SOUND",
-  description: "When enabled, hear sounds for command reports, notices, etc.",
+  description: "Воспроизводить звуки командных докладов, уведомлений и других объявлений.",
   component: CheckboxInput,
 };
 
 export const sound_combatmode: FeatureToggle = {
-  name: "Enable combat mode sound",
+  name: "Звук переключения боевого режима",
   category: "SOUND",
-  description: "When enabled, hear sounds when toggling combat mode.",
+  description: "Воспроизводить звук при переключении боевого режима.",
   component: CheckboxInput,
 };
 
 export const sound_endofround: FeatureToggle = {
-  name: "Enable end of round sounds",
+  name: "Звуки завершения раунда",
   category: "SOUND",
-  description: "When enabled, hear a sound when the server is rebooting.",
+  description: "Воспроизводить звук при перезапуске сервера.",
   component: CheckboxInput,
 };
 
 export const sound_instruments: FeatureToggle = {
-  name: "Enable instruments",
+  name: "Звуки музыкальных инструментов",
   category: "SOUND",
-  description: "When enabled, be able hear instruments in game.",
+  description: "Слышать музыкальные инструменты в игре.",
   component: CheckboxInput,
 };
 
 export const sound_lobby: FeatureToggle = {
-  name: "Enable lobby music",
+  name: "Музыка в лобби",
   category: "SOUND",
   component: CheckboxInput,
 };
 
 export const sound_midi: FeatureToggle = {
-  name: "Enable admin music",
+  name: "Музыка от администраторов",
   category: "SOUND",
-  description: "When enabled, admins will be able to play music to you.",
+  description: "Разрешить администраторам включать вам музыку.",
   component: CheckboxInput,
 };
 
@@ -140,7 +140,7 @@ export const sound_prayers: FeatureToggle = {
 };
 
 export const sound_ship_ambience: FeatureToggle = {
-  name: "Enable ambient music",
+  name: "Фоновая музыка",
   category: "SOUND",
   component: CheckboxInput,
 };

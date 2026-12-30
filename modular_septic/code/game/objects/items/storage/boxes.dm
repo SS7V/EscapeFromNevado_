@@ -105,8 +105,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/box/c762x54
-	name = "boxed 7.62x54R ammunition"
-	desc = "According to the label on the side, this box contains 64 total rounds of 7.62x54R"
+	name = "коробка патронов 7,62×54R"
+	desc = "Судя по маркировке, в коробке всего 64 патрона 7,62×54R."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "secbox"
 	illustration = null
@@ -117,8 +117,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/box/c276
-	name = "boxed .276 Federson ammunition"
-	desc = "According to the label on the side, this box contains 64 total rounds of .276 Federson"
+	name = "коробка патронов .276 Federson"
+	desc = "Судя по маркировке, в коробке всего 64 патрона .276 Federson."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "secbox"
 	illustration = null
@@ -129,8 +129,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/box/c12buckshot
-	name = "boxed 12-gauge buckshot shells"
-	desc = "According to the label on the side, this box contains 16 total rounds of 12-gauge buckshot"
+	name = "коробка патронов 12-го калибра, картечь"
+	desc = "Судя по маркировке, в коробке всего 16 патронов 12-го калибра с картечью."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "secbox"
 	illustration = null
@@ -141,8 +141,8 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/box/c12slugs
-	name = "boxed 12-gauge slug shells"
-	desc = "According to the label on the side, this box contains 16 total rounds of 12-gauge slugs"
+	name = "коробка патронов 12-го калибра, пули"
+	desc = "Судя по маркировке, в коробке всего 16 патронов 12-го калибра с пулей."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "secbox"
 	illustration = null

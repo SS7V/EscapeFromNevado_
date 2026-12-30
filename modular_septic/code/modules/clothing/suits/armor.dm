@@ -54,7 +54,7 @@
 				ORGAN = 0)
 
 /obj/item/clothing/suit/armor/vest/alt
-	name = "type II armor vest"
+	name = "Бронежилет класса II"
 	desc = "Бронежилет класса II. Неплохо защищает от большинства видов урона."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest"
@@ -65,7 +65,7 @@
 	body_parts_covered = CHEST|VITALS|GROIN
 
 /obj/item/clothing/suit/armor/vest/alt/medium
-	name = "\"Escapador\" type III+ armor vest"
+	name = "Бронежилет «Escapador», класс III+"
 	desc = "Бронежилет класса III+. Обеспечивает среднюю защиту от пуль и большинства других видов урона."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest_medium"
@@ -103,7 +103,7 @@
 	body_parts_covered = CHEST|VITALS|GROIN
 
 /obj/item/clothing/suit/armor/vest/alt/heavy
-	name = "\"Defesa Total\" type IV armor vest"
+	name = "Плитоносец «Defesa Total», класс IV"
 	desc = "Плитоносец класса IV. Обеспечивает среднюю защиту от пуль и большинства других видов урона."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest_heavy"

@@ -1,5 +1,5 @@
 /obj/structure/window/reinforced
-	desc = "A window that is reinforced with metal rods. Flimsier than you would expect."
+	desc = "Окно, укреплённое металлическими прутьями. На вид оно куда менее прочное, чем можно ожидать."
 	icon = 'modular_septic/icons/obj/structures/tall/structures_tall.dmi'
 	icon_state = "reinforced_window"
 	base_icon_state = "reinforced_window"

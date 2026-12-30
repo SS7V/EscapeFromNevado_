@@ -2,8 +2,8 @@
 	icon = 'modular_septic/icons/obj/contraband.dmi'
 
 /obj/structure/sign/poster/contraband/annoying
-	name = "EVIL!"
-	desc = "A very scary individual."
+	name = "ЗЛО!"
+	desc = "Очень страшный тип."
 	icon_state = "poster49"
 
 /obj/structure/sign/poster/contraband/doge
@@ -23,10 +23,10 @@
 
 /obj/structure/sign/poster/contraband/nineplusten
 	name = "9 + 10 = 21"
-	desc = "A poster sharing a mathematical conspiracy. Or is it merely the truth?"
+	desc = "Плакат о математическом заговоре. Или это всё-таки правда?"
 	icon_state = "poster53"
 
 /obj/structure/sign/poster/contraband/slay
-	name = "Slay"
-	desc = "A poster that shows the major connection between cargo and the infamous Solitario firearm, \"yass queen, slay!\""
+	name = "Жги!"
+	desc = "Плакат показывает связь между грузовым отделом и печально известным оружием Solitario: «Яс, королева, жги!»"
 	icon_state = "poster69"

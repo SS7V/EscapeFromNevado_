@@ -9,7 +9,7 @@
 	return
 
 /obj/item/clothing/mask/balaclava
-	name = "\proper balaclava"
+	name = "\proper балаклава"
 	desc = "TOXIN"
 	icon = 'modular_septic/icons/obj/clothing/masks.dmi'
 	icon_state = "agent_balaclava"

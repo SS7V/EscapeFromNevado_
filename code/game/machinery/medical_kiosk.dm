@@ -13,8 +13,8 @@
 
 
 /obj/machinery/medical_kiosk
-	name = "medical kiosk"
-	desc = "A freestanding medical kiosk, which can provide a wide range of medical analysis for diagnosis."
+	name = "медицинский киоск"
+	desc = "Отдельно стоящий медицинский киоск проводит анализы для диагностики разных заболеваний."
 	icon = 'icons/obj/machines/medical_kiosk.dmi'
 	icon_state = "kiosk"
 	base_icon_state = "kiosk"

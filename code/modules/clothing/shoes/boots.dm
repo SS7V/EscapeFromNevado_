@@ -1,6 +1,6 @@
 /obj/item/clothing/shoes/combat //basic syndicate combat boots for nuke ops and mob corpses
-	name = "combat boots"
-	desc = "High speed, low drag combat boots."
+	name = "боевые ботинки"
+	desc = "Боевые ботинки: быстро идти, мало цепляться за препятствия."
 	icon_state = "jackboots"
 	inhand_icon_state = "jackboots"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -48,8 +48,8 @@
 	slowdown = -1
 
 /obj/item/clothing/shoes/winterboots
-	name = "winter boots"
-	desc = "Boots lined with 'synthetic' animal fur."
+	name = "зимние ботинки"
+	desc = "Ботинки с подкладкой из «синтетического» меха."
 	icon_state = "winterboots"
 	inhand_icon_state = "winterboots"
 	permeability_coefficient = 0.15

@@ -77,8 +77,8 @@
 	resistance_flags = NONE
 
 /obj/item/clothing/under/syndicate/combat
-	name = "combat uniform"
-	desc = "With a suit lined with this many pockets, you are ready to operate."
+	name = "боевая форма"
+	desc = "В форме с таким количеством карманов можно смело отправляться на задание."
 	icon_state = "syndicate_combat"
 	can_adjust = FALSE
 

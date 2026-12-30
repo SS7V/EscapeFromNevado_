@@ -152,8 +152,8 @@
 		return 1
 
 /obj/item/clothing/glasses/night
-	name = "night vision goggles"
-	desc = "You can totally see in the dark now!"
+	name = "очки ночного видения"
+	desc = "Теперь в темноте всё отлично видно!"
 	icon_state = "night"
 	inhand_icon_state = "glasses"
 	darkness_view = 8

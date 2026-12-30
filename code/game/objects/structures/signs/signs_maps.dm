@@ -1,8 +1,8 @@
 //map and direction signs
 
 /obj/structure/sign/map
-	name = "station map"
-	desc = "A navigational chart of the station."
+	name = "карта станции"
+	desc = "Схема станции с указанием маршрутов."
 	max_integrity = 500
 
 /obj/structure/sign/map/left
@@ -32,7 +32,7 @@
 	icon_state = "direction_med"
 
 /obj/structure/sign/directions/evac
-	name = "evacuation sign"
+	name = "указатель эвакуации"
 	desc = "Указатель, показывающий путь к доку эвакуационного шаттла."
 	icon_state = "direction_evac"
 

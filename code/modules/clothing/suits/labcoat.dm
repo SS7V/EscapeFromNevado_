@@ -72,8 +72,8 @@
 	icon_state = "labcoat_vir"
 
 /obj/item/clothing/suit/toggle/labcoat/science
-	name = "scientist labcoat"
-	desc = "A suit that protects against minor chemical spills. Has a purple stripe on the shoulder."
+	name = "лабораторный халат учёного"
+	desc = "Халат защищает от небольших брызг химикатов. На плече фиолетовая полоса."
 	icon_state = "labcoat_sci"
 
 /obj/item/clothing/suit/toggle/labcoat/roboticist

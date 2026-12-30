@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/gas/itobe
-	name = "\proper ITOBE Solider balaclava"
-	desc = "ITOBE Solddier's, or more enthusiastically, Soldat, as they are called due to their specialized techniques wore this balaclava in combat to highlight their augmenting eyepiece, wearing it without an eyepiece would just make you look like a fool."
+	name = "\proper балаклава солдата ITOBE"
+	desc = "Солдаты ITOBE, которых ещё называют Soldat, надевали эту балаклаву в бою, чтобы подчеркнуть окуляр с аугментациями. Без окуляра в ней будешь выглядеть глупо."
 	icon = 'modular_septic/icons/obj/clothing/masks.dmi'
 	icon_state = "soldat"
 	worn_icon = 'modular_septic/icons/mob/clothing/mask.dmi'

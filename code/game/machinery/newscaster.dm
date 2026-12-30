@@ -888,7 +888,7 @@ GLOBAL_LIST_EMPTY(allCasters)
 
 
 /obj/item/newspaper
-	name = "newspaper"
+	name = "газета"
 	desc = "Выпуск «Гриффона» — газеты, которую читают на станциях «Нанотрейзен»."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "newspaper"

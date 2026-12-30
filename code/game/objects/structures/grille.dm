@@ -2,7 +2,7 @@
 #define CLEAR_TILE_MOVE_LIMIT 20
 
 /obj/structure/grille
-	name = "grille"
+	name = "решётка"
 	desc = "Хлипкая решётка из железных прутьев."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "grille"

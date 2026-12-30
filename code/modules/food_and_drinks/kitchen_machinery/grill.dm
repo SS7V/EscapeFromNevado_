@@ -4,8 +4,8 @@
 #define GRILL_FUELUSAGE_ACTIVE 5
 
 /obj/machinery/grill
-	name = "grill"
-	desc = "Just like the old days."
+	name = "гриль"
+	desc = "Как в старые добрые времена."
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "grill_open"
 	density = TRUE

@@ -41,7 +41,7 @@ const CharacterProfiles = (props: {
             selected={slot === props.activeSlot}
             onClick={() => {
               props.onClick(slot);
-            }} fluid>{profile ?? "New Character"}
+            }} fluid>{profile ?? "Новый персонаж"}
           </Button>
         </Stack.Item>
       ))}
@@ -94,7 +94,7 @@ export const CharacterPreferenceWindow = (props, context) => {
 
   return (
     <Window
-      title="Character Preferences"
+      title="Настройки персонажа"
       width={1000}
       height={770}
       theme="quake"
@@ -135,7 +135,7 @@ export const CharacterPreferenceWindow = (props, context) => {
                   setPage={setCurrentPage}
                   otherActivePages={[Page.Species]}
                 >
-                  General
+                  Основное
                 </PageButton>
               </Stack.Item>
 
@@ -155,7 +155,7 @@ export const CharacterPreferenceWindow = (props, context) => {
                   page={Page.Augments}
                   setPage={setCurrentPage}
                 >
-                  Augments
+                  Импланты
                 </PageButton>
               </Stack.Item>
 
@@ -175,7 +175,7 @@ export const CharacterPreferenceWindow = (props, context) => {
                   page={Page.Background}
                   setPage={setCurrentPage}
                 >
-                  Background
+                  Биография
                 </PageButton>
               </Stack.Item>
 

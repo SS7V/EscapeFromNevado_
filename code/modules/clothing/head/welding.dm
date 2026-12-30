@@ -1,6 +1,6 @@
 /obj/item/clothing/head/welding
-	name = "welding helmet"
-	desc = "A head-mounted face cover designed to protect the wearer completely from space-arc eye."
+	name = "сварочная маска"
+	desc = "Маска полностью защищает глаза от сварочной дуги в космосе."
 	icon_state = "welding"
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
 	inhand_icon_state = "welding"

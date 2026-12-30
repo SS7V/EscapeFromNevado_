@@ -1,7 +1,7 @@
 #define AUTODOC_INJECT_AMOUNT 75
 
 /obj/structure/autodoc
-	name = "Autodoc"
+	name = "автодок"
 	desc = "Лечебная машина"
 	icon = 'modular_zebtic/code/modules/stationary_autodoc/icons/autodoc.dmi'
 	icon_state = "autodoc"

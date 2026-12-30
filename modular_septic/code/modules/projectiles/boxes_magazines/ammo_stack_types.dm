@@ -21,7 +21,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/a357
-	name = "357 magnum rounds"
+	name = "патроны .357 Magnum"
 	icon_state = "c357-1"
 	base_icon_state = "c357"
 	world_icon_state = "sb-casing"
@@ -32,7 +32,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/a500
-	name = "500 magnum rounds"
+	name = "Патроны .500 Magnum"
 	icon_state = "c44-1"
 	base_icon_state = "c44"
 	world_icon_state = "sb-casing"
@@ -65,7 +65,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/c9mm
-	name = "9mm rounds"
+	name = "патроны 9 мм"
 	icon_state = "c9mm-1"
 	base_icon_state = "c9mm"
 	world_icon_state = "s-casing"
@@ -182,7 +182,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/a276
-	name = "276 Federson rounds"
+	name = "Патроны .276 Federson"
 	icon_state = "c762-1"
 	base_icon_state = "c762"
 	world_icon_state = "762-casing"
@@ -194,7 +194,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun
-	name = "12 gauge buckshot"
+	name = "Картечь 12-го калибра"
 	icon_state = "12gauge-1"
 	base_icon_state = "12gauge"
 	world_icon_state = "gshell"
@@ -218,7 +218,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas
-	name = "4 gauge buckshot"
+	name = "Картечь 4-го калибра"
 	icon_state = "8gauge-1"
 	base_icon_state = "8gauge"
 	world_icon_state = "8gshell"

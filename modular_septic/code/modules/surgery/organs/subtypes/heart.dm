@@ -1,6 +1,6 @@
 /obj/item/organ/heart
-	name = "heart"
-	desc = "Following your HEART shall be the whole of LAW."
+	name = "сердце"
+	desc = "Следовать за своим СЕРДЦЕМ — вот весь ЗАКОН."
 	icon_state = "heart"
 	zone = BODY_ZONE_CHEST
 	organ_efficiency = list(ORGAN_SLOT_HEART = 100)

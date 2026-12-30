@@ -118,7 +118,7 @@
 /obj/item/clothing/neck/scarf //Default white color, same functionality as beanies.
 	name = "white scarf"
 	icon_state = "scarf"
-	desc = "A stylish scarf. The perfect winter accessory for those with a keen fashion sense, and those who just can't handle a cold breeze on their necks."
+	desc = "Стильный шарф. Отличный зимний аксессуар для ценителей моды и тех, кто не выносит холодный ветер на шее."
 	w_class = WEIGHT_CLASS_TINY
 	dog_fashion = /datum/dog_fashion/head
 	custom_price = PAYCHECK_EASY
@@ -134,7 +134,7 @@
 	color = "#F699CD" //Pink
 
 /obj/item/clothing/neck/scarf/red
-	name = "red scarf"
+	name = "красный шарф"
 	icon_state = "scarf"
 	color = "#D91414" //Red
 

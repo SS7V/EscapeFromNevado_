@@ -1,6 +1,6 @@
 /obj/item/clothing/under/stray
-	name = "\proper sickly-purple jumpsuit"
-	desc = "A jumpsuit in a dark color of purple with light ballistic protection used for and exclusively by the DEATH SEC Unit."
+	name = "\proper болезненно-фиолетовый комбинезон"
+	desc = "Тёмно-фиолетовый комбинезон с лёгкой баллистической защитой. Используется исключительно подразделением DEATH SEC."
 	icon = 'modular_septic/icons/obj/clothing/under/antagonist.dmi'
 	icon_state = "stray"
 	worn_icon = 'modular_septic/icons/mob/clothing/under/antagonist.dmi'
@@ -14,8 +14,8 @@
 	carry_weight = 1 KILOGRAMS
 
 /obj/item/clothing/under/denomination
-	name = "\proper denominators uniform"
-	desc = "A jumpsuit in a dark color of purple with light ballistic protection used for and exclusively by the DEATH SEC Unit."
+	name = "\proper форма деноминаторов"
+	desc = "Тёмно-фиолетовый комбинезон с лёгкой баллистической защитой. Используется исключительно подразделением DEATH SEC."
 	icon = 'modular_septic/icons/obj/clothing/under/antagonist.dmi'
 	icon_state = "deno"
 	worn_icon = 'modular_septic/icons/mob/clothing/under/antagonist.dmi'

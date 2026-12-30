@@ -10,8 +10,8 @@
 	AddComponent(/datum/component/temporary_pollution_emission, /datum/pollutant/food/chocolate, 5, 3 MINUTES)
 
 /obj/item/reagent_containers/food/drinks/soda_cans/coke
-	name = "Coca Cola"
-	desc = "An abandoned beverage. Only found deep within the Abandoned Warehouse, could be useful for <b>bartering.</b>"
+	name = "Кока-Кола"
+	desc = "Заброшенный напиток. Его можно найти только в глубине Заброшенного склада; возможно, он пригодится для <b>бартера.</b>"
 	icon = 'modular_septic/icons/obj/items/soder.dmi'
 	icon_state = "coke"
 	list_reagents = list(/datum/reagent/consumable/coke = 30)

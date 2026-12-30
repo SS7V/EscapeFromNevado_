@@ -9,8 +9,8 @@
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/c38
 
 /obj/item/ammo_casing/c38/pluspee
-	name = ".38 suspicious +P bullet casing"
-	desc = "A .38 suspicious bullet casing."
+	name = ".38 +P «сомнительная» гильза"
+	desc = "Гильза подозрительного патрона .38 +P."
 	icon_state = "c38"
 	base_icon_state = "c38"
 	projectile_type = /obj/projectile/bullet/c38/pluspee
@@ -19,8 +19,8 @@
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/c38/pluspee
 
 /obj/item/ammo_casing/a357
-	name = ".357 magnum bullet casing"
-	desc = "A .357 magnum bullet casing."
+	name = "гильза патрона .357 Magnum"
+	desc = "Гильза патрона .357 Magnum."
 	icon_state = "c357"
 	base_icon_state = "c357"
 	bounce_sound = list('modular_septic/sound/weapons/guns/pistol/pistol_shell1.wav', 'modular_septic/sound/weapons/guns/pistol/pistol_shell2.wav', 'modular_septic/sound/weapons/guns/pistol/pistol_shell3.wav')
@@ -28,7 +28,7 @@
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a357
 
 /obj/item/ammo_casing/a500
-	name = ".500 magnum bullet casing"
+	name = "гильза патрона .500 Magnum"
 	desc = "Гильза патрона .500 Magnum."
 	icon_state = "c357"
 	base_icon_state = "c357"

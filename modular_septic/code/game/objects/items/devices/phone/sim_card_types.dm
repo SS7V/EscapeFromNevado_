@@ -1,5 +1,5 @@
 /obj/item/simcard/hacker
-	name = "\proper sin card"
+	name = "\proper карта греха"
 	applications = list(
 		/datum/simcard_application/hacking,
 	)

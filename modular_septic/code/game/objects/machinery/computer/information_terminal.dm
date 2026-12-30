@@ -1,6 +1,6 @@
 /obj/machinery/computer/information_terminal
-	name = "\improper Telescreen"
-	desc = "A touchscreen terminal used to handle banking and vital public information."
+	name = "\improper телеэкран"
+	desc = "Сенсорный терминал для банковских операций и важной общественной информации."
 	icon = 'modular_septic/icons/obj/machinery/information_terminal.dmi'
 	icon_state = "atm"
 	base_icon_state = "atm"

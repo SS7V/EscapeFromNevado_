@@ -1,5 +1,5 @@
 /obj/item/clothing/head/helmet
-	name = "type II ballistic helmet"
+	name = "баллистический шлем класса II"
 	desc = "Бронешлем класса II. Умеренно защищает от большинства видов урона. Не закрывает лицо."
 	icon = 'modular_septic/icons/obj/clothing/hats.dmi'
 	icon_state = "helmet"
@@ -34,7 +34,7 @@
 	drop_sound = 'modular_septic/sound/armor/equip/helmet_drop.wav'
 
 /obj/item/clothing/head/helmet/medium
-	name = "\"Evacuador\" type III+ ballistic helmet"
+	name = "Баллистический шлем «Evacuador», класс III+"
 	desc = "Баллистический шлем класса III+. Обеспечивает среднюю защиту от большинства видов урона. Не закрывает лицо."
 	icon = 'modular_septic/icons/obj/clothing/hats.dmi'
 	icon_state = "helmet_medium"
@@ -61,7 +61,7 @@
 	carry_weight = 2.5 KILOGRAMS
 
 /obj/item/clothing/head/helmet/heavy
-	name = "\"Touro-5\" type IV heavy ballistic helmet"
+	name = "Тяжёлый баллистический шлем «Touro-5», класс IV"
 	desc = "Тяжёлый бронешлем класса IV. Обеспечивает среднюю защиту от большинства видов урона. По бокам крепления под забрало. Лицо открыто."
 	icon = 'modular_septic/icons/obj/clothing/hats.dmi'
 	icon_state = "helmet_heavy"
@@ -94,7 +94,7 @@
     body_parts_covered = HEAD|FACE|JAW|EYES
 
 /obj/item/clothing/head/helmet/crackhead
-	name = "\"Crackudo\" type V heavy ballistic helmet"
+	name = "штурмовой баллистический шлем класса V «Crackudo»"
 	desc = "Тяжёлый бронешлем класса V. Рассчитан на защиту от пуль. Старый, неподъёмный и жутко неудобный. Такие часто носят рядовые ITOBE, которым не досталось нормального снаряжения. \
 	Отсюда и прозвище «Crackudo». На местном жаргоне — «торчок на крэке»."
 	icon = 'modular_septic/icons/obj/clothing/hats.dmi'

@@ -40,8 +40,8 @@
 	pixel_x = -16
 
 /obj/structure/flora/tree/pine
-	name = "pine tree"
-	desc = "A coniferous pine tree."
+	name = "сосна"
+	desc = "Хвойное дерево."
 	icon = 'icons/obj/flora/pinetrees.dmi'
 	icon_state = "pine_1"
 	var/list/icon_states = list("pine_1", "pine_2", "pine_3")
@@ -53,8 +53,8 @@
 		icon_state = pick(icon_states)
 
 /obj/structure/flora/tree/pine/xmas
-	name = "xmas tree"
-	desc = "A wondrous decorated Christmas tree."
+	name = "новогодняя ёлка"
+	desc = "Чудесная ёлка, украшенная к празднику."
 	icon_state = "pine_c"
 	icon_states = null
 	flags_1 = NODECONSTRUCT_1 //protected by the christmas spirit
@@ -125,9 +125,9 @@
 	. = ..()
 
 /obj/structure/flora/tree/jungle
-	name = "tree"
+	name = "джунглевое дерево"
 	icon_state = "tree"
-	desc = "It's seriously hampering your view of the jungle."
+	desc = "Сильно загораживает вид на джунгли."
 	icon = 'icons/obj/flora/jungletrees.dmi'
 	pixel_x = -48
 	pixel_y = -20
@@ -143,8 +143,8 @@
 
 //grass
 /obj/structure/flora/grass
-	name = "grass"
-	desc = "A patch of overgrown grass."
+	name = "трава"
+	desc = "Заросший участок травы."
 	icon = 'icons/obj/flora/snowflora.dmi'
 	gender = PLURAL //"this is grass" not "this is a grass"
 
@@ -186,8 +186,8 @@
 //newbushes
 
 /obj/structure/flora/ausbushes
-	name = "bush"
-	desc = "Some kind of plant."
+	name = "куст"
+	desc = "Какое-то растение."
 	icon = 'icons/obj/flora/ausflora.dmi'
 	icon_state = "firstbush_1"
 
@@ -302,10 +302,10 @@
 	. = ..()
 
 /obj/item/kirbyplants
-	name = "potted plant"
+	name = "растение в горшке"
 	icon = 'icons/obj/flora/plants.dmi'
 	icon_state = "plant-01"
-	desc = "A little bit of nature contained in a pot."
+	desc = "Немного природы в горшке."
 	plane = GAME_PLANE_UPPER
 	layer = ABOVE_MOB_LAYER
 	w_class = WEIGHT_CLASS_HUGE
@@ -371,7 +371,7 @@
 	trimmable = FALSE
 
 /obj/item/kirbyplants/photosynthetic
-	name = "photosynthetic potted plant"
+	name = "фотосинтезирующее растение в горшке"
 	desc = "Биолюминесцентное растение."
 	icon_state = "plant-09"
 	light_color = COLOR_BRIGHT_BLUE
@@ -395,8 +395,8 @@
 	trimmable = FALSE
 
 /obj/item/kirbyplants/fern
-	name = "neglected fern"
-	desc = "An old botanical research sample collected on a long forgotten jungle planet."
+	name = "запущенный папоротник"
+	desc = "Старый образец для ботанических исследований с давно забытой планеты-джунглей."
 	icon_state = "fern"
 	trimmable = FALSE
 
@@ -409,7 +409,7 @@
 
 /obj/structure/flora/rock
 	icon_state = "basalt"
-	desc = "A volcanic rock. Pioneers used to ride these babies for miles."
+	desc = "Вулканическая порода. Первопроходцы ездили на таких километрами."
 	icon = 'icons/obj/flora/rocks.dmi'
 	resistance_flags = FIRE_PROOF
 	density = TRUE
@@ -437,13 +437,13 @@
 
 /obj/structure/flora/rock/pile
 	icon_state = "lavarocks"
-	desc = "A pile of rocks."
+	desc = "Куча камней."
 
 //Jungle grass
 
 /obj/structure/flora/grass/jungle
-	name = "jungle grass"
-	desc = "Thick alien flora."
+	name = "джунглевая трава"
+	desc = "Густая инопланетная растительность."
 	icon = 'icons/obj/flora/jungleflora.dmi'
 	icon_state = "grassa"
 
@@ -459,7 +459,7 @@
 
 /obj/structure/flora/rock/jungle
 	icon_state = "rock"
-	desc = "A pile of rocks."
+	desc = "Куча камней."
 	icon = 'icons/obj/flora/jungleflora.dmi'
 	density = FALSE
 
@@ -471,8 +471,8 @@
 //Jungle bushes
 
 /obj/structure/flora/junglebush
-	name = "bush"
-	desc = "A wild plant that is found in jungles."
+	name = "куст"
+	desc = "Дикорастущее растение из джунглей."
 	icon = 'icons/obj/flora/jungleflora.dmi'
 	icon_state = "busha"
 
@@ -495,7 +495,7 @@
 	plane = ABOVE_GAME_PLANE
 
 /obj/structure/flora/rock/pile/largejungle
-	name = "rocks"
+	name = "камни"
 	icon_state = "rocks"
 	icon = 'icons/obj/flora/largejungleflora.dmi'
 	density = FALSE

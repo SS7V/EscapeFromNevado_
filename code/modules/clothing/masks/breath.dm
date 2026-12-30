@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/breath
 	desc = "Плотно прилегающая маска, которую можно подключить к подаче воздуха."
-	name = "breath mask"
+	name = "дыхательная маска"
 	icon_state = "breath"
 	inhand_icon_state = "m_mask"
 	body_parts_covered = 0

@@ -516,8 +516,8 @@
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 
 /obj/item/clothing/suit/yuri
-	name = "yuri initiate coat"
-	desc = "Yuri is master! Sponsored by DonkSoft Co. for historical reenactment of the Third World War!"
+	name = "куртка послушника Юрия"
+	desc = "Юрий — мастер! Спонсор исторической реконструкции Третьей мировой войны — DonkSoft Co.!"
 	icon_state = "yuri_coat"
 	inhand_icon_state = "yuri_coat"
 	body_parts_covered = CHEST|GROIN|ARMS

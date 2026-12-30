@@ -104,10 +104,10 @@
 
 	var/less_input_message
 	if(SSlag_switch.measures[DISABLE_DEAD_KEYLOOP])
-		less_input_message = " - Notice: Observer freelook is currently disabled."
-	var/this_is_like_playing_right = alert(usr, "Are you sure you wish to observe? You will not be able to play this round![less_input_message]","Player Setup", "Yes", "No")
+		less_input_message = " — свободный обзор наблюдателя сейчас отключён."
+	var/this_is_like_playing_right = alert(usr, "Вы уверены, что хотите наблюдать? В этом раунде вы уже не сможете играть![less_input_message]", "Настройка игрока", "Да", "Нет")
 
-	if(QDELETED(src) || !src.client || this_is_like_playing_right != "Yes")
+	if(QDELETED(src) || !src.client || this_is_like_playing_right != "Да")
 		ready = PLAYER_NOT_READY
 		src << browse(null, "window=playersetup") //closes the player setup window
 		return FALSE
@@ -140,26 +140,26 @@
 /proc/get_job_unavailable_error_message(retval, jobtitle)
 	switch(retval)
 		if(JOB_AVAILABLE)
-			return "[jobtitle] is available."
+			return "[jobtitle]: место доступно."
 		if(JOB_UNAVAILABLE_GENERIC)
-			return "[jobtitle] is unavailable."
+			return "[jobtitle]: место недоступно."
 		if(JOB_UNAVAILABLE_BANNED)
-			return "You are currently banned from [jobtitle]."
+			return "Вам запрещено занимать должность «[jobtitle]»."
 		if(JOB_UNAVAILABLE_PLAYTIME)
-			return "You do not have enough relevant playtime for [jobtitle]."
+			return "У вас недостаточно игрового времени для должности «[jobtitle]»."
 		if(JOB_UNAVAILABLE_ACCOUNTAGE)
-			return "Your account is not old enough for [jobtitle]."
+			return "Ваш аккаунт слишком новый для должности «[jobtitle]»."
 		if(JOB_UNAVAILABLE_SLOTFULL)
-			return "[jobtitle] is already filled to capacity."
+			return "На должность «[jobtitle]» уже набран полный состав."
 		//SEPTIC EDIT BEGIN
 		if(JOB_UNAVAILABLE_QUIRK)
-			return "[jobtitle] is restricted from your quirks."
+			return "Ваши особенности не позволяют занять должность «[jobtitle]»."
 		if(JOB_UNAVAILABLE_SPECIES)
-			return "[jobtitle] is restricted from your species."
+			return "Ваш вид не позволяет занять должность «[jobtitle]»."
 		if(JOB_UNAVAILABLE_LANGUAGE)
-			return "You don't have the required languages for [jobtitle]."
+			return "Вы не знаете языков, необходимых для должности «[jobtitle]»."
 		//SEPTIC EDIT END
-	return "Error: Unknown job availability."
+	return "Ошибка: неизвестный статус доступности должности."
 
 /mob/dead/new_player/proc/IsJobUnavailable(rank, latejoin = FALSE)
 	var/datum/job/job = SSjob.GetJob(rank)

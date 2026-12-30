@@ -1,5 +1,5 @@
 /obj/item/ddos
-	name = "denial of service device"
+	name = "DDOS-прибор"
 	desc = "A compact, hastily thrown together circuitboard used to hack into a myriad of electronics.\n\
 			A note on the back reads: \"" + \
 			span_green("D") + span_yellow("D") + span_green("o") + span_white("S") + " " + \

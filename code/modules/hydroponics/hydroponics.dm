@@ -65,7 +65,7 @@
 
 
 /obj/machinery/hydroponics/constructable
-	name = "hydroponics tray"
+	name = "гидропонный поддон"
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "hydrotray3"
 

@@ -1,8 +1,8 @@
 #define DEFAULT_MAP_SIZE 15
 
 /obj/machinery/computer/security
-	name = "security camera console"
-	desc = "Used to access the various cameras on the station."
+	name = "консоль камер наблюдения"
+	desc = "Для доступа к камерам станции."
 	icon_screen = "cameras"
 	icon_keyboard = "security_key"
 	circuit = /obj/item/circuitboard/computer/security
@@ -250,7 +250,7 @@
 // TELESCREENS
 
 /obj/machinery/computer/security/telescreen
-	name = "\improper Telescreen"
+	name = "\improper телемонитор"
 	desc = "Для наблюдения за пустой ареной."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "telescreen"
@@ -273,8 +273,8 @@
 	return ..()
 
 /obj/machinery/computer/security/telescreen/entertainment
-	name = "entertainment monitor"
-	desc = "Damn, they better have the /tg/ channel on these things."
+	name = "развлекательный монитор"
+	desc = "Вот бы на таких показывали канал /tg/."
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "entertainment_blank"
 	network = list("thunder")

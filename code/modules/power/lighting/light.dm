@@ -1,9 +1,9 @@
 // the standard tube light fixture
 /obj/machinery/light
-	name = "light fixture"
+	name = "светильник"
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "tube"
-	desc = "A lighting fixture."
+	desc = "Светильник."
 	plane = GAME_PLANE_UPPER
 	layer = WALL_OBJ_LAYER
 	max_integrity = 100
@@ -579,7 +579,7 @@
 
 
 /obj/machinery/light/floor
-	name = "floor light"
+	name = "напольный светильник"
 	icon = 'icons/obj/lighting.dmi'
 	base_state = "floor" // base description and icon_state
 	icon_state = "floor"

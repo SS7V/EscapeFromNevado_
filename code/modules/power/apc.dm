@@ -110,8 +110,8 @@
 // three different channels (lighting/equipment/environ) - may each be set to on, off, or auto
 
 /obj/machinery/power/apc
-	name = "area power controller"
-	desc = "A control terminal for the area's electrical systems."
+	name = "контроллер электропитания зоны"
+	desc = "Терминал управления электрическими системами зоны."
 
 	icon_state = "frame"
 	base_icon_state = "frame"

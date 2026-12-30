@@ -1,6 +1,6 @@
 /obj/item/clothing/head/denominator
-	name = "darkened denominator's armored face cover"
-	desc = "A mask with some ceramic plating put underneath the metal surface; classified under type IV ballistic protection."
+	name = "Затемнённая бронированная маска деноминатора"
+	desc = "Маска с керамическими пластинами под металлической поверхностью. Баллистическая защита класса IV."
 	icon = 'modular_septic/icons/obj/clothing/masks.dmi'
 	icon_state = "deno"
 	worn_icon = 'modular_septic/icons/mob/clothing/mask.dmi'
@@ -39,8 +39,8 @@
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT|HIDEEYES
 
 /obj/item/clothing/head/denominator/shotgunner
-	name = "darkened denominator shotgunner armored face cover"
-	desc = "A mask with some ceramic plating put underneath the metal surface; classified under type IV ballistic protection, this one belongs to the shotgunner squad."
+	name = "Затемнённая бронированная маска деноминатора с дробовиком"
+	desc = "Маска с керамическими пластинами под металлической поверхностью. Баллистическая защита класса IV. Принадлежит отряду с дробовиками."
 	icon_state = "deno_shotgunner"
 	worn_icon_state = "deno_shotgunner"
 

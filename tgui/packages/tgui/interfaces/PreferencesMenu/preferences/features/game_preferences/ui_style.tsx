@@ -57,7 +57,7 @@ const UIStyleInput = (
 };
 
 export const UI_style: FeatureChoiced = {
-  name: "UI Style",
+  name: "Стиль интерфейса",
   category: "UI",
   component: UIStyleInput,
 };

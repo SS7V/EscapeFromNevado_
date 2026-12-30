@@ -1,29 +1,29 @@
 import { CheckboxInput, FeatureNumberInput, FeatureNumeric, FeatureToggle } from "../base";
 
 export const chat_on_map: FeatureToggle = {
-  name: "Enable Runechat",
+  name: "Показывать речь над персонажами",
   category: "RUNECHAT",
-  description: "Chat messages will show above heads.",
+  description: "Сообщения будут появляться над головами.",
   component: CheckboxInput,
 };
 
 export const see_chat_non_mob: FeatureToggle = {
-  name: "Enable Runechat on objects",
+  name: "Показывать речь над объектами",
   category: "RUNECHAT",
-  description: "Chat messages will show above objects when they speak.",
+  description: "Сообщения будут появляться над говорящими объектами.",
   component: CheckboxInput,
 };
 
 export const see_rc_emotes: FeatureToggle = {
-  name: "Enable Runechat emotes",
+  name: "Показывать эмоции над персонажами",
   category: "RUNECHAT",
-  description: "Emotes will show above heads.",
+  description: "Эмоции будут появляться над головами.",
   component: CheckboxInput,
 };
 
 export const max_chat_length: FeatureNumeric = {
-  name: "Max chat length",
+  name: "Максимальная длина сообщения",
   category: "RUNECHAT",
-  description: "The maximum length a Runechat message will show as.",
+  description: "Максимальная длина сообщения, показываемого над персонажем.",
   component: FeatureNumberInput,
 };

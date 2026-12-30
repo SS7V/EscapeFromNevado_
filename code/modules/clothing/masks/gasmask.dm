@@ -151,8 +151,8 @@
 	armor = list(MELEE = 0, BULLET = 0, LASER = 2,ENERGY = 2, BOMB = 0, BIO = 75, FIRE = 0, ACID = 0)
 
 /obj/item/clothing/mask/gas/syndicate
-	name = "syndicate mask"
-	desc = "A close-fitting tactical mask that can be connected to an air supply."
+	name = "маска Синдиката"
+	desc = "Плотно прилегающую тактическую маску можно подключить к источнику воздуха."
 	icon_state = "syndicate"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	strip_delay = 60

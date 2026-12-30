@@ -159,7 +159,7 @@
 	inhand_icon_state = "allies_helmet"
 
 /obj/item/clothing/head/yuri
-	name = "yuri initiate helmet"
+	name = "шлем послушника Юрия"
 	icon_state = "yuri_helmet"
 	inhand_icon_state = "yuri_helmet"
 	clothing_flags = SNUG_FIT

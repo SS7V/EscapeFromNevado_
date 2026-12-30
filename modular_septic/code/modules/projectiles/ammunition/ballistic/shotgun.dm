@@ -40,13 +40,13 @@
 	projectile_type = /obj/projectile/bullet/pellet/shotgun_flechette
 
 /obj/item/ammo_casing/shotgun/ap
-	name = "shotgun armor-piercing slug"
+	name = "бронебойная пуля для дробовика"
 	desc = "A 12 gauge solid steel armor-piercing slug. \
 			There's a label on the shell itself, AP-20."
 	projectile_type = /obj/projectile/bullet/shotgun_slug/ap
 
 /obj/item/ammo_casing/shotgun/bolas
-	name =	"Consumidor de Buceta 4 guage slug"
+	name =	"пуля Consumidor de Buceta, 4-й калибр"
 	desc = "A 4 guage destructive slug designed with the purpose of destroying armored structures at a range. \
 			But It can destroy flesh, too."
 	icon_state = "8gauge"
@@ -57,7 +57,7 @@
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas
 
 /obj/item/ammo_casing/shotgun/bolas/buckshot
-	name = "Estuprador-3 4 guage buckshot"
+	name = "картечь Estuprador-3, 4-й калибр"
 	desc = "Картечь 4-го калибра против личного состава. Единственное предназначение — в упор к чертям разнести мягкие ткани."
 	icon_state = "8gauge"
 	base_icon_state = "8gauge"

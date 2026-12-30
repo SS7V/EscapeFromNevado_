@@ -277,7 +277,7 @@
 				. = TRUE
 
 /obj/machinery/power/port_gen/pacman/super
-	name = "\improper S.U.P.E.R.P.A.C.M.A.N.-type portable generator"
+	name = "\improper переносной генератор типа S.U.P.E.R.P.A.C.M.A.N."
 	icon_state = "portgen1_0"
 	base_icon = "portgen1"
 	circuit = /obj/item/circuitboard/machine/pacman/super

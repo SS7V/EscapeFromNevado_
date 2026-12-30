@@ -1,6 +1,6 @@
 /obj/effect/decal/cleanable/blood/shit
-	name = "shit"
-	desc = "This is disgusting."
+	name = "дерьмо"
+	desc = "Отвратительно."
 	dryname = "crusty dry shit"
 	drydesc = "At least it doesn't smell as bad as before..."
 	icon = 'modular_septic/icons/effects/shit.dmi'

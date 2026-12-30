@@ -4,8 +4,8 @@
 #define UNKNOWN_JOB_ID 81
 
 /obj/machinery/computer/crew
-	name = "crew monitoring console"
-	desc = "Used to monitor active health sensors built into most of the crew's uniforms."
+	name = "консоль наблюдения за экипажем"
+	desc = "Следит за сигналами активных датчиков здоровья, встроенных в большинство униформ экипажа."
 	icon_screen = "crew"
 	icon_keyboard = "med_key"
 	use_power = IDLE_POWER_USE

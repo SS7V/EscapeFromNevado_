@@ -1,6 +1,6 @@
 /obj/machinery/vending/killbitches
 	name = "\improper Atire-Putas"
-	desc = "For when you really need to <b>KILL SOME BITHCES.</b>"
+	desc = "Когда очень нужно <b>пристрелить сучек.</b>"
 	icon_state = "killbitches"
 	icon = 'modular_septic/icons/obj/machinery/vending.dmi'
 	product_slogans = "Vai se foder porra!;GTA San Andreas crackeado SAMP sem virus!;Cria do pinheiro!"
@@ -100,8 +100,8 @@
 		recordlist += R
 
 /obj/machinery/vending/killbitches/resupply
-	name = "\improper Recovery Atire-Putas"
-	desc = "For when you really need to <b>RECOVER YOUR BITHC.</b>"
+	name = "\improper Atire-Putas: пополнение"
+	desc = "Когда нужно <b>вернуть свою сучку.</b>"
 	icon_state = "wallputa"
 	icon = 'modular_septic/icons/obj/machinery/vending.dmi'
 	product_slogans = "Foi estuprado? Aqui pro seu cu!;As vezes, você atira nas putas. Outras vezes, você é a puta...;Perdeu, playboy!; Ferramentas de estuprar putas aqui!"

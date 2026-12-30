@@ -121,8 +121,8 @@
 	return ..()
 
 /obj/item/reagent_containers/glass/beaker
-	name = "beaker"
-	desc = "A beaker. It can hold up to 50 units."
+	name = "химический стакан"
+	desc = "Химический стакан. Вместимость — до 50 единиц."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "beaker"
 	inhand_icon_state = "beaker"
@@ -144,7 +144,7 @@
 	icon_state = "vapour"
 
 /obj/item/reagent_containers/glass/beaker/large
-	name = "large beaker"
+	name = "большой химический стакан"
 	desc = "Большой химический стакан. Вместимость — до 100 единиц."
 	icon_state = "beakerlarge"
 	custom_materials = list(/datum/material/glass=2500)

@@ -1,6 +1,6 @@
 /obj/item/hammer
-	name = "hammer"
-	desc = "Used to hit friends, enemies, objects."
+	name = "молоток"
+	desc = "Чтобы бить друзей, врагов и предметы."
 	icon = 'modular_septic/icons/obj/items/tools.dmi'
 	icon_state = "hammer"
 	inhand_icon_state = "hammer"

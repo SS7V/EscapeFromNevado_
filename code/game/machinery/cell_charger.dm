@@ -1,5 +1,5 @@
 /obj/machinery/cell_charger
-	name = "cell charger"
+	name = "зарядник для энергоячеек"
 	desc = "Заряжает энергоячейки."
 	icon = 'icons/obj/power.dmi'
 	icon_state = "ccharger"

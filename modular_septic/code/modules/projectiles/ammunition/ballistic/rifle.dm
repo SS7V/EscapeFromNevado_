@@ -65,8 +65,8 @@
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a762svd
 
 /obj/item/ammo_casing/a762svd/ap
-	name = "7.62x54R black-tip bullet casing"
-	desc = "A 7.62x54R black-tip bullet casing."
+	name = "гильза бронебойного патрона 7,62×54R с чёрным наконечником"
+	desc = "Гильза бронебойного патрона 7,62×54R с чёрным наконечником."
 	world_icon_state = "762b-casing"
 	caliber = CALIBER_54R
 	projectile_type = /obj/projectile/bullet/a762svd/ap

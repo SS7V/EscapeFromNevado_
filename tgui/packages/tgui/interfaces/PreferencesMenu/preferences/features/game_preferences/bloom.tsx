@@ -1,8 +1,8 @@
 import { CheckboxInput, FeatureToggle } from "../base";
 
 export const bloom: FeatureToggle = {
-  name: "Enable bloom",
+  name: "Свечение ярких областей",
   category: "GAMEPLAY",
-  description: "Enable bloom.",
+  description: "Включить эффект свечения ярких областей.",
   component: CheckboxInput,
 };

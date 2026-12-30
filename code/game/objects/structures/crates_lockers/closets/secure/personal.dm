@@ -1,6 +1,6 @@
 /obj/structure/closet/secure_closet/personal
 	desc = "Защищённый шкаф для личных вещей. Контроль получает тот, кто первым приложит карту."
-	name = "personal closet"
+	name = "личный шкаф"
 	req_access = list(ACCESS_ALL_PERSONAL_LOCKERS)
 	var/registered_name = null
 

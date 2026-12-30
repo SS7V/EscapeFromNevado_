@@ -1,5 +1,5 @@
 /obj/item/stamp
-	name = "\improper GRANTED rubber stamp"
+	name = "\improper резиновый штамп GRANTED"
 	desc = "Резиновый штамп для заверения важных документов."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "stamp-ok"
@@ -23,7 +23,7 @@
 	dye_color = DYE_QM
 
 /obj/item/stamp/law
-	name = "law office's rubber stamp"
+	name = "резиновый штамп юридического отдела"
 	icon_state = "stamp-law"
 	dye_color = DYE_LAW
 
@@ -33,7 +33,7 @@
 	dye_color = DYE_CAPTAIN
 
 /obj/item/stamp/hop
-	name = "head of personnel's rubber stamp"
+	name = "резиновый штамп главы персонала"
 	icon_state = "stamp-hop"
 	dye_color = DYE_HOP
 
@@ -48,7 +48,7 @@
 	dye_color = DYE_CE
 
 /obj/item/stamp/rd
-	name = "research director's rubber stamp"
+	name = "резиновый штамп научного руководителя"
 	icon_state = "stamp-rd"
 	dye_color = DYE_RD
 
@@ -58,7 +58,7 @@
 	dye_color = DYE_CMO
 
 /obj/item/stamp/denied
-	name = "\improper DENIED rubber stamp"
+	name = "\improper резиновый штамп DENIED"
 	icon_state = "stamp-deny"
 	dye_color = DYE_REDCOAT
 
@@ -83,7 +83,7 @@
 	dye_color = DYE_CENTCOM
 
 /obj/item/stamp/syndicate
-	name = "Syndicate rubber stamp"
+	name = "резиновый штамп Синдиката"
 	icon_state = "stamp-syndicate"
 	dye_color = DYE_SYNDICATE
 

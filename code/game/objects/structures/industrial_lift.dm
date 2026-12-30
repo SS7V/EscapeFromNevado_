@@ -421,8 +421,8 @@ GLOBAL_LIST_EMPTY(lifts)
 	add_fingerprint(user)
 
 /obj/structure/industrial_lift/tram
-	name = "tram"
-	desc = "A tram for traversing the station."
+	name = "трамвай"
+	desc = "Трамвай для поездок по станции."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "titanium_yellow"
 	base_icon_state = null

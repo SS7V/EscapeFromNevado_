@@ -1,8 +1,8 @@
 import { CheckboxInput, FeatureToggle } from "../base";
 
 export const filmgrainpref: FeatureToggle = {
-  name: "Enable film grain",
+  name: "Зернистость изображения",
   category: "GAMEPLAY",
-  description: "Enable film grain, the optical effect that resembles tiny particles of dust on the screen.",
+  description: "Добавляет на изображение мелкую зернистость, похожую на пыль.",
   component: CheckboxInput,
 };

@@ -12,7 +12,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(/obj/structure/gri
 // Definitions
 ////////////////////////////////
 /obj/structure/cable
-	name = "power cable"
+	name = "силовой кабель"
 	desc = "Гибкий сверхпроводящий изолированный кабель для передачи больших объёмов энергии."
 	icon = 'icons/obj/power_cond/layer_cable.dmi'
 	icon_state = "l2-1-2-4-8-node"

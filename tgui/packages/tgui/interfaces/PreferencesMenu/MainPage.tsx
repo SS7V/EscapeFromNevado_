@@ -36,7 +36,7 @@ const CharacterControls = (props: {
           onClick={props.handleRotateLeft}
           fontSize="22px"
           icon="undo"
-          tooltip="Rotate Left"
+          tooltip="Повернуть влево"
           tooltipPosition="top"
         />
       </Stack.Item>
@@ -66,7 +66,7 @@ const CharacterControls = (props: {
           onClick={props.handleRotateRight}
           fontSize="22px"
           icon="redo"
-          tooltip="Rotate Right"
+          tooltip="Повернуть вправо"
           tooltipPosition="top"
         />
       </Stack.Item>

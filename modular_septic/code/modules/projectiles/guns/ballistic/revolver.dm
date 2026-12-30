@@ -61,7 +61,7 @@
 
 // CATTLE REVOLVER
 /obj/item/gun/ballistic/revolver/gado
-	name = "\improper Revolver de Gado"
+	name = "\improper револьвер de Gado"
 	desc = "An efficient revolver with multiple new systems in-place, if the hammer wasn't enough, there's now a safety exclusively for people who put the gun in their holster way too fast and shoot their own damn leg. \
 			It has a unique system for the hammer and cylinder. It's used for slaughtering cattle."
 	icon_state = "bladerunner"
@@ -93,7 +93,7 @@
 
 // NAMBU REVOLVER
 /obj/item/gun/ballistic/revolver/nova
-	name = "\improper Nova Seguranca M62 revolver"
+	name = "\improper револьвер Nova Seguranca M62"
 	desc = "Пятнистый старинный револьвер с неизвестной эмблемой на боку."
 	icon_state = "newnambu"
 	semi_auto = FALSE
@@ -121,8 +121,8 @@
 
 // Poppy
 /obj/item/gun/ballistic/revolver/poppy
-	name = "\improper .500 Poppy Revolver"
-	desc = "A revolver used in a notorius game of random deathmatch."
+	name = "\improper Револьвер Poppy, .500 Magnum"
+	desc = "Револьвер из печально известного режима случайного боя насмерть."
 	icon_state = "500"
 	base_icon_state = "500"
 	semi_auto = FALSE

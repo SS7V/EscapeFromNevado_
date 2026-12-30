@@ -150,7 +150,7 @@
 	generate_items_inside(items_inside,src)
 
 /obj/item/storage/firstaid/morango
-	name = "morango first-aid kit"
+	name = "аптечка Morango"
 	desc = "A kevlar bag containing lifesaving equipment secured with only simple clip. Usually contains enough medical equipment to perform the suturing of a tendon on the field while \
 	also being able to stabalize bruises, cuts, etc. The intense, overpowering smell of strawberry radiates off of it."
 	icon = 'modular_septic/icons/obj/items/firstaid.dmi'
@@ -220,8 +220,8 @@
 	update_appearance()
 
 /obj/item/storage/pill_bottle/carbonylmethamphetamine
-	name = "carbonylmethamphetamine pill bottle"
-	desc = "Pills stated to increase your fervor in combat, just chew and drink water."
+	name = "флакон карбонилметамфетамина"
+	desc = "По описанию, таблетки придают боевой задор. Разжуй и запей водой."
 	icon = 'modular_septic/icons/obj/items/firstaid.dmi'
 	icon_state = "pep"
 	base_icon_state = "pep"

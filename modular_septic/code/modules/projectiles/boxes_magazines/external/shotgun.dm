@@ -1,7 +1,7 @@
 // SAIGA 12
 /obj/item/ammo_box/magazine/abyss_shotgun_drum
-	name = "\improper Abyss Shotgun magazine"
-	desc = "A 20-shell capacity magazine for the AN-12 shotgun."
+	name = "\improper барабанный магазин Abyss"
+	desc = "Магазин на 20 патронов для дробовика AN-12."
 	icon = 'modular_septic/icons/obj/items/ammo/shotgun.dmi'
 	icon_state = "saiga_drum"
 	base_icon_state = "saiga_drum"

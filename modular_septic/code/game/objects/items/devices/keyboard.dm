@@ -1,6 +1,6 @@
 /obj/item/keyboard
-	name = "keyboard"
-	desc = "An ancient typist-collectors item"
+	name = "клавиатура"
+	desc = "Древняя вещь для коллекционеров печатных машинок."
 	icon = 'modular_septic/icons/obj/items/device.dmi'
 	lefthand_file = 'modular_septic/icons/mob/inhands/remis_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/mob/inhands/remis_righthand.dmi'

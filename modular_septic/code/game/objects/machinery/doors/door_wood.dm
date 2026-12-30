@@ -1,6 +1,6 @@
 /obj/machinery/door/metal_door/wood_door
 	name = "Деревянная дверь"
-	desc = "A flimsy wooden door used for libraries and other nerd-related areas"
+	desc = "Хлипкая деревянная дверь для библиотек и прочих мест, где обитают ботаны."
 	icon = 'modular_septic/icons/obj/structures/wood_door.dmi'
 	base_icon_state = "wood"
 	icon_state = "wood"

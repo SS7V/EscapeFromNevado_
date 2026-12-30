@@ -101,7 +101,7 @@ const BirthsignBlock = (props: {
 export const BackgroundPage = (props, context) => {
   const { data } = useBackend<PreferencesMenuData>(context);
 
-  const remainingpoints = "Remaining customization points: " + data.birthsign_balance + "/" + data.maximum_customization_points;
+  const remainingpoints = "Очки биографии: " + data.birthsign_balance + "/" + data.maximum_customization_points;
 
   return (
     <Stack

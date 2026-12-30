@@ -1,6 +1,6 @@
 /obj/item/gun/energy/bolt_acr
-	name = "\improper nuclear fission reactor"
-	desc = "What the fuck is this shit?"
+	name = "\improper ядерный реактор деления"
+	desc = "Что это за хрень такая?"
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_righthand.dmi'

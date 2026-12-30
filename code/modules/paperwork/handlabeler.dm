@@ -1,5 +1,5 @@
 /obj/item/hand_labeler
-	name = "hand labeler"
+	name = "ручной этикетировщик"
 	desc = "Портативное устройство для печати, наклеивания и снятия этикеток. Простое и удобное в использовании."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "labeler0"

@@ -1,8 +1,8 @@
 // Disposal pipes
 
 /obj/structure/disposalpipe
-	name = "disposal pipe"
-	desc = "An underfloor disposal pipe."
+	name = "труба мусоропровода"
+	desc = "Труба мусоропровода проходит под полом."
 	icon = 'icons/obj/atmospherics/pipes/disposal.dmi'
 	anchored = TRUE
 	density = FALSE

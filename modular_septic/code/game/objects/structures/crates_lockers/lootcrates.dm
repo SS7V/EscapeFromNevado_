@@ -1,14 +1,14 @@
 /obj/structure/closet/crate/grief
-	name = "Grief Crate"
+	name = "ящик скорби"
 
 /obj/structure/closet/grief
-	name = "Grief Crate"
+	name = "шкаф скорби"
 
 /obj/structure/closet/crate/grief/rare
 	name = "Grief Crate"
 
 /obj/structure/closet/grief/rare
-	name = "Grief Crate"
+	name = "ящик скорби"
 
 /obj/structure/closet/grief/PopulateContents()
 	. = ..()

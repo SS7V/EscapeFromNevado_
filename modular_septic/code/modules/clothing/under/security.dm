@@ -13,8 +13,8 @@
 	inhand_icon_state = "ordie_jumpsuit"
 
 /obj/item/clothing/under/rank/security/ordinator/coordinator
-	name = "\proper coordinator's turtleneck"
-	desc = "A \"tactical\" black armored turtleneck suit denoting the rank of coordinator."
+	name = "\proper водолазка координатора"
+	desc = "Чёрная «тактическая» водолазка с бронёй. Обозначает звание координатора."
 	icon = 'modular_septic/icons/obj/clothing/under/ordinator.dmi'
 	icon_state = "coordie_jumpsuit"
 	worn_icon = 'modular_septic/icons/mob/clothing/under/ordinator.dmi'

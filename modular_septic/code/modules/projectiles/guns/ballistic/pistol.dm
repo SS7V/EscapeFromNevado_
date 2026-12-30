@@ -84,7 +84,7 @@
 
 // M1911
 /obj/item/gun/ballistic/automatic/pistol/m1911
-	name = "\improper Cold 1911"
+	name = "\improper Пистолет Cold 1911"
 	desc = "Копия старой доброй классики. Прошли века, а для ближнего боя и самообороны он всё ещё хорош. Вот только магазин маловат."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "m1911"
@@ -104,7 +104,7 @@
 
 // USP
 /obj/item/gun/ballistic/automatic/pistol/cortes //corruptable gun
-	name = "\improper Cortes .45"
+	name = "\improper пистолет Cortes .45"
 	desc = "Роскошный пистолет для роскошной жизни."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "USP"
@@ -176,7 +176,7 @@
 
 // STI 2011 COMBAT MASTER
 /obj/item/gun/ballistic/automatic/pistol/combatmaster
-	name = "\improper Frag Master 2511"
+	name = "\improper пистолет Frag Master 2511"
 	desc = "Дорогой и надёжный пистолет с вместительным магазином. \
 			Очень похож на Cold 1911, но рассчитан на патроны 9 мм и сделан из современных материалов: полимерная рукоять, титановая рамка."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
@@ -202,7 +202,7 @@
 
 // GLOCK-17
 /obj/item/gun/ballistic/automatic/pistol/glock17
-	name = "\improper Gosma-17 9mm pistol"
+	name = "\improper Пистолет Gosma-17, 9 мм"
 	desc = "Увесистая пушка. К выстрелам часто прилагаются вопли головорезов."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "glock"
@@ -230,7 +230,7 @@
 
 // WALTHER PPK
 /obj/item/gun/ballistic/automatic/pistol/ppk
-	name = "\improper Bombeiro 22lr pistol"
+	name = "\improper пистолет Bombeiro 22 LR"
 	desc = "Walter Bombeiro — надёжный пистолет под .22 LR. Его легко спрятать. \
 			Бьёт не слишком сильно, зато прославился благодаря британскому секретному агенту."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
@@ -264,7 +264,7 @@
 
 // "DEAGLE"
 /obj/item/gun/ballistic/automatic/pistol/aniquilador
-	name = "\improper Aniquilador .50 LE Anti-Personnel Firearm"
+	name = "\improper пистолет Aniquilador .50 LE"
 	desc = "Очень редкое оружие, которое можно найти на экспериментальных военных базах. Заряжено патронами .50 LE — Living Exterminator. \
 		В руке пистолет нервно дрожит. Успокаивается, только когда берёшь на мушку что-то живое."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
@@ -321,7 +321,7 @@
 		sleep(time_out)
 
 /obj/item/gun/ballistic/automatic/pistol/john
-	name = "\improper John .50 AE Pistol"
+	name = "\improper пистолет John .50 AE"
 	desc = "Кто это? А, да это просто Джон, не переживай. Пистолет для развлекательной стрельбы."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/pistol_lefthand.dmi'
@@ -347,7 +347,7 @@
 	custom_price = 5500
 
 /obj/item/gun/ballistic/automatic/pistol/pm9
-	name = "\improper PM9 Evil Gun"
+	name = "\improper пистолет PM9 Evil"
 	desc = "Куча кое-как собранного металла, где детали соприкасаются ровно так, чтобы пистолет не разорвало у тебя в руках при выстреле. \
 	Нечестивое отродье, коварный проклятый пистолет. Обращайся с ним осторожно."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'

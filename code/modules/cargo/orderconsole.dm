@@ -37,8 +37,8 @@
 
 
 /obj/machinery/computer/cargo/request
-	name = "supply request console"
-	desc = "Used to request supplies from cargo."
+	name = "консоль запроса снабжения"
+	desc = "Через неё можно запросить припасы у отдела снабжения."
 	icon_screen = "request"
 	circuit = /obj/item/circuitboard/computer/cargo/request
 	can_send = FALSE

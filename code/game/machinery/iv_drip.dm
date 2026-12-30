@@ -2,8 +2,8 @@
 #define IV_INJECTING 1
 ///Universal IV that can drain blood or feed reagents over a period of time from or to a replaceable container
 /obj/machinery/iv_drip
-	name = "\improper IV drip"
-	desc = "An IV drip with an advanced infusion pump that can both drain blood into and inject liquids from attached containers. Blood packs are processed at an accelerated rate. Right-Click to change the transfer rate."
+	name = "\improper капельница"
+	desc = "Капельница с инфузионным насосом: может забирать кровь и вводить жидкости из подключённых ёмкостей. Пакеты крови обрабатывает быстрее. Щёлкни правой кнопкой, чтобы изменить скорость подачи."
 	icon = 'icons/obj/iv_drip.dmi'
 	icon_state = "iv_drip"
 	base_icon_state = "iv_drip"
@@ -267,8 +267,8 @@
 
 
 /obj/machinery/iv_drip/saline
-	name = "saline drip"
-	desc = "An all-you-can-drip saline canister designed to supply a hospital without running out, with a scary looking pump rigged to inject saline into containers, but filling people directly might be a bad idea."
+	name = "капельница с физраствором"
+	desc = "Неиссякаемый запас физраствора для больницы. К зловещему насосу можно подключить ёмкость; вводить раствор прямо людям, пожалуй, не стоит."
 	icon_state = "saline"
 	base_icon_state = "saline"
 	density = TRUE

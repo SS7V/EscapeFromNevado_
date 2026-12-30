@@ -1,6 +1,6 @@
 /obj/machinery/button
 	name = "button"
-	desc = "A remote control switch."
+	desc = "Переключатель дистанционного управления."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "doorctrl"
 	var/skin = "doorctrl"
@@ -188,8 +188,8 @@
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_appearance)), 15)
 
 /obj/machinery/button/door
-	name = "door button"
-	desc = "A door remote control switch."
+	name = "кнопка двери"
+	desc = "Переключатель дистанционного управления дверью."
 	var/normaldoorcontrol = FALSE
 	var/specialfunctions = OPEN // Bitflag, see assembly file
 	var/sync_doors = TRUE
@@ -330,8 +330,8 @@
 	custom_materials = list(/datum/material/iron=MINERAL_MATERIAL_AMOUNT)
 
 /obj/machinery/button/elevator
-	name = "elevator button"
-	desc = "Go back. Go back. Go back. Can you operate the elevator."
+	name = "кнопка лифта"
+	desc = "Назад. Ещё назад. А лифтом ты вообще умеешь управлять?"
 	icon_state = "launcher"
 	skin = "launcher"
 	device_type = /obj/item/assembly/control/elevator

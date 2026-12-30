@@ -4,7 +4,7 @@
 #define BLACKTAR_EXTENDING 4
 
 /obj/item/reagent_containers/hypospray/medipen/retractible/blacktar
-	name = "Captagon medipen"
+	name = "Шприц-тюбик Captagon"
 	desc = "Героин «Чёрная смола», крайне опасен при передозировке. Вводится из левой ампулы."
 	icon = 'modular_septic/icons/obj/items/syringe.dmi'
 	icon_state = "captagon"

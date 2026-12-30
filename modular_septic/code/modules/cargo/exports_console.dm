@@ -79,8 +79,8 @@
 	return data
 
 /obj/structure/table/exportstable
-	name = "exports table"
-	desc = "A square piece of iron for placing documents, stamps, pens, and revolvers."
+	name = "стол экспорта"
+	desc = "Железный стол для документов, штампов, ручек и револьверов."
 	icon = 'modular_septic/icons/obj/structures/structures.dmi'
 	icon_state = "table_small"
 	smoothing_flags = null

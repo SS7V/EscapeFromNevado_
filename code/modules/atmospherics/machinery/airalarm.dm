@@ -63,8 +63,8 @@
 #define AALARM_REPORT_TIMEOUT 100
 
 /obj/machinery/airalarm
-	name = "air alarm"
-	desc = "A machine that monitors atmosphere levels. Goes off if the area is dangerous."
+	name = "атмосферная сигнализация"
+	desc = "Следит за параметрами атмосферы и подаёт сигнал, если обстановка опасна."
 	icon = 'icons/obj/monitors.dmi'
 	icon_state = "alarm0"
 	use_power = IDLE_POWER_USE
@@ -888,8 +888,8 @@
 	req_one_access = list(ACCESS_ATMOSPHERICS, ACCESS_ORDNANCE)
 
 /obj/machinery/airalarm/all_access
-	name = "all-access air alarm"
-	desc = "This particular atmos control unit appears to have no access restrictions."
+	name = "атмосферная сигнализация без ограничений доступа"
+	desc = "У этого блока управления атмосферой, похоже, нет ограничений доступа."
 	locked = FALSE
 	req_access = null
 	req_one_access = null

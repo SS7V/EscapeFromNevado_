@@ -22,8 +22,8 @@ GLOBAL_LIST_EMPTY(denominator_exiterporter)
 	AddElement(/datum/element/connect_loc, loc_connections)
 
 /obj/structure/gptdfm/entrance
-	name = "An unEscape from Nevado"
-	desc = "GTFIN!"
+	name = "НеПобег из Невадо"
+	desc = "ЗАХОДИ!"
 
 /obj/structure/gptdfm/entrance/Initialize(mapload)
 	. = ..()
@@ -34,8 +34,8 @@ GLOBAL_LIST_EMPTY(denominator_exiterporter)
 	GLOB.child_enterporter -= src
 
 /obj/structure/gptdfm/denominator
-	name = "An unEscape from Nevado but for Denominators"
-	desc = "GTFIN IDIOT!"
+	name = "НеПобег из Невадо для деноминаторов"
+	desc = "ЗАХОДИ, ИДИОТ!"
 
 /obj/structure/gptdfm/denominator/Initialize(mapload)
 	. = ..()
@@ -46,7 +46,7 @@ GLOBAL_LIST_EMPTY(denominator_exiterporter)
 	GLOB.denominator_exiterporter -= src
 
 /obj/structure/gptdfm/exit
-	name = "An Escape from Nevado"
+	name = "Побег из Невадо"
 	desc = "Вали отсюда!"
 
 /obj/structure/gptdfm/exit/Initialize(mapload)

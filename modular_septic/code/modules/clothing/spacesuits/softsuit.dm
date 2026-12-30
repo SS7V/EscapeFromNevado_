@@ -6,8 +6,8 @@
 	carry_weight = 20 KILOGRAMS
 
 /obj/item/clothing/suit/space/stray
-	name = "\"Mentalidade Presidente\" type V combat-ready biosuit"
-	desc = "A type V ballistic-armored biosuit coming straight from the depths of shit, protects against all biological hazards and is equipped with hard, calloused organic platings."
+	name = "боевой биокостюм класса V «Mentalidade Presidente»"
+	desc = "Биокостюм класса V с баллистической защитой из самой глубокой задницы. Защищает от биологических угроз и обшит твёрдыми, огрубевшими органическими пластинами."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "yoinky"
 	worn_icon = 'modular_septic/icons/mob/clothing/suit.dmi'
@@ -42,8 +42,8 @@
 				'modular_septic/sound/armor/heavygear_stereo2.ogg'=1), 42, falloff_exponent = 20)
 
 /obj/item/clothing/head/helmet/space/stray
-	name = "\"Mentalidade Presidente\" type V combat-ready biosuit helmet"
-	desc = "A type V ballistic-armored biosuit helmet coming straight from the depths of shit, protects against all biological hazards and is equipped with hard, calloused organic platings."
+	name = "шлем боевого биокостюма класса V «Mentalidade Presidente»"
+	desc = "Шлем биокостюма класса V с баллистической защитой из самой глубокой задницы. Защищает от биологических угроз и обшит твёрдыми, огрубевшими органическими пластинами."
 	icon = 'modular_septic/icons/obj/clothing/hats.dmi'
 	icon_state = "sploinky"
 	worn_icon = 'modular_septic/icons/mob/clothing/head.dmi'

@@ -51,7 +51,7 @@
 
 
 /obj/item/gun/ballistic/automatic/remis/abyss/warfare/m545/ak
-	name = "\improper Eclipse 545"
+	name = "\improper винтовка Eclipse 545"
 	desc = "Такие часто носят бойцы ЧВК с… сомнительной репутацией."
 	inhand_icon_state = "ak"
 	icon_state = "ak"
@@ -119,7 +119,7 @@
 
 //Darkworld Gun
 /obj/item/gun/ballistic/automatic/remis/abyss
-	name = "\improper Abyss Armaments Due Diligence"
+	name = "\improper Винтовка Abyss Armaments Due Diligence"
 	desc = "Её иногда называют «двойной D». Выпущена до Великой войны, но очень живучая. \
 		Похоже, на дульный тормоз можно установить глушитель! Вот это да."
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
@@ -187,7 +187,7 @@
 	install_suppressor(S)
 
 /obj/item/gun/ballistic/automatic/remis/g11
-	name = "\improper Kh11 4.92x34mm Assault Rifle"
+	name = "\improper штурмовая винтовка Kh11 4,92×34 мм"
 	desc = "Винтовка как из фантастического фильма. Внутри — хитроумная механика. \
 	Когда-то ходили слухи, что HRE разрабатывает винтовку, не оставляющую гильз. Судя по этой увесистой штуковине, у них получилось."
 	icon = 'modular_septic/icons/obj/items/guns/40x32.dmi'
@@ -249,7 +249,7 @@
 		chamber_round()
 
 /obj/item/gun/ballistic/automatic/remis/steyr
-	name = "\improper Selo-Selo ACR Prototype Flechette-Firing Assault Rifle"
+	name = "\improper прототип штурмовой винтовки Selo-Selo ACR под дротиковые снаряды"
 	desc = "Почти вся винтовка сделана из одного куска, а ствол проходит через неё насквозь. Стреляет стальными оперёнными стреловидными снарядами SCF. \
 		Если присмотреться, кажется, будто вся винтовка дрожит и вибрирует. Словно она живая."
 	gender = FEMALE
@@ -344,7 +344,7 @@
 
 // 7.62x54R Lampiao sniper-rifle
 /obj/item/gun/ballistic/automatic/remis/svd
-	name = "\proper Judgement semi-automatic designated marksman rifle"
+	name = "\proper Полуавтоматическая марксманская винтовка Judgement"
 	desc = "Снайперская винтовка Judgement под патрон 7.62x54R. Удобна на средних и дальних дистанциях. Вблизи против бойца в броне — выбор странный, но на удивление удачный. \
 	Под прицел PSO-1M2-1 4x24 есть крепление «ласточкин хвост». На стволе резьба под глушитель."
 	icon = 'modular_septic/icons/obj/items/guns/64x32.dmi'
@@ -421,7 +421,7 @@
 	tetris_height = 128
 
 /obj/item/gun/ballistic/rifle/boltaction/remis/federson
-	name = "\improper Dreaderson \"Brass Rain\" bolt-action rifle"
+	name = "\improper Винтовка с продольно-скользящим затвором Dreaderson «Brass Rain»"
 	desc = "Винтовка с продольно-скользящим затвором, пробивающая броню и позволяющая точно стрелять даже на большой дистанции. Одно проклятие — патрон у неё свой, .276 Dreaderson."
 	icon_state = "pedersen"
 	base_icon_state = "pedersen"

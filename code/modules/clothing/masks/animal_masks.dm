@@ -119,8 +119,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 
 ///frog mask - reeee!!
 /obj/item/clothing/mask/animal/frog
-	name = "frog mask"
-	desc = "An ancient mask carved in the shape of a frog.<br> Sanity is like gravity, all it needs is a push."
+	name = "маска лягушки"
+	desc = "Старая маска в виде лягушки.<br>Разум, как и гравитация: ему нужен лишь толчок."
 	icon_state = "frog"
 	inhand_icon_state = "frog"
 	animal_sounds = list("Ree!!", "Reee!!","REEE!!","REEEEE!!")
@@ -132,7 +132,7 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/cowmask
-	name = "cow mask"
+	name = "маска коровы"
 	icon_state = "cowmask"
 	inhand_icon_state = "cowmask"
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
@@ -143,8 +143,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/horsehead
-	name = "horse mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a horse."
+	name = "маска лошади"
+	desc = "Маска из мягкого винила и латекса в виде лошадиной головы."
 	animal_type = "horse"
 	icon_state = "horsehead"
 	inhand_icon_state = "horsehead"
@@ -156,8 +156,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/rat
-	name = "rat mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a rat."
+	name = "маска крысы"
+	desc = "Маска из мягкого винила и латекса в виде крысиной головы."
 	animal_type = "rat"
 	icon_state = "rat"
 	inhand_icon_state = "rat"
@@ -173,8 +173,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/rat/fox
-	name = "fox mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a fox."
+	name = "маска лисы"
+	desc = "Маска из мягкого винила и латекса в виде лисьей головы."
 	animal_type = "fox"
 	icon_state = "fox"
 	inhand_icon_state = "fox"
@@ -184,8 +184,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/rat/bee
-	name = "bee mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a bee."
+	name = "маска пчелы"
+	desc = "Маска из мягкого винила и латекса в виде пчелиной головы."
 	animal_type = "bee"
 	icon_state = "bee"
 	inhand_icon_state = "bee"
@@ -195,8 +195,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/rat/bear
-	name = "bear mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a bear."
+	name = "маска медведя"
+	desc = "Маска из мягкого винила и латекса в виде медвежьей головы."
 	animal_type = "bear"
 	icon_state = "bear"
 	inhand_icon_state = "bear"
@@ -206,8 +206,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/rat/bat
-	name = "bat mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a bat."
+	name = "маска летучей мыши"
+	desc = "Маска из мягкого винила и латекса в виде головы летучей мыши."
 	animal_type = "bat"
 	icon_state = "bat"
 	inhand_icon_state = "bat"
@@ -217,8 +217,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 
 
 /obj/item/clothing/mask/animal/rat/raven
-	name = "raven mask"
-	desc = "A mask made of soft vinyl and latex, representing the head of a raven."
+	name = "маска ворона"
+	desc = "Маска из мягкого винила и латекса в виде вороньей головы."
 	icon_state = "raven"
 	inhand_icon_state = "raven"
 	animal_type = "raven"
@@ -241,8 +241,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/rat/tribal
-	name = "tribal mask"
-	desc = "A mask carved out of wood, detailed carefully by hand."
+	name = "племенная маска"
+	desc = "Маска из дерева, тщательно вырезанная вручную."
 	animal_type = "tribal" //honk.
 	icon_state = "bumba"
 	inhand_icon_state = "bumba"

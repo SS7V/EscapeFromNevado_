@@ -33,7 +33,7 @@
 	return ..()
 
 /obj/item/gun/ballistic/shotgun/toy
-	name = "foam force shotgun"
+	name = "дробовик Foam Force"
 	desc = "Игрушечный дробовик с деревянной фурнитурой и подствольным магазином на четыре патрона. Для детей от 8 лет."
 	force = 0
 	throwforce = 0

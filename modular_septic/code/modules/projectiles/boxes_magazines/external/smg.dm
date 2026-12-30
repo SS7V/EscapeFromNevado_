@@ -29,7 +29,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 40 : 0]"
 
 /obj/item/ammo_box/magazine/hksmg380
-	name = "R8 Submachine Gun magazine (.380 ACP)"
+	name = "Магазин пистолета-пулемёта R8 (.380 ACP)"
 	icon = 'modular_septic/icons/obj/items/ammo/smg.dmi'
 	icon_state = "vityaz"
 	base_icon_state = "vityaz"
@@ -45,7 +45,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 30 : 0]"
 
 /obj/item/ammo_box/magazine/bastardo9mm
-	name = "R1 Submachine Gun magazine (9mm)"
+	name = "магазин R1 (9 мм)"
 	icon = 'modular_septic/icons/obj/items/ammo/smg.dmi'
 	icon_state = "vityaz"
 	base_icon_state = "vityaz"
@@ -61,7 +61,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 30 : 0]"
 
 /obj/item/ammo_box/magazine/uzi9mm
-	name = "R6 Submachine Gun magazine (9mm)"
+	name = "Магазин пистолета-пулемёта R6 (9 мм)"
 	icon = 'modular_septic/icons/obj/items/ammo/smg.dmi'
 	icon_state = "uzi"
 	base_icon_state = "uzi"
@@ -77,7 +77,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 30 : 0]"
 
 /obj/item/ammo_box/magazine/thump45
-	name = "R2 Submachine Gun magazine (.45 ACP)"
+	name = "магазин R2 (.45 ACP)"
 	icon = 'modular_septic/icons/obj/items/ammo/smg.dmi'
 	icon_state = "ump"
 	base_icon_state = "ump"

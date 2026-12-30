@@ -9,7 +9,7 @@
 
 // The communications computer
 /obj/machinery/computer/communications
-	name = "communications console"
+	name = "консоль связи"
 	desc = "Консоль для важных объявлений и экстренных ситуаций."
 	icon_screen = "comm"
 	icon_keyboard = "tech_key"

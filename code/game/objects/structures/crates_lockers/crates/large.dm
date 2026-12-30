@@ -1,6 +1,6 @@
 /obj/structure/closet/crate/large
-	name = "large crate"
-	desc = "A hefty wooden crate. You'll need a crowbar to get it open."
+	name = "большой ящик"
+	desc = "Массивный деревянный ящик. Чтобы открыть, понадобится лом."
 	icon_state = "largecrate"
 	density = TRUE
 	material_drop = /obj/item/stack/sheet/mineral/wood

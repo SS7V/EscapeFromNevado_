@@ -1,7 +1,7 @@
 // Wintercoat
 /obj/item/clothing/suit/hooded/wintercoat
-	name = "winter coat"
-	desc = "A heavy jacket made from 'synthetic' animal furs."
+	name = "зимнее пальто"
+	desc = "Тёплое пальто из «синтетического» меха."
 	icon = 'icons/obj/clothing/suits/wintercoat.dmi'
 	icon_state = "coatwinter"
 	worn_icon = 'icons/mob/clothing/suits/wintercoat.dmi'
@@ -113,8 +113,8 @@
 
 // Janitor
 /obj/item/clothing/suit/hooded/wintercoat/janitor
-	name = "janitors winter coat"
-	desc = "A purple-and-beige winter coat that smells of space cleaner."
+	name = "зимнее пальто уборщика"
+	desc = "Фиолетово-бежевое зимнее пальто, пахнет космическим чистящим средством."
 	icon_state = "coatjanitor"
 	inhand_icon_state = "coatjanitor"
 	allowed = list(

@@ -64,7 +64,7 @@
 	droning_sound = DRONING_LIFT
 
 /area/maintenance/pitofdespair
-	name = "\proper PIT OF DESPAIR"
+	name = "\proper ЯМА ОТЧАЯНИЯ"
 	icon_state = "showroom"
 	droning_sound = DRONING_PITOFDESPAIR
 

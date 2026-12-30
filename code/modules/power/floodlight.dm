@@ -54,8 +54,8 @@
 	..()
 
 /obj/machinery/power/floodlight
-	name = "floodlight"
-	desc = "A pole with powerful mounted lights on it. Due to its high power draw, it must be powered by a direct connection to a wire node."
+	name = "прожектор"
+	desc = "Стойка с мощными закреплёнными светильниками. Из-за высокого энергопотребления её нужно напрямую подключить к кабельному узлу."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "floodlight"
 	density = TRUE

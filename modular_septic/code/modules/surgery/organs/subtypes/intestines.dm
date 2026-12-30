@@ -1,6 +1,6 @@
 /obj/item/organ/intestines
-	name = "intestines"
-	desc = "Where food goes to die."
+	name = "кишечник"
+	desc = "Здесь умирает еда."
 	gender = FEMALE
 	icon_state = "guts"
 	base_icon_state = "guts"

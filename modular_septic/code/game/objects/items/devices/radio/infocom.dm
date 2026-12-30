@@ -2,8 +2,8 @@
 #define FAST_BEEPING 2
 
 /obj/machinery/infocom
-	name = "Infocom"
-	desc = "An information communication machine, a very creative name! It's a device used to dispense information when used, how do you know that? I don't fucking know, click on it to learn how."
+	name = "Инфоком"
+	desc = "Инфоком — очень творческое название! Устройство выдаёт полезную информацию при активации. Откуда мне знать, как оно это делает? Понятия не имею — нажми на него и узнаешь."
 	icon = 'modular_septic/icons/obj/machinery/intercom.dmi'
 	icon_state = "infocom"
 	base_icon_state = "infocom"

@@ -192,8 +192,8 @@
 
 
 /obj/item/clothing/head/ushanka/soviet
-	name = "soviet ushanka"
-	desc = "For the union!"
+	name = "советская ушанка"
+	desc = "За Союз!"
 	icon_state = "sovietushankadown"
 	inhand_icon_state = "sovietushankadown"
 	upsprite = "sovietushankaup"

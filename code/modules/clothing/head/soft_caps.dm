@@ -71,8 +71,8 @@
 	dog_fashion = null
 
 /obj/item/clothing/head/soft/grey
-	name = "grey cap"
-	desc = "It's a baseball hat in a tasteful grey colour."
+	name = "серая бейсболка"
+	desc = "Бейсболка приятного серого цвета."
 	icon_state = "greysoft"
 	soft_type = "grey"
 	dog_fashion = null

@@ -15,8 +15,8 @@
 #define COIN 2
 
 /obj/machinery/computer/slot_machine
-	name = "slot machine"
-	desc = "Gambling for the antisocial."
+	name = "игровой автомат"
+	desc = "Азартная игра для тех, кому не нужна компания."
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "slots"
 	icon_keyboard = null

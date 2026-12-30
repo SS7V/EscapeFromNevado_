@@ -1,6 +1,6 @@
 /obj/item/clothing/glasses/itobe
-	name = "ITOBE eyepiece"
-	desc = "A device served to enhance acrobatics on the battlefield, similar to the slaughter mask manufactored by the death sec unit, but with better materials."
+	name = "окуляр ITOBE"
+	desc = "Устройство повышает ловкость в бою. Похоже на маску резни, но сделано из более качественных материалов."
 	icon = 'modular_septic/icons/obj/clothing/glasses.dmi'
 	base_icon_state = "soldat-s"
 	icon_state = "soldat-s"
@@ -11,8 +11,8 @@
 	glass_colour_type = /datum/client_colour/glass_colour/yellow
 
 /obj/item/clothing/glasses/itobe/agent
-	name = "ITOBE agent sunglasses"
-	desc = "Flimsy glasses that wouldn't survive the butt of a rifle being bashed into it at full-force."
+	name = "очки агента ITOBE"
+	desc = "Хлипкие очки: вряд ли переживут удар прикладом винтовки."
 	base_icon_state = "agent"
 	icon_state = "agent"
 	worn_icon_state = "agent"
@@ -20,8 +20,8 @@
 	glass_colour_type = /datum/client_colour/glass_colour/red
 
 /obj/item/clothing/glasses/itobe/hank
-	name = "MK2 slaughter glasses"
-	desc = "An experimental version of the slaughter goggles, lightweight glasses that make the user have a vicious appetite for bloodlust as well as being a more proficient shooter."
+	name = "очки резни MK2"
+	desc = "Экспериментальная версия очков резни. Лёгкие очки усиливают жажду крови и меткость владельца."
 	base_icon_state = "hank"
 	icon_state = "hank"
 	worn_icon_state = "hank"

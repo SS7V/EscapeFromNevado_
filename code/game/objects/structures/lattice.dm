@@ -1,5 +1,5 @@
 /obj/structure/lattice
-	name = "lattice"
+	name = "решётка"
 	desc = "Лёгкая опорная решётка. На таких держится наша станция."
 	icon = 'icons/obj/smooth_structures/lattice.dmi'
 	icon_state = "lattice-255"
@@ -70,8 +70,8 @@
 		deconstruct()
 
 /obj/structure/lattice/catwalk
-	name = "catwalk"
-	desc = "A catwalk for easier EVA maneuvering and cable placement."
+	name = "решётчатый настил"
+	desc = "Решётчатый проход для работы в открытом космосе и прокладки кабелей."
 	icon = 'icons/obj/smooth_structures/catwalk.dmi'
 	icon_state = "catwalk-0"
 	base_icon_state = "catwalk"
@@ -97,8 +97,8 @@
 	..()
 
 /obj/structure/lattice/lava
-	name = "heatproof support lattice"
-	desc = "A specialized support beam for building across lava. Watch your step."
+	name = "жаростойкая опорная решётка"
+	desc = "Специальная опора для настилов над лавой. Смотри под ноги."
 	icon = 'icons/obj/smooth_structures/catwalk.dmi'
 	icon_state = "catwalk-0"
 	base_icon_state = "catwalk"

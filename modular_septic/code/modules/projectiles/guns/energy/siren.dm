@@ -1,6 +1,6 @@
 /obj/item/gun/energy/siren
-	name = "\improper \"Siren\" Heavy Plasma Rifle"
-	desc = "An unwieldly and burdenly heavy firearm capable of firing without physical bullets, but instead utilizing chargable plasma batteries."
+	name = "\improper тяжёлая плазменная винтовка «Siren»"
+	desc = "Неуклюжее и непомерно тяжёлое оружие. Оно стреляет без обычных патронов, используя заряжаемые плазменные батареи."
 	icon = 'modular_septic/icons/obj/items/guns/energy.dmi'
 	icon_state = "plasmarifle"
 	base_icon_state = "plasmarifle"

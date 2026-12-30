@@ -31,7 +31,7 @@
 		STR.max_combined_w_class = 12
 
 /obj/item/storage/backpack/satchel/chestrig
-	name = "Chestrig"
+	name = "разгрузка"
 	icon = 'modular_septic/icons/obj/clothing/back.dmi'
 	icon_state = "chestrig"
 	worn_icon = 'modular_septic/icons/mob/clothing/back.dmi'
@@ -83,8 +83,8 @@
 	worn_icon_state = "leather_satchel"
 
 /obj/item/storage/backpack/satchel/itobe
-	name = "darkened satchel"
-	desc = "A satchel used exclusively for storing tactical equipment, grenades, medical equipment, and small firearms."
+	name = "затемнённая сумка"
+	desc = "Сумка для тактического снаряжения, гранат, медицинского оборудования и малогабаритного оружия."
 	icon = 'modular_septic/icons/obj/clothing/back.dmi'
 	icon_state = "itobe_satchel"
 	worn_icon = 'modular_septic/icons/mob/clothing/back.dmi'
@@ -94,8 +94,8 @@
 	inhand_icon_state = "itobe_satchel"
 
 /obj/item/storage/backpack/itobe
-	name = "darkened backpack"
-	desc = "A sleek blackpack that wraps around using four straps around the user, allows the user to move light, and fast while carrying a medium or large-sized firearm."
+	name = "тёмный рюкзак"
+	desc = "Чёрный рюкзак на четырёх лямках. Позволяет быстро двигаться с оружием среднего или крупного размера."
 	icon = 'modular_septic/icons/obj/clothing/back.dmi'
 	icon_state = "itobe_backpack"
 	worn_icon = 'modular_septic/icons/mob/clothing/back.dmi'

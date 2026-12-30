@@ -1,7 +1,7 @@
 #define LOCKER_FULL -1
 
 /obj/structure/closet
-	name = "closet"
+	name = "шкаф"
 	desc = "Обычный шкаф для хранения."
 	icon = 'icons/obj/closet.dmi'
 	icon_state = "generic"

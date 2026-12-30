@@ -571,7 +571,7 @@
 
 
 /obj/item/reagent_containers/glass/bottle/nutrient
-	name = "bottle of nutrient"
+	name = "бутылка питательного раствора"
 	volume = 50
 	amount_per_transfer_from_this = 10
 	possible_transfer_amounts = list(1,2,5,10,15,25,50)

@@ -23,8 +23,8 @@
 	var/unrack_sound_vary = TRUE
 
 /obj/item/suppressor
-	name = "suppressor"
-	desc = "A multi-caliber suppressor for the discerete massacre of homeless, children, and homeless children."
+	name = "глушитель"
+	desc = "Многокалиберный глушитель для скрытой расправы над бездомными, детьми и бездомными детьми."
 	icon = 'modular_septic/icons/obj/items/gun_mods/mods.dmi'
 	icon_state = "suppressor"
 

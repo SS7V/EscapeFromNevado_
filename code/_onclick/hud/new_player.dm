@@ -189,12 +189,12 @@
 
 		var/queue_position = SSticker.queued_players.Find(new_player)
 		if(queue_position == 1)
-			to_chat(new_player, span_notice("You are next in line to join the game. You will be notified when a slot opens up."))
+			to_chat(new_player, span_notice("Вы первые в очереди на вход в игру. Когда освободится место, вы получите уведомление."))
 		else if(queue_position)
-			to_chat(new_player, span_notice("There are [queue_position-1] players in front of you in the queue to join the game."))
+			to_chat(new_player, span_notice("Перед вами в очереди на вход в игру: [queue_position-1]."))
 		else
 			SSticker.queued_players += new_player
-			to_chat(new_player, span_notice("You have been added to the queue to join the game. Your position in queue is [SSticker.queued_players.len]."))
+			to_chat(new_player, span_notice("Вы добавлены в очередь на вход в игру. Ваше место: [SSticker.queued_players.len]."))
 		return
 	new_player.LateChoices()
 

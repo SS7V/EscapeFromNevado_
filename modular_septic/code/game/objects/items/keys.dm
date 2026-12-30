@@ -10,7 +10,7 @@
 
 /obj/item/key/dorm
 	name = "dorm key"
-	desc = "A key to one of the dorm rooms."
+	desc = "Ключ от одной из комнат общежития."
 	icon = 'modular_septic/icons/obj/items/keys.dmi'
 	icon_state = "key_dorm"
 	base_icon_state = "key_dorm"

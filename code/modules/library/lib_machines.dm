@@ -15,12 +15,12 @@
  * Library Public Computer
  */
 /obj/machinery/computer/libraryconsole
-	name = "library visitor console"
+	name = "консоль посетителя библиотеки"
 	icon_state = "oldcomp"
 	icon_screen = "library"
 	icon_keyboard = null
 	circuit = /obj/item/circuitboard/computer/libraryconsole
-	desc = "Checked out books MUST be returned on time."
+	desc = "Взятые на абонемент книги НУЖНО возвращать вовремя."
 	var/screenstate = 0
 	var/title
 	var/category = "Any"
@@ -163,8 +163,8 @@
 // It is August 22nd, 2012... This TODO has already been here for months.. I wonder how long it'll last before someone does something about it.
 // It's December 25th, 2014, and this is STILL here, and it's STILL relevant. Kill me
 /obj/machinery/computer/bookmanagement
-	name = "book inventory management console"
-	desc = "Librarian's command station."
+	name = "консоль учёта книг"
+	desc = "Рабочая консоль библиотекаря."
 	verb_say = "beeps"
 	verb_ask = "beeps"
 	verb_exclaim = "beeps"

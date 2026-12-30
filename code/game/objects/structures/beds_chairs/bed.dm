@@ -8,7 +8,7 @@
  * Beds
  */
 /obj/structure/bed
-	name = "bed"
+	name = "кровать"
 	desc = "На ней можно лежать, спать или пристёгивать кого-нибудь."
 	icon_state = "bed"
 	icon = 'icons/obj/objects.dmi'

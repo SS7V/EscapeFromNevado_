@@ -1,6 +1,6 @@
 /obj/item/clothing/head/welding/itobe
-	name = "engineering mask and helmet"
-	desc = "A dual-layered ballistic mask made of plasteel and titanium. Its uniquely shaped yellow visor provides engineering readouts and other useful data. Not entirely useless for ballistic protection."
+	name = "инженерная сварочная маска-шлем"
+	desc = "Двухслойная баллистическая маска из пластитана и титана. Необычный жёлтый визор выводит инженерные данные и другую полезную информацию. И от пуль защищает не так уж плохо."
 	icon = 'modular_septic/icons/obj/clothing/masks.dmi'
 	icon_state = "engineer"
 	worn_icon = 'modular_septic/icons/mob/clothing/mask.dmi'

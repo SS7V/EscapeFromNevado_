@@ -1,6 +1,6 @@
 /obj/item/organ/liver
-	name = "liver"
-	desc = "It's called liver, because it'd be weird for it to be called deader."
+	name = "печень"
+	desc = "Она называется печенью, потому что «мёртвень» звучало бы странно."
 	icon_state = "liver"
 	base_icon_state = "liver"
 	zone = BODY_ZONE_CHEST

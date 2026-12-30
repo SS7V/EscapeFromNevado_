@@ -143,7 +143,7 @@
 
 // BENELLI M4 SHOTGUN
 /obj/item/gun/ballistic/shotgun/automatic/combat
-	name = "\improper Shottex CQB shotgun"
+	name = "\improper Дробовик Shottex для ближнего боя"
 	desc = "Полуавтоматический дробовик в обвесе. Имеет магазин в 6(+1) патрон. Калибр - 12-ый."
 	icon = 'modular_septic/icons/obj/items/guns/40x32.dmi'
 	icon_state = "combat"
@@ -195,7 +195,7 @@
 
 // BELADOR 2021 SILENCED SHOTGUN
 /obj/item/gun/ballistic/shotgun/automatic/b2021
-	name = "\improper Shottex \"Pigeon\""
+	name = "\improper дробовик Shottex \"Pigeon\""
 	desc = "Дробовик компании Shottex \"Голубь\" сочетает в себе кастомизацию, грубую отладку и убойную точность. \
 		Имеет встроенный глушитель. \
 		Вмещает в себя 9(+1) патрон. Калибр - 12-й."
@@ -229,7 +229,7 @@
 
 // AA12 i guess AUTOMATIC SHOTGUN
 /obj/item/gun/ballistic/shotgun/bulldog
-	name = "\improper Modelo 1337 \"Torturador\""
+	name = "\improper дробовик Modelo 1337 \"Torturador\""
 	desc = "Полуавтоматический дробовик магазинного типа. Производитель - испанцы из Modelo. \
 		К его шахте заряжания подходят только барабанные магазины на 8(+1 в стволе) пуль! \
 		Калибр - 12-ый. "
@@ -345,7 +345,7 @@
 
 // SPAS 12
 /obj/item/gun/ballistic/shotgun/denominator
-	name = "\improper Riot-S12 \"Special\""
+	name = "\improper дробовик Riot-S12 \"Special\""
 	desc = "Автоматический дробовик с помповым заряжанием. Имеет выбор с полуавтоматического режима на автоматический. \
 	Нажми на СКМ, когда помпа в закрытом положении и предохранитель отключен."
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'

@@ -1,5 +1,5 @@
 /obj/structure/railing
-	name = "railing"
+	name = "перила"
 	desc = "Обычные перила, чтобы такие идиоты, как ты, не свалились."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "railing"

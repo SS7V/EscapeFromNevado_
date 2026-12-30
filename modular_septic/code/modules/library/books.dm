@@ -1,5 +1,5 @@
 /obj/item/book/ccp_propaganda
-	name = "\improper CCP booklet"
+	name = "\improper буклет CCP"
 	desc = "+100 социальных кредитов."
 	icon = 'modular_septic/icons/obj/items/books.dmi'
 	icon_state = "glorytotheccp"

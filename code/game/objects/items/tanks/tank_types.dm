@@ -141,8 +141,8 @@
  * Emergency Oxygen
  */
 /obj/item/tank/internals/emergency_oxygen
-	name = "emergency oxygen tank"
-	desc = "Used for emergencies. Contains very little oxygen, so try to conserve it until you actually need it."
+	name = "аварийный кислородный баллон"
+	desc = "Для экстренных случаев. Кислорода в нём мало — побереги его до настоящей необходимости."
 	icon_state = "emergency"
 	worn_icon_state = "emergency"
 	tank_holder_icon_state = "holder_emergency"

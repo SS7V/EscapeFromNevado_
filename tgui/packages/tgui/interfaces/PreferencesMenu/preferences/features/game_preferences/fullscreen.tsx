@@ -1,7 +1,7 @@
 import { CheckboxInput, FeatureToggle } from "../base";
 
 export const fullscreenpref: FeatureToggle = {
-  name: "Enable fullscreen",
+  name: "Полноэкранный режим",
   category: "UI",
   component: CheckboxInput,
 };

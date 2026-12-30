@@ -1,5 +1,5 @@
 /obj/structure/safe/floor
-	name = "floor safe"
+	name = "напольный сейф"
 	icon_state = "floorsafe"
 	density = FALSE
 	layer = LOW_OBJ_LAYER

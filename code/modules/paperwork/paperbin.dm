@@ -1,7 +1,7 @@
 #define PAPERS_PER_OVERLAY 8
 #define PAPER_OVERLAY_PIXEL_SHIFT 2
 /obj/item/paper_bin
-	name = "paper bin"
+	name = "лоток для бумаги"
 	desc = "Вся бумага, которая тебе никогда не понадобится."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "paper_bin0"
@@ -173,8 +173,8 @@
 		. += pen_overlay
 
 /obj/item/paper_bin/construction
-	name = "construction paper bin"
-	desc = "Contains all the paper you'll never need, IN COLOR!"
+	name = "коробка цветной бумаги"
+	desc = "Вся бумага, которая тебе никогда не понадобится, В ЦВЕТЕ!"
 	papertype = /obj/item/paper/construction
 
 /obj/item/paper_bin/bundlenatural
@@ -227,8 +227,8 @@
 		..()
 
 /obj/item/paper_bin/carbon
-	name = "carbon paper bin"
-	desc = "Contains all the paper you'll ever need, in duplicate!"
+	name = "коробка копировальной бумаги"
+	desc = "Вся бумага, которая тебе понадобится, в двух экземплярах!"
 	icon_state = "paper_bin_carbon0"
 	papertype = /obj/item/paper/carbon
 	bin_overlay_string = "paper_bin_carbon_overlay"

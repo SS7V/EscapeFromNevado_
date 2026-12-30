@@ -9,7 +9,7 @@
 //add whatsapp
 /obj/item/pda
 	icon = 'modular_septic/icons/obj/items/pda.dmi'
-	desc = "A portable microcomputer by MOKIA Systems, LTD. Functionality determined by a preprogrammed ROM cartridge."
+	desc = "Портативный микрокомпьютер производства MOKIA Systems, LTD. Функции зависят от заранее установленного ПЗУ."
 	carry_weight = 500 GRAMS
 	ttone = "zap"
 

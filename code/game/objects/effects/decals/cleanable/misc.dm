@@ -33,8 +33,8 @@
 	reagents.add_reagent(/datum/reagent/ash, 30) //double the amount of ash.
 
 /obj/effect/decal/cleanable/glass
-	name = "tiny shards"
-	desc = "Back to sand."
+	name = "мелкие осколки"
+	desc = "Снова в песок."
 	icon = 'icons/obj/shards.dmi'
 	icon_state = "tiny"
 	beauty = -100
@@ -50,8 +50,8 @@
 	icon_state = "plasmatiny"
 
 /obj/effect/decal/cleanable/dirt
-	name = "dirt"
-	desc = "Someone should clean that up."
+	name = "грязь"
+	desc = "Кто-нибудь должен это убрать."
 	icon = 'icons/effects/dirt.dmi'
 	icon_state = "dirt"
 	base_icon_state = "dirt"
@@ -76,12 +76,12 @@
 	return ..()
 
 /obj/effect/decal/cleanable/dirt/dust
-	name = "dust"
-	desc = "A thin layer of dust coating the floor."
+	name = "пыль"
+	desc = "Тонкий слой пыли на полу."
 
 /obj/effect/decal/cleanable/greenglow
-	name = "glowing goo"
-	desc = "Jeez. I hope that's not for lunch."
+	name = "светящаяся слизь"
+	desc = "Жуть. Надеюсь, это не на обед."
 	icon_state = "greenglow"
 	light_power = 3
 	light_range = 2
@@ -101,8 +101,8 @@
 	light_power = 2
 
 /obj/effect/decal/cleanable/cobweb
-	name = "cobweb"
-	desc = "Somebody should remove that."
+	name = "паутина"
+	desc = "Её бы кто-нибудь убрал."
 	gender = NEUTER
 	plane = GAME_PLANE_UPPER
 	layer = WALL_OBJ_LAYER
@@ -115,8 +115,8 @@
 	icon_state = "cobweb2"
 
 /obj/effect/decal/cleanable/molten_object
-	name = "gooey grey mass"
-	desc = "It looks like a melted... something."
+	name = "серая липкая масса"
+	desc = "Похоже на расплавленное... что-то."
 	gender = NEUTER
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "molten"
@@ -131,8 +131,8 @@
 
 //Vomit (sorry)
 /obj/effect/decal/cleanable/vomit
-	name = "vomit"
-	desc = "Gosh, how unpleasant."
+	name = "рвота"
+	desc = "Фу, как неприятно."
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "vomit_1"
 	random_icon_states = list("vomit_1", "vomit_2", "vomit_3", "vomit_4")
@@ -158,8 +158,8 @@
 			qdel(src)
 
 /obj/effect/decal/cleanable/vomit/old
-	name = "crusty dried vomit"
-	desc = "You try not to look at the chunks, and fail."
+	name = "засохшая рвота"
+	desc = "Стараешься не смотреть на куски, но не получается."
 
 /obj/effect/decal/cleanable/vomit/old/Initialize(mapload, list/datum/disease/diseases)
 	. = ..()
@@ -220,15 +220,15 @@
 	color = "#2D2D2D"
 
 /obj/effect/decal/cleanable/insectguts
-	name = "insect guts"
-	desc = "One bug squashed. Four more will rise in its place."
+	name = "кишки насекомого"
+	desc = "Раздавил одного жука. На его место придут ещё четверо."
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "xfloor1"
 	random_icon_states = list("xfloor1", "xfloor2", "xfloor3", "xfloor4", "xfloor5", "xfloor6", "xfloor7")
 
 /obj/effect/decal/cleanable/confetti
-	name = "confetti"
-	desc = "Tiny bits of colored paper thrown about for the janitor to enjoy!"
+	name = "конфетти"
+	desc = "Крошечные цветные бумажки, разбросанные для радости уборщика!"
 	icon = 'icons/effects/confetti_and_decor.dmi'
 	icon_state = "confetti"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT //the confetti itself might be annoying enough

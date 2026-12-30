@@ -4,8 +4,8 @@ GLOBAL_LIST_INIT(atmos_components, typecacheof(list(/obj/machinery/atmospherics)
 	icon = 'icons/obj/atmospherics/pipes/simple.dmi'
 	icon_state = "pipe11-3"
 
-	name = "pipe"
-	desc = "A one meter section of regular pipe."
+	name = "труба"
+	desc = "Обычная труба длиной один метр."
 
 	device_type = QUATERNARY
 	construction_type = /obj/item/pipe/quaternary

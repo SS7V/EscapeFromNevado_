@@ -1,5 +1,5 @@
 /obj/machinery/door/window
-	name = "interior door"
+	name = "внутренняя дверь"
 	desc = "Прочная дверь."
 	icon = 'icons/obj/doors/windoor.dmi'
 	icon_state = "left"
@@ -373,7 +373,7 @@
 
 
 /obj/machinery/door/window/brigdoor
-	name = "secure door"
+	name = "защищённая дверь"
 	icon_state = "leftsecure"
 	base_state = "leftsecure"
 	var/id = null

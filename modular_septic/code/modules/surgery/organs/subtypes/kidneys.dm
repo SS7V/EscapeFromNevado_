@@ -1,6 +1,6 @@
 /obj/item/organ/kidneys
-	name = "kidney"
-	desc = "The organ that hates stoners the most."
+	name = "почка"
+	desc = "Больше всего этот орган ненавидит травокуров."
 	icon_state = "kidneys"
 	base_icon_state = "kidney"
 

@@ -1,6 +1,6 @@
 /obj/machinery/computer/rewards
-	name = "\improper Rewards Terminal"
-	desc = "A terminal used to exchange information and goods through a trapdoor rumored to be placed over an overweight bunny who then gobbles it up."
+	name = "\improper терминал наград"
+	desc = "Терминал для обмена информацией и товарами через люк. Говорят, под ним сидит толстый кролик и всё проглатывает."
 	icon = 'modular_septic/icons/obj/machinery/computer.dmi'
 	icon_state = "rewards"
 	icon_screen = "rewards_screen"

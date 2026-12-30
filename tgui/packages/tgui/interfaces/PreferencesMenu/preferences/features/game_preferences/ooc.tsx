@@ -1,8 +1,8 @@
 import { FeatureColorInputNoMutant, Feature } from "../base";
 
 export const ooccolor: Feature<string> = {
-  name: "OOC color",
+  name: "Цвет сообщений OOC",
   category: "CHAT",
-  description: "The color of your OOC messages.",
+  description: "Цвет ваших сообщений OOC.",
   component: FeatureColorInputNoMutant,
 };

@@ -12,7 +12,7 @@
  */
 /obj/item/pen
 	desc = "Обычная чёрная шариковая ручка."
-	name = "pen"
+	name = "ручка"
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "pen"
 	inhand_icon_state = "pen"
@@ -47,7 +47,7 @@
 	throw_speed = 4 // red ones go faster (in this case, fast enough to embed!)
 
 /obj/item/pen/invisible
-	desc = "It's an invisible pen marker."
+	desc = "Это невидимая ручка-маркер."
 	icon_state = "pen"
 	colour = "white"
 
@@ -79,8 +79,8 @@
 	font = FOUNTAIN_PEN_FONT
 
 /obj/item/pen/charcoal
-	name = "charcoal stylus"
-	desc = "It's just a wooden stick with some compressed ash on the end. At least it can write."
+	name = "угольный стилус"
+	desc = "Деревянная палочка с прессованной золой на конце. По крайней мере, ею можно писать."
 	icon_state = "pen-charcoal"
 	colour = "dimgray"
 	font = CHARCOAL_FONT

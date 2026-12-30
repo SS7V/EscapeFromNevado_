@@ -83,7 +83,7 @@
 
 //Engineering
 /obj/item/clothing/suit/hazardvest
-	name = "hazard vest"
+	name = "сигнальный жилет"
 	desc = "Сигнальный жилет для работы в производственных зонах."
 	icon_state = "hazard"
 	inhand_icon_state = "hazard"

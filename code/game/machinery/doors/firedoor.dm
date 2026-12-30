@@ -3,7 +3,7 @@
 #define DEFAULT_STEP_TIME 20 /// default time for each step
 
 /obj/machinery/door/firedoor
-	name = "firelock"
+	name = "противопожарная дверь"
 	desc = "Поддеть ломом."
 	icon = 'icons/obj/doors/Doorfireglass.dmi'
 	icon_state = "door_open"
@@ -294,7 +294,7 @@
 		return TRUE
 
 /obj/machinery/door/firedoor/heavy
-	name = "heavy firelock"
+	name = "тяжёлая противопожарная дверь"
 	icon = 'icons/obj/doors/Doorfire.dmi'
 	glass = FALSE
 	explosion_block = 2

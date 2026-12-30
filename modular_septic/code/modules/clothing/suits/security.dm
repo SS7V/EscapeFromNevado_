@@ -1,5 +1,5 @@
 /obj/item/clothing/suit/armor/vest/alt/discrete
-	name = "discrete armor vest"
+	name = "скрытый бронежилет"
 	desc = "A discrete armor vest for when you don't want to scare the children. \
 			Fake muscles not included."
 	icon_state = "discrete"

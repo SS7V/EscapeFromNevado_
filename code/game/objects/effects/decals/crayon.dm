@@ -1,8 +1,8 @@
 GLOBAL_LIST(gang_tags)
 
 /obj/effect/decal/cleanable/crayon
-	name = "rune"
-	desc = "Graffiti. Damn kids."
+	name = "руна"
+	desc = "Граффити. Чёртовы дети."
 	icon = 'icons/effects/crayondecal.dmi'
 	icon_state = "rune1"
 	gender = NEUTER

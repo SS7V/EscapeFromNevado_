@@ -7,8 +7,8 @@
 
 //Horrible
 /obj/item/knife/combat/zhunter
-	name = "z-hunter brand knife"
-	desc = "Illegal in the Separated Kingdom, this surplus knife is barely able to cut through skin. It can, however, hunt many Z's."
+	name = "нож марки «Z-Hunter»"
+	desc = "В Разделённом Королевстве этот армейский нож вне закона. Он едва прорезает кожу, зато им можно охотиться на зомби."
 	icon = 'modular_septic/icons/obj/items/melee/knife.dmi'
 	icon_state = "zhunter"
 	min_force = 3

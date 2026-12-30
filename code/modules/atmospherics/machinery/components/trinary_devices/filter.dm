@@ -2,8 +2,8 @@
 	icon_state = "filter_off-0"
 	density = FALSE
 
-	name = "gas filter"
-	desc = "Very useful for filtering gasses."
+	name = "газовый фильтр"
+	desc = "Удобно очищает газ."
 
 	can_unwrench = TRUE
 	construction_type = /obj/item/pipe/trinary/flippable

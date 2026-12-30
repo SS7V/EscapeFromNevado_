@@ -263,8 +263,8 @@
 	icon_state = "suture_purp"
 
 /obj/item/stack/medical/suture/ballistic
-	name = "ballistic \"black tar\" sutures"
-	desc = "Sutures made specifically for repairing armor. Coated with black armor oils.\n<b>Not suitable for medical use.</b>"
+	name = "броневые швы «чёрная смола»"
+	desc = "Шовный материал для ремонта брони, пропитанный чёрным бронемаслом.\n<b>Не использовать в медицинских целях.</b>"
 	icon_state = "suture_tar"
 
 /obj/item/stack/medical/suture/ballistic/heal_carbon(mob/living/carbon/C, mob/user, brute, burn)

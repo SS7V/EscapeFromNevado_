@@ -1,5 +1,5 @@
 /obj/structure/toilet
-	name = "toilet"
+	name = "унитаз"
 	desc = "HT-451 — устройство для утилизации мелких отходов с роторным приводом. Это выглядит на удивление чистым."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "toilet00"
@@ -161,8 +161,8 @@
 	buildstacktype = null
 
 /obj/structure/urinal
-	name = "urinal"
-	desc = "The HU-452, an experimental urinal. Comes complete with experimental urinal cake."
+	name = "писсуар"
+	desc = "Экспериментальный писсуар HU-452. В комплекте — экспериментальный ароматизатор для писсуара."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "urinal"
 	density = FALSE
@@ -249,8 +249,8 @@
 
 
 /obj/item/food/urinalcake
-	name = "urinal cake"
-	desc = "The noble urinal cake, protecting the station's pipes from the station's pee. Do not eat."
+	name = "ароматизатор для писсуара"
+	desc = "Благородный ароматизатор спасает трубы станции от мочевого камня. Не ешьте его."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "urinalcake"
 	w_class = WEIGHT_CLASS_TINY
@@ -276,10 +276,10 @@
 	worn_icon_state = "duck"
 
 /obj/structure/sink
-	name = "sink"
+	name = "раковина"
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "sink"
-	desc = "A sink used for washing one's hands and face. Passively reclaims water over time."
+	desc = "Раковина для мытья рук и лица. Со временем пассивно очищает и возвращает воду в систему."
 	anchored = TRUE
 	///Something's being washed at the moment
 	var/busy = FALSE
@@ -476,7 +476,7 @@
 		START_PROCESSING(SSfluids, src)
 
 /obj/structure/sink/kitchen
-	name = "kitchen sink"
+	name = "кухонная раковина"
 	icon_state = "sink_alt"
 
 /obj/structure/sink/greyscale
@@ -688,8 +688,8 @@
 //Defines used are pre-existing in layers.dm//
 
 /obj/structure/curtain
-	name = "curtain"
-	desc = "Contains less than 1% mercury."
+	name = "занавес"
+	desc = "Содержит менее 1% ртути."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "bathroom-open"
 	var/icon_type = "bathroom"//used in making the icon state

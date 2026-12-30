@@ -293,7 +293,7 @@
 
 /obj/machinery/power/solar_control
 	name = "solar panel control"
-	desc = "A controller for solar panel arrays."
+	desc = "Контроллер массива солнечных панелей."
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "computer"
 	density = TRUE

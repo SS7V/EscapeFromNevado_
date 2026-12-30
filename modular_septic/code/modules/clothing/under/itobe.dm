@@ -1,5 +1,5 @@
 /obj/item/clothing/under/itobe
-	name = "\proper darkened fatigues"
+	name = "\proper тёмная полевая форма"
 	desc = "Камуфляжная форма с лёгкой баллистической подкладкой внутри подкладки. Швы не стесняют движений и не шуршат при ходьбе."
 	icon = 'modular_septic/icons/obj/clothing/under/itobe.dmi'
 	icon_state = "soldat"
@@ -14,8 +14,8 @@
 	carry_weight = 500 GRAMS
 
 /obj/item/clothing/under/itobe/agent
-	name = "\proper darkened three-piece suit"
-	desc = "An ominous suit with a red-tie already attached and tied, somehow you can put this on without unraveling the fanciness at play here."
+	name = "\proper тёмный костюм-тройка"
+	desc = "Строгий костюм с уже завязанным красным галстуком. Каким-то образом его можно надеть, не развязав этот изящный узел."
 	icon_state = "agent"
 	worn_icon_state = "agent"
 	inhand_icon_state = "agent"

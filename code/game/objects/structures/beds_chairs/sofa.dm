@@ -1,5 +1,5 @@
 /obj/structure/chair/sofa
-	name = "old ratty sofa"
+	name = "старый потрёпанный диван"
 	icon_state = "sofamiddle"
 	icon = 'icons/obj/sofa.dmi'
 	buildstackamount = 1
@@ -44,7 +44,7 @@
 
 // Original icon ported from Eris(?) and updated to work here.
 /obj/structure/chair/sofa/corp
-	name = "sofa"
+	name = "диван"
 	desc = "Мягкий и уютный."
 	icon_state = "corp_sofamiddle"
 
@@ -59,8 +59,8 @@
 
 // Ported from Skyrat
 /obj/structure/chair/sofa/bench
-	name = "bench"
-	desc = "Perfectly designed to be comfortable to sit on, and hellish to sleep on."
+	name = "скамья"
+	desc = "Идеально подходит, чтобы удобно сидеть, и невыносима для сна."
 	icon_state = "bench_middle"
 	greyscale_config = /datum/greyscale_config/bench_middle
 	greyscale_colors = "#e3ab4b"

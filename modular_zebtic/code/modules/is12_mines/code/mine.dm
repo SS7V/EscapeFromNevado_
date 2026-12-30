@@ -1,6 +1,6 @@
 /obj/item/landmine
-	name = "landmine"
-	desc = "Use it to place a landmine in front of you. Be careful..."
+	name = "мина"
+	desc = "Установи мину перед собой. Осторожно..."
 	icon = 'modular_zebtic/code/modules/is12_mines/sprites/warfare.dmi'
 	icon_state = "mine_item"
 	var/mine_type = /obj/structure/landmine
@@ -27,7 +27,7 @@
 			new mine_type(T)
 
 /obj/structure/landmine
-	name = "landmine"
+	name = "мина"
 	desc = "Если на это наступить, ты, скорее всего, сдохнешь."
 	icon = 'modular_zebtic/code/modules/is12_mines/sprites/warfare.dmi'
 	icon_state = "mine"

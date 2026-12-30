@@ -2,8 +2,8 @@
 	dying_key = DYE_REGISTRY_GLOVES
 
 /obj/item/clothing/gloves/color/yellow
-	desc = "These gloves provide protection against electric shock. The thickness of the rubber makes your fingers seem bigger."
-	name = "insulated gloves"
+	desc = "Эти перчатки защищают от поражения током. Из-за толстого слоя резины пальцы кажутся крупнее."
+	name = "изолирующие перчатки"
 	icon_state = "yellow"
 	inhand_icon_state = "ygloves"
 	siemens_coefficient = 0
@@ -95,7 +95,7 @@
 
 /obj/item/clothing/gloves/color/black
 	desc = "Эти перчатки огнестойкие."
-	name = "black gloves"
+	name = "чёрные перчатки"
 	icon_state = "black"
 	inhand_icon_state = "blackgloves"
 	cold_protection = HANDS
@@ -106,8 +106,8 @@
 	cut_type = /obj/item/clothing/gloves/fingerless
 
 /obj/item/clothing/gloves/fingerless
-	name = "fingerless gloves"
-	desc = "Plain black gloves without fingertips for the hard working."
+	name = "перчатки без пальцев"
+	desc = "Простые чёрные перчатки без кончиков пальцев для тяжёлой работы."
 	icon_state = "fingerless"
 	inhand_icon_state = "fingerless"
 	transfer_prints = TRUE
@@ -208,8 +208,8 @@
 	resistance_flags = NONE
 
 /obj/item/clothing/gloves/color/latex
-	name = "latex gloves"
-	desc = "Cheap sterile gloves made from latex. Provides quicker carrying from a good grip."
+	name = "латексные перчатки"
+	desc = "Недорогие стерильные перчатки из латекса. Надёжный захват помогает быстрее переносить предметы."
 	icon_state = "latex"
 	inhand_icon_state = "latex"
 	siemens_coefficient = 0.3

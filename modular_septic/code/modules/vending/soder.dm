@@ -1,5 +1,5 @@
 /obj/machinery/vending/soder
-	name = "\improper Mug Root Beer"
+	name = "\improper корневое пиво Mug"
 	desc = "Момент кружки."
 	icon = 'modular_septic/icons/obj/machinery/vending.dmi'
 	icon_state = "mug"

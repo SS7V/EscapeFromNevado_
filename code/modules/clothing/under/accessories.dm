@@ -276,8 +276,8 @@
 	desc = "An armband, worn by personnel authorized to act as a deputy of station security."
 
 /obj/item/clothing/accessory/armband/cargo
-	name = "cargo bay guard armband"
-	desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is brown."
+	name = "нарукавная повязка охраны грузового отсека"
+	desc = "Повязка для сотрудников службы безопасности, обозначающая их отдел. Эта коричневая."
 	icon_state = "cargoband"
 
 /obj/item/clothing/accessory/armband/engine

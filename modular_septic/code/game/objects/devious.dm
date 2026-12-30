@@ -3,7 +3,7 @@
 	var/tiktok_accepted = TRUE
 
 /obj/item/deviouslick/sounding
-	name = "Sounding Rod"
+	name = "зондировочный стержень"
 	desc = "UUUUUUUUUUUUUUUUUA\n\
 			AUUUUUUUUUUUUUUUUUUUUUUUUU"
 	icon = 'modular_septic/icons/obj/items/deviouslick.dmi'
@@ -61,8 +61,8 @@
 		icon_state = "OOOOOOO"
 
 /obj/item/deviouslick/soapdispenser
-	name = "Soap Dispensed"
-	desc = "<b>DEVIOUS.</b>"
+	name = "мыло выдано"
+	desc = "<b>ХИТРО.</b>"
 	icon = 'modular_septic/icons/obj/items/deviouslick.dmi'
 	icon_state = "soapdispenser"
 	lefthand_file = 'modular_septic/icons/obj/items/inhands/items_and_weapons_lefthand.dmi'
@@ -72,7 +72,7 @@
 	tetris_height = 96
 
 /obj/structure/soapmount
-	name = "Soap Dispenser mount"
+	name = "крепление для мыльницы"
 	desc = "A mount for a soap dispenser. Commonly seen in buisnesses, schools, malls and pools. Basically everywhere that has a bathroom, you'd have one of these. \
 	Your peers would be disappointed in you If you did a <b>devious lick.</b>"
 	icon = 'modular_septic/icons/obj/structures/deviouslick.dmi'

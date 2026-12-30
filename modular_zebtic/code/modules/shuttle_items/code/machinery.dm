@@ -1,8 +1,8 @@
 #define ACTIVATING_TIME 25 SECONDS
 
 /obj/machinery/computer/shuttle_console
-	name = "Hacking console"
-	desc = "A console used to hack control of space shuttles"
+	name = "консоль взлома"
+	desc = "Консоль для взлома систем управления космическими шаттлами."
 	icon_screen = "shuttle"
 	icon_keyboard = "tech_key"
 	light_color = LIGHT_COLOR_BLOOD_MAGIC

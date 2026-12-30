@@ -11,7 +11,7 @@
 #define MAX_HOLE_SIZE LARGE_HOLE
 
 /obj/structure/fence
-	name = "fence"
+	name = "забор"
 	desc = "Сетчатый забор. Не так надёжен, как стена, но обычно не пускает людей внутрь."
 	density = TRUE
 	anchored = TRUE
@@ -106,8 +106,8 @@
 //FENCE DOORS
 
 /obj/structure/fence/door
-	name = "fence door"
-	desc = "Not very useful without a real lock."
+	name = "калитка"
+	desc = "Без настоящего замка от неё мало пользы."
 	icon_state = "door_closed"
 	cuttable = FALSE
 	var/open = FALSE

@@ -253,7 +253,7 @@
 	return TRUE
 
 /obj/structure/fans/tiny
-	name = "tiny fan"
+	name = "маленький вентилятор"
 	desc = "Крошечный вентилятор, создающий слабый поток воздуха."
 	layer = ABOVE_NORMAL_TURF_LAYER
 	density = FALSE

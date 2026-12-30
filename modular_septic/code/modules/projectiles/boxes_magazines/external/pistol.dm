@@ -17,7 +17,7 @@
 	tetris_height = 32
 
 /obj/item/ammo_box/magazine/m45
-	name = "pistol magazine (.45)"
+	name = "Магазин пистолета (.45 ACP)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "pistol45"
 	base_icon_state = "pistol45"
@@ -31,7 +31,7 @@
 	icon_state = "[base_icon_state]-[min(round(ammo_count(), 2), 8)]"
 
 /obj/item/ammo_box/magazine/u45
-	name = "pistol magazine (.45)"
+	name = "магазин пистолета (.45 ACP)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "usp"
 	base_icon_state = "usp"
@@ -48,7 +48,7 @@
 	icon_state = "[base_icon_state]-[min(round(ammo_count(), 2), 8)]"
 
 /obj/item/ammo_box/magazine/combatmaster9mm
-	name = "frag master magazine (9mm)"
+	name = "магазин Frag Master (9 мм)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "combat"
 	base_icon_state = "combat"
@@ -65,7 +65,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 20 : 0]"
 
 /obj/item/ammo_box/magazine/glock9mm
-	name = "Gosma-17 magazine (9mm)"
+	name = "Магазин Gosma-17 (9 мм)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "glock"
 	base_icon_state = "glock"
@@ -82,7 +82,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 17 : 0]"
 
 /obj/item/ammo_box/magazine/ppk22lr
-	name = "walter bombeiro magazine (.22lr)"
+	name = "магазин Walther Bombeiro (.22 LR)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "ppk22lr"
 	base_icon_state = "ppk22lr"
@@ -99,7 +99,7 @@
 	icon_state = "[base_icon_state]-[min(round(ammo_count()), 9)]"
 
 /obj/item/ammo_box/magazine/aniquilador
-	name = "Anaquilador Magazine (.50 LE)"
+	name = "магазин Aniquilador (.50 LE)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "one"
 	base_icon_state = "one"
@@ -116,7 +116,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 10 : 0]"
 
 /obj/item/ammo_box/magazine/john
-	name = "John Magazine (.50 AE)"
+	name = "магазин John (.50 AE)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "glockl"
 	base_icon_state = "glockl"
@@ -133,7 +133,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 8 : 0]"
 
 /obj/item/ammo_box/magazine/pm9
-	name = "PM9 Evil Magazine (nine milie meter)"
+	name = "магазин PM9 Evil (9 мм)"
 	icon = 'modular_septic/icons/obj/items/ammo/pistol.dmi'
 	icon_state = "cunny"
 	base_icon_state = "cunny"

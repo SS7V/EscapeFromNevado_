@@ -10,7 +10,7 @@
 #define PUMP_DEFAULT_PRESSURE (ONE_ATMOSPHERE)
 
 /obj/machinery/portable_atmospherics/pump
-	name = "portable air pump"
+	name = "переносной воздушный насос"
 	icon_state = "psiphon:0"
 	density = TRUE
 	max_integrity = 250

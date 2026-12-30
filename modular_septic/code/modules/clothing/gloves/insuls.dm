@@ -4,7 +4,7 @@
 	worn_icon = 'modular_septic/icons/mob/clothing/hands.dmi'
 	worn_icon_state = "insulated"
 	inhand_icon_state = "ggloves"
-	desc = "These gloves provide insulation against electric shock. Thick, but have surprisingly little impact on your dexterity."
+	desc = "Эти перчатки защищают от поражения током. Они плотные, но почти не мешают пальцам."
 	clothing_traits = list()
 
 /obj/item/clothing/gloves/color/chief_engineer

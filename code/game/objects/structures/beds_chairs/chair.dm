@@ -1,5 +1,5 @@
 /obj/structure/chair
-	name = "chair"
+	name = "стул"
 	desc = "На этом сидят. Добровольно или под принуждением."
 	icon = 'icons/obj/chairs.dmi'
 	icon_state = "chair"
@@ -27,7 +27,7 @@
 	if(!anchored) //why would you put these on the shuttle?
 		addtimer(CALLBACK(src, PROC_REF(RemoveFromLatejoin)), 0)
 	if(prob(0.2))
-		name = "tactical [name]"
+		name = "[name] (тактический вариант)"
 
 /obj/structure/chair/ComponentInitialize()
 	. = ..()
@@ -151,8 +151,8 @@
 
 /obj/structure/chair/wood
 	icon_state = "wooden_chair"
-	name = "wooden chair"
-	desc = "Old is never too old to not be in fashion."
+	name = "деревянный стул"
+	desc = "Старое не значит немодное."
 	resistance_flags = FLAMMABLE
 	max_integrity = 70
 	buildstacktype = /obj/item/stack/sheet/mineral/wood
@@ -167,8 +167,8 @@
 	item_chair = /obj/item/chair/wood/wings
 
 /obj/structure/chair/comfy
-	name = "comfy chair"
-	desc = "It looks comfy."
+	name = "удобный стул"
+	desc = "На вид удобный."
 	icon_state = "comfychair"
 	color = rgb(255,255,255)
 	resistance_flags = FLAMMABLE
@@ -220,8 +220,8 @@
 	color = rgb(255,251,0)
 
 /obj/structure/chair/comfy/shuttle
-	name = "shuttle seat"
-	desc = "A comfortable, secure seat. It has a more sturdy looking buckling system, for smoother flights."
+	name = "кресло шаттла"
+	desc = "Удобное и надёжное кресло с усиленными креплениями для спокойного полёта."
 	icon_state = "shuttle_chair"
 	buildstacktype = /obj/item/stack/sheet/mineral/titanium
 
@@ -326,8 +326,8 @@
 	dir = EAST
 
 /obj/item/chair
-	name = "chair"
-	desc = "Bar brawl essential."
+	name = "стул"
+	desc = "Незаменимая вещь в барной драке."
 	icon = 'icons/obj/chairs.dmi'
 	icon_state = "chair_toppled"
 	inhand_icon_state = "chair"

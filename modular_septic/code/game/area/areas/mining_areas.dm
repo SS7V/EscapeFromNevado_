@@ -28,12 +28,12 @@
 	max_ambience_cooldown = 220 SECONDS
 
 /area/nevado/surface/outdoors
-	name = "Nevado Surface Outdoors"
+	name = "Поверхность Невадо"
 	area_flags = VALID_TERRITORY | UNIQUE_AREA | FLORA_ALLOWED | CAVES_ALLOWED
 	outdoors = TRUE
 
 /area/nevado/surface/outdoors/unexplored
-	name = "Nevado Surface Wastes"
+	name = "Пустоши Невадо"
 	icon_state = "unexplored"
 	area_flags = VALID_TERRITORY | CAVES_ALLOWED | FLORA_ALLOWED | MOB_SPAWN_ALLOWED | MEGAFAUNA_SPAWN_ALLOWED | NO_ALERTS
 	map_generator = /datum/map_generator/nevado_surface_generator

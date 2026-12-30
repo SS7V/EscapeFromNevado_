@@ -4,8 +4,8 @@
 #define CACHE_OPENING 4
 
 /obj/machinery/cache
-	name = "Wall-mounted Cache"
-	desc = "A cache meant for securing goods in a nice, steel-reinforced package."
+	name = "настенный тайник"
+	desc = "Тайник для хранения вещей в прочном стальном корпусе."
 	icon = 'modular_septic/icons/obj/structures/efn.dmi'
 	icon_state = "cache"
 	base_icon_state = "cache"

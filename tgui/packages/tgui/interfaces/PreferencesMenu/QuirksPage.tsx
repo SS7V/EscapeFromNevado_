@@ -137,7 +137,7 @@ export const QuirksPage = (props, context) => {
     <ServerPreferencesFetcher
       render={data => {
         if (!data) {
-          return <Box>Loading quirks...</Box>;
+          return <Box>Загрузка особенностей…</Box>;
         }
 
         const {
@@ -180,7 +180,7 @@ export const QuirksPage = (props, context) => {
             if (positiveQuirks >= maxPositiveQuirks) {
               return "You can't have any more positive quirks!";
             } else if (balance + quirk.value > 0) {
-              return "You need a negative quirk to balance this out!";
+              return "Чтобы уравновесить выбор, нужна отрицательная особенность.";
             }
           }
 
@@ -210,7 +210,7 @@ export const QuirksPage = (props, context) => {
           const quirk = quirkInfo[quirkName];
 
           if (balance - quirk.value > 0) {
-            return "You need to remove a positive quirk first!";
+            return "Сначала нужно убрать положительную особенность.";
           }
 
           return undefined;

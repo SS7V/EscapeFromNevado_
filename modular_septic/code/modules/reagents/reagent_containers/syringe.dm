@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/syringe
-	name = "syringe"
-	desc = "A pointy needle attached to a shakey plunger - This is a professional tool for stabbing someone into the elbow and needlessly scraping into their bone multiple times before injecting the intravenous drug intramuscularly."
+	name = "шприц"
+	desc = "Острая игла на шатком поршне. Профессиональный инструмент, чтобы колоть кому-то локоть и снова и снова скрести по кости, прежде чем ввести препарат внутривенно или внутримышечно."
 	icon = 'modular_septic/icons/obj/items/syringe.dmi'
 	base_icon_state = "syringe"
 	lefthand_file = 'modular_septic/icons/obj/items/inhands/items_and_weapons_lefthand.dmi'
@@ -135,7 +135,7 @@
 	list_reagents = list(/datum/reagent/medicine/spaceacillin = 15)
 
 /obj/item/reagent_containers/syringe/copium
-	name = "syringe (copium)"
+	name = "шприц с копиумом"
 	desc = "Contains copium.\
 			\n<b>Do not inject more or equal to 15u at once.</b>"
 	custom_premium_price = PAYCHECK_HARD * 3

@@ -1,7 +1,7 @@
 import { CheckboxInput, FeatureToggle } from "../base";
 
 export const widescreenpref: FeatureToggle = {
-  name: "Enable widescreen",
+  name: "Широкоформатный режим",
   category: "UI",
   component: CheckboxInput,
 };

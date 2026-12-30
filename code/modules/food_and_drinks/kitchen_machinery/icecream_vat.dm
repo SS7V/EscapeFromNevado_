@@ -1,8 +1,8 @@
 #define PREFILL_AMOUNT 5
 
 /obj/machinery/icecream_vat
-	name = "ice cream vat"
-	desc = "Ding-aling ding dong. Get your Nanotrasen-approved ice cream!"
+	name = "мороженица"
+	desc = "Динь-динь-дон! Попробуйте мороженое, одобренное Nanotrasen!"
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "icecream_vat"
 	density = TRUE

@@ -1,7 +1,6 @@
 /obj/item/clothing/shoes/jackboots
-	name = "jackboots"
-	desc = "I got these new steel toed boots. \
-		I don't know how much i'm gonna wear them, but might just wear them so i don't stub my toes."
+	name = "берцы"
+	desc = "Новые ботинки со стальными носками. Не знаю, часто ли буду их носить, но хотя бы пальцы не расшибу."
 	icon = 'modular_septic/icons/obj/clothing/shoes.dmi'
 	icon_state = "jackboots"
 	worn_icon = 'modular_septic/icons/mob/clothing/feet.dmi'

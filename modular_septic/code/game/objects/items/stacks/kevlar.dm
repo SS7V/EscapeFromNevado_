@@ -1,12 +1,12 @@
 /obj/item/stack/ballistic
-	name = "kevlar bundles"
+	name = "связки кевлара"
 	icon = 'modular_septic/icons/obj/items/stacks.dmi'
 	icon_state = "kevlar"
 	amount = 10
 	max_amount = 10
 
 /obj/item/stack/ballistic/plate
-	name = "steel armor plates"
+	name = "стальные бронепластины"
 	icon = 'modular_septic/icons/obj/items/stacks.dmi'
 	icon_state = "plate"
 	amount = 1

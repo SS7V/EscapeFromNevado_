@@ -92,9 +92,9 @@ GLOBAL_LIST_INIT(rod_recipes, list ( \
 	amount = 50
 
 /obj/item/stack/rods/lava
-	name = "heat resistant rod"
-	desc = "Treated, specialized iron rods. When exposed to the vaccum of space their coating breaks off, but they can hold up against the extreme heat of active lava."
-	singular_name = "heat resistant rod"
+	name = "жаростойкие стержни"
+	desc = "Специальные стержни из обработанного железа. В вакууме их покрытие отслаивается, но они выдерживают сильный жар лавы."
+	singular_name = "жаростойкий стержень"
 	icon_state = "rods"
 	inhand_icon_state = "rods"
 	color = "#5286b9ff"

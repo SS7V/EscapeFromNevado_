@@ -1,6 +1,6 @@
 /obj/item/clothing/shoes/cult
-	name = "\improper Nar'Sien invoker boots"
-	desc = "A pair of boots worn by the followers of Nar'Sie."
+	name = "\improper ботинки заклинателя Нар'Си"
+	desc = "Ботинки последователей Нар'Си."
 	icon_state = "cult"
 	inhand_icon_state = "cult"
 	cold_protection = FEET

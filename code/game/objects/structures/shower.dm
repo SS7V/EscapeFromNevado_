@@ -11,7 +11,7 @@
 
 
 /obj/machinery/shower
-	name = "shower"
+	name = "душ"
 	desc = "HS-452. Установлен в 2550-х отделом гигиены Nanotrasen, теперь соответствует нормам по свинцу 2560 года! Сам пополняет запас воды, когда не используется."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "shower"

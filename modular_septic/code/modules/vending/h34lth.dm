@@ -1,5 +1,5 @@
 /obj/machinery/vending/healther
-	name = "GodForBlooded"
+	name = "Здоровье от крови"
 	desc = "God. For. Blood. Бартерный автомат, выдающий медицину за что-то... \n\
 	<div class='infobox'> \
 	П Р И Н И М А Ю: 1 КНИГА CCP - П О Л У Ч И Ш Ь = АПТЕЧКА МОРАНГО \n\

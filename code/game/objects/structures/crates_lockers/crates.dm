@@ -1,5 +1,5 @@
 /obj/structure/closet/crate
-	name = "crate"
+	name = "ящик"
 	desc = "Прямоугольный стальной ящик."
 	icon = 'icons/obj/crates.dmi'
 	icon_state = "crate"
@@ -137,8 +137,8 @@
 	icon_state = "o2crate"
 
 /obj/structure/closet/crate/trashcart //please make this a generic cart path later after things calm down a little
-	desc = "A heavy, metal trashcart with wheels."
-	name = "trash cart"
+	desc = "Тяжёлая металлическая тележка на колёсах."
+	name = "мусорная тележка"
 	icon_state = "trashcart"
 	can_install_electronics = FALSE
 
@@ -148,8 +148,8 @@
 		playsound(src, 'sound/effects/roll.ogg', 100, TRUE)
 
 /obj/structure/closet/crate/trashcart/laundry
-	name = "laundry cart"
-	desc = "A large cart for hauling around large amounts of laundry."
+	name = "прачечная тележка"
+	desc = "Большая тележка для перевозки белья."
 	icon_state = "laundry"
 
 /obj/structure/closet/crate/medical

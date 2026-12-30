@@ -4,8 +4,8 @@
 	icon = 'modular_septic/icons/obj/items/guns/parts.dmi'
 
 /obj/item/ballistic_mechanisms/solitario_sd
-	name = "Solitario-SD \"SABER\" receiver"
-	desc = "The main part for a conversion of the Solitario .22lr to the Solitario .380 ACP."
+	name = "ресивер Solitario-SD «SABER»"
+	desc = "Основная деталь для переделки Solitario с .22 LR под .380 ACP."
 	icon_state = "sdceiver"
 
 /obj/item/ballistic_mechanisms/visor

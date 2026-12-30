@@ -4,8 +4,8 @@
 #define MAX_FREEZE_TEMP 1000000
 
 /obj/item/assembly/igniter
-	name = "igniter"
-	desc = "A small electronic device able to ignite combustible substances."
+	name = "запал"
+	desc = "Небольшое электронное устройство для воспламенения горючих веществ."
 	icon_state = "igniter"
 	custom_materials = list(/datum/material/iron=500, /datum/material/glass=50)
 	var/datum/effect_system/spark_spread/sparks

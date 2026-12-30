@@ -35,7 +35,7 @@ export const GamePreferenceWindow = (props: {
 
   return (
     <Window
-      title="Game Preferences"
+      title="Настройки игры"
       width={920}
       height={770}
       theme="quake"
@@ -50,7 +50,7 @@ export const GamePreferenceWindow = (props: {
                   page={GamePreferencesSelectedPage.Settings}
                   setPage={setCurrentPage}
                 >
-                  Settings
+                  Параметры
                 </PageButton>
               </Stack.Item>
 
@@ -60,7 +60,7 @@ export const GamePreferenceWindow = (props: {
                   page={GamePreferencesSelectedPage.Keybindings}
                   setPage={setCurrentPage}
                 >
-                  Keybindings
+                  Управление
                 </PageButton>
               </Stack.Item>
             </Stack>

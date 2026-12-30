@@ -19,11 +19,11 @@
 	list_reagents = list(/datum/reagent/medicine/c2/tirimol = 30)
 
 /obj/item/reagent_containers/glass/bottle/copium
-	name = "copium bottle"
-	desc = "A small bottle of copium."
+	name = "флакон копиума"
+	desc = "Небольшой флакон копиума."
 	list_reagents = list(/datum/reagent/medicine/copium = 30)
 
 /obj/item/reagent_containers/glass/bottle/lean
-	name = "lean bottle"
-	desc = "A small bottle of the forbidden syrup."
+	name = "флакон лина"
+	desc = "Небольшой флакон запрещённого сиропа."
 	list_reagents = list(/datum/reagent/drug/lean = 30)

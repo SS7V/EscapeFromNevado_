@@ -1,5 +1,5 @@
 /obj/item/clothing/glasses/sunglasses/slaughter
-	name = "\improper slaughter goggles"
+	name = "\improper очки резни"
 	desc = "Imputatively produced and Clean goggles with ballistic glass, protecting the eyes from shrapnel and even bullets. \
 	There's a label on the interior of the goggles written with black ink. \
 	JUST DO. \

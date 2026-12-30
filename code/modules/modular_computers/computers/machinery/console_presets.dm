@@ -71,8 +71,8 @@
 // ===== IDENTIFICATION CONSOLE =====
 /obj/machinery/modular_computer/console/preset/id
 	console_department = "Identification"
-	name = "identification console"
-	desc = "A stationary computer. This one comes preloaded with identification modification programs."
+	name = "консоль модификации удостоверений"
+	desc = "Стационарный компьютер с предустановленными программами для изменения удостоверений."
 	_has_second_id_slot = TRUE
 	_has_printer = TRUE
 
@@ -119,7 +119,7 @@
 
 // ===== CARGO CHAT CONSOLES =====
 /obj/machinery/modular_computer/console/preset/cargochat
-	name = "cargo chatroom console"
+	name = "консоль чата отдела снабжения"
 	desc = "Стационарный компьютер с предустановленным чатом для заявок в отдел снабжения."
 	///chat client installed on this computer, just helpful for linking all the computers
 	var/datum/computer_file/program/chatclient/chatprogram
@@ -136,8 +136,8 @@
 //ONE PER MAP PLEASE, IT MAKES A CARGOBUS FOR EACH ONE OF THESE
 /obj/machinery/modular_computer/console/preset/cargochat/cargo
 	console_department = "Cargo"
-	name = "department chatroom console"
-	desc = "A stationary computer. This one comes preloaded with a chatroom for incoming cargo requests. You may moderate it from this computer."
+	name = "консоль чата отдела"
+	desc = "Стационарный компьютер с предустановленным чатом для входящих запросов снабжения. Здесь можно модерировать переписку."
 
 /obj/machinery/modular_computer/console/preset/cargochat/cargo/install_programs()
 	var/obj/item/computer_hardware/hard_drive/hard_drive = cpu.all_components[MC_HDD]

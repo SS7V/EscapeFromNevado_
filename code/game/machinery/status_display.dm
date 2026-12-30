@@ -14,7 +14,7 @@
 
 /// Status display which can show images and scrolling text.
 /obj/machinery/status_display
-	name = "status display"
+	name = "информационное табло"
 	desc = null
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "frame"
@@ -382,8 +382,8 @@
 
 /// Pictograph display which the AI can use to emote.
 /obj/machinery/status_display/ai
-	name = "\improper AI display"
-	desc = "A small screen which the AI can use to present itself."
+	name = "\improper экран ИИ"
+	desc = "Небольшой экран, на котором ИИ может отображать информацию о себе."
 
 	var/emotion = AI_EMOTION_BLANK
 

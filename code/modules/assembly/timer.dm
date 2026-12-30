@@ -1,6 +1,6 @@
 /obj/item/assembly/timer
-	name = "timer"
-	desc = "Used to time things. Works well with contraptions which has to count down. Tick tock."
+	name = "таймер"
+	desc = "Отсчитывает время. Подходит для устройств с обратным отсчётом. Тик-так."
 	icon_state = "timer"
 	custom_materials = list(/datum/material/iron=500, /datum/material/glass=50)
 	attachable = TRUE

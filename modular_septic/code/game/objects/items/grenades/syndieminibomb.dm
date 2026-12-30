@@ -76,8 +76,8 @@
 			annoying_fucking_beeping()
 
 /obj/item/grenade/frag/semtex
-	name = "semtex grenade"
-	desc = "A high-explosive grenade meant for demolition or extreme-room clearing. Comes with a audible beeper."
+	name = "граната Semtex"
+	desc = "Фугасная граната для подрыва сооружений и зачистки помещений. Оснащена звуковым маячком."
 	icon_state = "combine"
 	base_icon_state = "combine"
 	det_time = 4 SECONDS
@@ -119,7 +119,7 @@
 	annoying_fucking_beeping()
 
 /obj/item/grenade/frag/pipebomb
-	name = "pipebomb"
+	name = "трубная бомба"
 	desc = "Самодельное взрывное устройство."
 	icon = 'modular_septic/icons/obj/items/grenade.dmi'
 	icon_state = "ted"
@@ -135,8 +135,8 @@
 	icon_state = "ted"
 
 /obj/item/grenade/frag/pipebomb/trap
-	name = "bundle pipebomb"
-	desc = "A bundle of improvised explosive devices, long and thin enough to be planted in the most unexpected places for the most unexpecting executive or professor to stumble by."
+	name = "связка трубных бомб"
+	desc = "Связка самодельных взрывных устройств. Длинные и тонкие: их можно спрятать в самом неожиданном месте, где на них наткнётся какой-нибудь начальник или профессор."
 	icon_state = "ted2"
 	base_icon_state = "ted2"
 	shrapnel_type = /obj/projectile/bullet/shrapnel/ted

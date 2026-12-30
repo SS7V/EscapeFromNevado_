@@ -1,6 +1,6 @@
 //Structure as this doesn't need any power to work
 /obj/structure/drain
-	name = "drain"
+	name = "слив"
 	desc = "Встроенный в пол слив, предотвращающий затопление."
 	icon = 'modular_septic/icons/obj/structures/liquid_drain.dmi'
 	icon_state = "drain"
@@ -75,7 +75,7 @@
 	return ..()
 
 /obj/structure/drain/big
-	desc = "Drainage inlet embedded in the floor to prevent flooding. This one seems large."
+	desc = "Встроенный в пол слив, предотвращающий затопление. Этот выглядит крупнее обычного."
 	icon_state = "bigdrain"
 	drain_percent = 0.3
 	drain_flat = 15

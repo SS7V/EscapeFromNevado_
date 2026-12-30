@@ -22,7 +22,7 @@ const AugmentStackItem = (props: {
                 mt={1}
                 mr={2}
                 displayText={data.selected_augments_styles[props.our_item.slot]
-                  ? data.selected_augments_styles[props.our_item.slot] : "Styles"}
+                  ? data.selected_augments_styles[props.our_item.slot] : "Варианты"}
                 options={data.unselected_augments_styles}
                 onSelected={(value) => act("set_augment_style", {
                   augment_item: props.our_item.name,
@@ -82,7 +82,7 @@ export const AugmentsPage = (props, context) => {
   let [currentCategory, setCurrentCategory] = useLocalState(context, 'currentCategory', data.unselected_augments[0]);
   let [currentSlot, setCurrentSlot] = useLocalState(context, 'currentSlot', currentCategory.slots[0]);
 
-  const remainingpoints = "Remaining customization points: " + data.augment_balance + "/" + data.maximum_customization_points;
+  const remainingpoints = "Очки модификаций: " + data.augment_balance + "/" + data.maximum_customization_points;
 
   return (
     <Stack
@@ -170,7 +170,7 @@ export const AugmentsPage = (props, context) => {
               <Section
                 ml={2}
                 fill
-                title={"Current Augments"}
+                title={"Текущие импланты"}
                 overflowX="hidden"
                 overflowY="scroll"
               >

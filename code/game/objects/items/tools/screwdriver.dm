@@ -1,5 +1,5 @@
 /obj/item/screwdriver
-	name = "screwdriver"
+	name = "отвёртка"
 	desc = "С этой отвёрткой можно совсем завертеться."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "screwdriver_map"

@@ -337,13 +337,13 @@
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/soviet_families
-	name = "soviet conscript uniform"
+	name = "форма советского призывника"
 	icon_state = "soviet_uniform"
 	inhand_icon_state = "soviet_uniform"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/costume/yuri
-	name = "yuri initiate jumpsuit"
+	name = "комбинезон послушника Юрия"
 	icon_state = "yuri_uniform"
 	inhand_icon_state = "yuri_uniform"
 	can_adjust = FALSE

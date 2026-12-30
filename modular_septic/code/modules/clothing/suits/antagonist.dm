@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/armor/denominator
-	name = "\"Loucura\" type IV armored denominator suit"
-	desc = "A type IV full body armored suit for protection against unknown forces, fire, and high-powered energy firearms."
+	name = "Бронекостюм «Loucura», класс IV"
+	desc = "Полный бронекостюм класса IV для защиты от неизвестных угроз, огня и мощного энергетического оружия."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	worn_icon = 'modular_septic/icons/mob/clothing/suit.dmi'
 	lefthand_file = 'modular_septic/icons/mob/inhands/clothing/clothing_lefthand.dmi'
@@ -42,7 +42,7 @@
 
 
 /obj/item/clothing/suit/armor/denominator/shotgunner
-	name = "\"Loucura\" type IV armored shotgunner denominator suit"
-	desc = "A type IV full body armored suit for protection against unknown forces, fire, and high-powered energy firearms. This belongs to the shotgunner squad."
+	name = "Бронекостюм «Loucura», класс IV, отряд дробовиков"
+	desc = "Полный бронекостюм класса IV для защиты от неизвестных угроз, огня и мощного энергетического оружия. Принадлежит отряду с дробовиками."
 	icon_state = "deno_shotgunner"
 	worn_icon_state = "deno_shotgunner"

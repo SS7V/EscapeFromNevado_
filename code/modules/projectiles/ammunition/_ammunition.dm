@@ -1,5 +1,5 @@
 /obj/item/ammo_casing
-	name = "bullet casing"
+	name = "гильза"
 	desc = "Гильза."
 	icon = 'icons/obj/guns/ammo.dmi'
 	icon_state = "s-casing"
@@ -35,7 +35,7 @@
 	var/harmful = TRUE
 
 /obj/item/ammo_casing/spent
-	name = "spent bullet casing"
+	name = "отстрелянная гильза"
 	loaded_projectile = null
 
 /obj/item/ammo_casing/Initialize(mapload)
@@ -84,7 +84,7 @@
 	return ..()
 
 /obj/item/ammo_casing/update_desc()
-	desc = "[initial(desc)][loaded_projectile ? null : " This one is spent."]"
+	desc = "[initial(desc)][loaded_projectile ? null : " Эта гильза отстреляна."]"
 	return ..()
 
 /*

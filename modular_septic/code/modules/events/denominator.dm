@@ -50,8 +50,8 @@
 */
 
 /obj/item/keycard/red
-	name = "red keycard"
-	desc = "A highly valuable, sleek, red keycard."
+	name = "красная ключ-карта"
+	desc = "Ценная, гладкая, красная ключ-карта."
 	icon = 'modular_septic/icons/obj/items/keys.dmi'
 	icon_state = "redkey"
 	puzzle_id = "denom"
@@ -59,8 +59,8 @@
 	drop_sound = 'modular_septic/sound/effects/card_drop.wav'
 
 /obj/item/keycard/inborn
-	name = "yellow keycard"
-	desc = "Nevermind."
+	name = "жёлтая ключ-карта"
+	desc = "Неважно."
 	icon = 'modular_septic/icons/obj/items/keys.dmi'
 	icon_state = "yellowkey"
 	puzzle_id = "InBor"
@@ -78,7 +78,7 @@
 
 /obj/machinery/door/keycard/denominator
 	name = "red airlock"
-	desc = "This door only opens when a keycard is swiped. It looks like It's been heavily armored."
+	desc = "Шлюз открывается только после считывания ключ-карты. Похоже, его серьёзно укрепили."
 	icon = 'modular_septic/icons/obj/machinery/tall/doors/airlocks/secretdoor.dmi'
 	icon_state = "door_closed"
 	base_icon_state = "door"
@@ -96,7 +96,7 @@
 	var/close_message = "The door buzzes, and slides closed."
 
 /obj/machinery/door/keycard/denominator/inborn
-	name = "yellow airlock"
+	name = "жёлтый шлюз"
 	icon = 'modular_septic/icons/obj/machinery/tall/doors/airlocks/secretdoor_yellow.dmi'
 	icon_state = "door_closed"
 	base_icon_state = "door"

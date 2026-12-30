@@ -107,14 +107,14 @@
 	lung_harm = 0
 
 /obj/item/clothing/mask/cigarette/rollie
-	name = "cancer roll"
-	desc = "A roll of dried plant matter wrapped in thin paper. About as cancerous as the factory-made stuff."
+	name = "самокрутка"
+	desc = "Скрутка высушенной растительной массы, завёрнутой в тонкую бумагу. Почти такая же канцерогенная, как фабричная."
 
 /obj/item/clothing/mask/cigarette/candy
 	name = "\improper little Timmy's first carcinoma"
 
 /obj/item/clothing/mask/cigarette/cigar
-	name = "cancer cylinder"
+	name = "сигарный цилиндр"
 	lung_harm = 0
 
 /obj/item/clothing/mask/cigarette/cigar/cohiba

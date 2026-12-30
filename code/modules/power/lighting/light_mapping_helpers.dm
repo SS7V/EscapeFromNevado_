@@ -54,7 +54,7 @@
 	brightness = 4
 	nightshift_brightness = 4
 	bulb_colour = "#FFD6AA"
-	desc = "A small lighting fixture."
+	desc = "Небольшой светильник."
 	light_type = /obj/item/light/bulb
 
 /obj/machinery/light/small/broken

@@ -10,7 +10,7 @@
 	icon = 'icons/obj/atmos.dmi'
 	icon_state = "sheater-off"
 	base_icon_state = "sheater"
-	name = "space heater"
+	name = "космический обогреватель"
 	desc = "Изготовлен космическими амишами по традиционным космическим технологиям. Обогреватель и охладитель гарантированно не подожжёт станцию. Гарантия аннулируется при использовании в двигателях."
 	max_integrity = 250
 	armor = list(MELEE = 0, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, BIO = 100, FIRE = 80, ACID = 10)

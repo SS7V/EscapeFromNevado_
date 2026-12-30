@@ -1,6 +1,6 @@
 /obj/machinery/door/poddoor
-	name = "blast door"
-	desc = "A heavy duty blast door that opens mechanically."
+	name = "противовзрывная дверь"
+	desc = "Массивная дверь, которая открывается механически и защищает от взрывной волны."
 	icon = 'icons/obj/doors/blastdoor.dmi'
 	icon_state = "closed"
 	var/id = 1

@@ -1,7 +1,7 @@
 /obj/item/organ/ears
-	name = "ear"
+	name = "ухо"
 	icon_state = "ears"
-	desc = "There are three parts to the ear. Inner, middle and outer. Only one of these parts should be normally visible."
+	desc = "У уха три части: внутренняя, средняя и наружная. В норме видна только одна из них."
 
 	dna_block = DNA_EARS_BLOCK
 	mutantpart_key = "ears"

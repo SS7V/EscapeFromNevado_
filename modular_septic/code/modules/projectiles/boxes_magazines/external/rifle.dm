@@ -35,7 +35,7 @@
 	icon_state = "[base_icon_state]-[CEILING(ammo_count(), 5)]"
 
 /obj/item/ammo_box/magazine/a545
-	name = "Abyss-Platform universal magazine (5.45x39)"
+	name = "Универсальный магазин платформы Abyss (5,45×39)"
 	icon = 'modular_septic/icons/obj/items/ammo/rifle.dmi'
 	icon_state = "abrifle"
 	base_icon_state = "abrifle"
@@ -64,7 +64,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 30 : 0]"
 
 /obj/item/ammo_box/magazine/a49234g11
-	name = "Unwieldly O Guloseim magazine (4.92x34mm)"
+	name = "магазин O Guloseim (4,92×34 мм)"
 	icon = 'modular_septic/icons/obj/items/ammo/rifle.dmi'
 	icon_state = "grifle"
 	base_icon_state = "grifle"
@@ -80,7 +80,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 55 : 0]"
 
 /obj/item/ammo_box/magazine/a556steyr
-	name = "Advanced Combat Rifle annular-primed flechette magazine (5.56×45mm)"
+	name = "кольцевой магазин для штурмовой винтовки с дротиковыми снарядами (5,56×45 мм)"
 	icon = 'modular_septic/icons/obj/items/ammo/rifle.dmi'
 	icon_state = "urifle"
 	base_icon_state = "urifle"
@@ -98,7 +98,7 @@
 	icon_state = "[base_icon_state]-[ammo_count() ? 24 : 0]"
 
 /obj/item/ammo_box/magazine/a762svd
-	name = "Lampiao marksman rifle magazine (7.62x54R)"
+	name = "Магазин марксманской винтовки Lampiao (7,62×54R)"
 	icon = 'modular_septic/icons/obj/items/ammo/rifle.dmi'
 	icon_state = "svd"
 	base_icon_state = "svd"

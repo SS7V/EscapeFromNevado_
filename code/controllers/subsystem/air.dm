@@ -78,14 +78,19 @@ SUBSYSTEM_DEF(air)
 
 /datum/controller/subsystem/air/Initialize(timeofday)
 	map_loading = FALSE
-	simulation_disabled = CONFIG_GET(flag/disable_atmos)
+	// Tanks and other sealed mixtures still use reactions independently of the map.
+	gas_reactions = init_gas_reactions()
 	if(simulation_disabled)
 		can_fire = FALSE
-		for(var/obj/machinery/atmospherics/machine as anything in rebuild_queue)
-			machine.rebuilding = FALSE
+		// Compiled map objects can register from New() before world/New loads config.
+		for(var/obj/machinery/machine as anything in atmos_machinery)
+			machine.atmos_processing = FALSE
+		atmos_machinery.Cut()
+		for(var/obj/machinery/atmospherics/queued as anything in rebuild_queue)
+			queued.rebuilding = FALSE
 		rebuild_queue.Cut()
-		log_world("Atmospheric simulation disabled by DISABLE_ATMOS.")
-	gas_reactions = init_gas_reactions()
+		log_world("Atmospheric simulation and map setup disabled by DISABLE_ATMOS.")
+		return ..()
 
 	setup_allturfs()
 	setup_atmos_machinery()
@@ -431,6 +436,8 @@ SUBSYSTEM_DEF(air)
 
 ///Removes a turf from processing, and causes its excited group to clean up so things properly adapt to the change
 /datum/controller/subsystem/air/proc/remove_from_active(turf/open/T)
+	if(simulation_disabled)
+		return
 	active_turfs -= T
 	if(currentpart == SSAIR_ACTIVETURFS)
 		currentrun -= T
@@ -598,6 +605,8 @@ GLOBAL_LIST_EMPTY(colored_images)
 		GLOB.colored_images += shiny
 
 /datum/controller/subsystem/air/proc/setup_template_machinery(list/atmos_machines)
+	if(simulation_disabled)
+		return
 	var/obj/machinery/atmospherics/AM
 	for(var/A in 1 to atmos_machines.len)
 		AM = atmos_machines[A]
@@ -648,7 +657,7 @@ GLOBAL_LIST_EMPTY(colored_images)
  * * machine - The machine to start processing. Can be any /obj/machinery.
  */
 /datum/controller/subsystem/air/proc/start_processing_machine(obj/machinery/machine)
-	if(machine.atmos_processing)
+	if(simulation_disabled || machine.atmos_processing)
 		return
 	machine.atmos_processing = TRUE
 	atmos_machinery += machine
@@ -731,6 +740,8 @@ GLOBAL_LIST_EMPTY(colored_images)
 			usr.forceMove(target)
 			usr.update_parallax_contents()
 		if("toggle-freeze")
+			if(simulation_disabled)
+				return FALSE
 			can_fire = !can_fire
 			return TRUE
 		if("toggle_show_group")

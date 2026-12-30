@@ -202,7 +202,7 @@
 	//If an extinguisher made our fire smaller, dont spread, else it's too hard to put out
 	if(fire_state == old_state)
 		var/turf/adjacent_cell //faster declaration
-		for(var/neighbor in my_turf.atmos_adjacent_turfs)
+		for(var/neighbor in my_turf.atmos_neighbors())
 			adjacent_cell = neighbor
 			if(adjacent_cell.liquids && !adjacent_cell.liquids.fire_state && adjacent_cell.liquids.check_fire(TRUE))
 				SSliquids.processing_fire[adjacent_cell] = TRUE
@@ -405,7 +405,7 @@
 			var/turf/dest_turf
 			var/last_height = liquid_height
 			var/turf/adjacent_cell //faster declaration
-			for(var/neighbor in my_turf.atmos_adjacent_turfs)
+			for(var/neighbor in my_turf.atmos_neighbors())
 				adjacent_cell = neighbor
 				//Automatic winner
 				if(!adjacent_cell.liquids)

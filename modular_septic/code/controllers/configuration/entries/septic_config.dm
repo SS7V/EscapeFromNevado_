@@ -1,6 +1,6 @@
 /**
-  * Disables periodic atmospheric simulation while keeping map gas mixtures
-  * and machinery initialization available. Requires a server restart.
+  * Skips atmospheric simulation and map-wide air and pipe setup.
+  * Tile gas mixtures and on-demand adjacency remain available. Requires a restart.
   */
 /datum/config_entry/flag/disable_atmos
 	config_entry_value = 1

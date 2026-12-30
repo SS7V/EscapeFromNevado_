@@ -58,6 +58,12 @@
 	///The bitflag that's being checked on ventcrawling. Default is to allow ventcrawling and seeing pipes.
 	var/vent_movement = VENTCRAWL_ALLOWED | VENTCRAWL_CAN_SEE
 
+// SSmachines also ticks scrubbers, heat exchangers and gas miners independently of SSair.
+/obj/machinery/atmospherics/begin_processing()
+	if(SSair.simulation_disabled && !istype(src, /obj/machinery/atmospherics/components/unary/cryo_cell) && !istype(src, /obj/machinery/atmospherics/components/unary/hypertorus/core))
+		return
+	return ..()
+
 /obj/machinery/atmospherics/LateInitialize()
 	. = ..()
 	update_name()
@@ -456,6 +462,9 @@
 		pipe_color = obj_color
 	update_name()
 	set_piping_layer(set_layer)
+	if(SSair.simulation_disabled)
+		update_appearance()
+		return
 	atmos_init()
 	var/list/nodes = pipeline_expansion()
 	for(var/obj/machinery/atmospherics/A in nodes)

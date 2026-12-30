@@ -7,6 +7,8 @@
 	var/static/list/pass_on = list(COMSIG_TURF_EXPOSE = /atom/proc/check_atmos_process)
 
 /datum/element/atmos_sensitive/Attach(datum/target, mapload)
+	if(SSair.simulation_disabled)
+		return
 	if(!isatom(target)) //How
 		return ELEMENT_INCOMPATIBLE
 	var/atom/to_track = target
@@ -20,6 +22,8 @@
 	return ..()
 
 /datum/element/atmos_sensitive/Detach(datum/source)
+	if(SSair.simulation_disabled)
+		return
 	var/atom/us = source
 	us.RemoveElement(/datum/element/connect_loc, pass_on)
 	if(us.flags_1 & ATMOS_IS_PROCESSING_1)
@@ -37,6 +41,8 @@
 
 /atom/proc/check_atmos_process(datum/source, datum/gas_mixture/air, exposed_temperature)
 	SIGNAL_HANDLER
+	if(SSair.simulation_disabled)
+		return
 	if(should_atmos_process(air, exposed_temperature))
 		if(flags_1 & ATMOS_IS_PROCESSING_1)
 			return

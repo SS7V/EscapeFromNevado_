@@ -69,7 +69,7 @@
 			if(istype(movable_in_turf, /obj/structure/cable))
 				cables += movable_in_turf
 				continue
-			if(istype(movable_in_turf, /obj/machinery/atmospherics))
+			if(!SSair.simulation_disabled && istype(movable_in_turf, /obj/machinery/atmospherics))
 				atmos_machines += movable_in_turf
 
 	// Not sure if there is some importance here to make sure the area is in z
@@ -139,6 +139,7 @@
 		var/turf/turf_to_disable = L
 		SSair.remove_from_active(turf_to_disable) //stop processing turfs along the border to prevent runtimes, we return it in initTemplateBounds()
 		turf_to_disable.atmos_adjacent_turfs?.Cut()
+		turf_to_disable.atmos_adjacency_ready = FALSE
 
 	// Accept cached maps, but don't save them automatically - we don't want
 	// ruins clogging up memory for the whole round.

@@ -3,7 +3,7 @@
 ## Enable/disable FoV
 USE_FIELD_OF_VISION
 
-## Disable atmospheric simulation. Set DISABLE_ATMOS 0 and restart to enable it.
+## Skip atmospheric simulation, map-wide air setup and pipe networks. Set DISABLE_ATMOS 0 and restart to enable it.
 DISABLE_ATMOS 1
 
 ## Speed buff from sprinting

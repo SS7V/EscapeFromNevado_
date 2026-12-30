@@ -41,6 +41,8 @@ GLOBAL_VAR(restart_counter)
 	InitTgs()
 
 	config.Load(params[OVERRIDE_CONFIG_DIRECTORY_PARAMETER])
+	// Read before map atoms register machinery and exposure handlers.
+	SSair.simulation_disabled = CONFIG_GET(flag/disable_atmos)
 
 	//SEPTIC EDIT BEGIN
 	generate_selectable_species()

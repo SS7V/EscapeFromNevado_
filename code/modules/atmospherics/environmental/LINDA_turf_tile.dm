@@ -341,6 +341,8 @@
 //////////////////////////SPACEWIND/////////////////////////////
 
 /turf/open/proc/consider_pressure_difference(turf/target_turf, difference)
+	if(SSair.simulation_disabled)
+		return
 	SSair.high_pressure_delta |= src
 	if(difference > pressure_difference)
 		pressure_direction = get_dir(src, target_turf)
@@ -612,7 +614,7 @@ Then we space some of our heat, and think about if we should stop conducting.
 
 ///Should we attempt to superconduct?
 /turf/proc/consider_superconductivity(starting)
-	if(!thermal_conductivity)
+	if(SSair.simulation_disabled || !thermal_conductivity)
 		return FALSE
 
 	SSair.active_super_conductivity |= src

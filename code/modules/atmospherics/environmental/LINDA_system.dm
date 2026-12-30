@@ -49,7 +49,17 @@
 /atom/movable/proc/block_superconductivity() // objects that block air and don't let superconductivity act
 	return FALSE
 
-/turf/proc/immediate_calculate_adjacent_turfs()
+// A neighbour can insert one reciprocal edge before this turf has been scanned.
+/turf/var/atmos_adjacency_ready = FALSE
+
+/// Shared read-only adjacency for smoke, liquids and pollution without a world sweep.
+/turf/proc/atmos_neighbors()
+	if(SSair.simulation_disabled && !atmos_adjacency_ready)
+		immediate_calculate_adjacent_turfs(notify_pollution = FALSE)
+	return atmos_adjacent_turfs
+
+/turf/proc/immediate_calculate_adjacent_turfs(notify_pollution = TRUE)
+	atmos_adjacency_ready = TRUE
 	var/canpass = CANATMOSPASS(src, src)
 	var/canvpass = CANVERTICALATMOSPASS(src, src)
 	for(var/direction in GLOB.cardinals_multiz)
@@ -71,7 +81,8 @@
 	src.atmos_adjacent_turfs = atmos_adjacent_turfs
 	//SEPTIC EDIT BEGIN
 	//Atmos adjacency could unlock/block adjacent pollutants, this is dirty flags anyway so its fine having it here
-	update_adjacent_pollution()
+	if(notify_pollution)
+		update_adjacent_pollution()
 	//SEPTIC EDIT END
 
 /**
@@ -80,11 +91,7 @@
  * air with both of the related adjacent cardinal tiles
 **/
 /turf/proc/get_atmos_adjacent_turfs(alldir = 0)
-	var/adjacent_turfs
-	if (atmos_adjacent_turfs)
-		adjacent_turfs = atmos_adjacent_turfs.Copy()
-	else
-		adjacent_turfs = list()
+	var/list/adjacent_turfs = atmos_neighbors()?.Copy() || list()
 
 	if (!alldir)
 		return adjacent_turfs
@@ -97,9 +104,10 @@
 		if(!checked_turf)
 			continue
 
+		var/list/checked_neighbors = checked_turf.atmos_neighbors()
 		for (var/check_direction in GLOB.cardinals_multiz)
 			var/turf/secondary_turf = get_step(checked_turf, check_direction)
-			if(!checked_turf.atmos_adjacent_turfs || !checked_turf.atmos_adjacent_turfs[secondary_turf])
+			if(!checked_neighbors || !checked_neighbors[secondary_turf])
 				continue
 
 			if (adjacent_turfs[secondary_turf])
@@ -129,6 +137,8 @@
 /turf/air_update_turf(update = FALSE, remove = FALSE)
 	if(update)
 		immediate_calculate_adjacent_turfs()
+	if(SSair.simulation_disabled)
+		return
 	if(remove)
 		SSair.remove_from_active(src)
 	else

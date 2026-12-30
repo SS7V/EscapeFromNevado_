@@ -5,7 +5,7 @@
 
 /obj/item/reagent_containers/hypospray/medipen/retractible/blacktar
 	name = "Captagon medipen"
-	desc = "Black Tar Heroin, highly dangerous on overdose. Injects using the left vial."
+	desc = "Героин «Чёрная смола», крайне опасен при передозировке. Вводится из левой ампулы."
 	icon = 'modular_septic/icons/obj/items/syringe.dmi'
 	icon_state = "captagon"
 	base_icon_state = "captagon"

@@ -14,7 +14,7 @@
 
 
 /obj/item/modular_computer/laptop/preset/civilian
-	desc = "A low-end laptop often used for personal recreation."
+	desc = "Недорогой ноутбук, который часто используют для развлечений."
 
 
 /obj/item/modular_computer/laptop/preset/civilian/install_programs()

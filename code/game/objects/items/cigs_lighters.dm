@@ -670,7 +670,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /////////
 /obj/item/lighter
 	name = "\improper Zippo lighter"
-	desc = "The zippo."
+	desc = "Зажигалка «Зиппо»."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "zippo"
 	inhand_icon_state = "zippo"

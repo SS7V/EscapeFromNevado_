@@ -1,5 +1,5 @@
 /obj/item/clothing/mask/breath
-	desc = "A close-fitting mask that can be connected to an air supply."
+	desc = "Плотно прилегающая маска, которую можно подключить к подаче воздуха."
 	name = "breath mask"
 	icon_state = "breath"
 	inhand_icon_state = "m_mask"

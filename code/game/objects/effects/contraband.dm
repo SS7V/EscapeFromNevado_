@@ -232,7 +232,7 @@
 
 /obj/structure/sign/poster/contraband/smoke
 	name = "Smoke"
-	desc = "A poster advertising a rival corporate brand of cigarettes."
+	desc = "Плакат рекламирует сигареты конкурирующей корпорации."
 	icon_state = "poster7"
 
 /obj/structure/sign/poster/contraband/grey_tide

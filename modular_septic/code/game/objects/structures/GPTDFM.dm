@@ -47,7 +47,7 @@ GLOBAL_LIST_EMPTY(denominator_exiterporter)
 
 /obj/structure/gptdfm/exit
 	name = "An Escape from Nevado"
-	desc = "GTFO!"
+	desc = "Вали отсюда!"
 
 /obj/structure/gptdfm/exit/Initialize(mapload)
 	. = ..()

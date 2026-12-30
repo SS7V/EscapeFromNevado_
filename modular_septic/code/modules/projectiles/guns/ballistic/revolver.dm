@@ -94,7 +94,7 @@
 // NAMBU REVOLVER
 /obj/item/gun/ballistic/revolver/nova
 	name = "\improper Nova Seguranca M62 revolver"
-	desc = "A stained, antique revolver with an unknown insignia on the side."
+	desc = "Пятнистый старинный револьвер с неизвестной эмблемой на боку."
 	icon_state = "newnambu"
 	semi_auto = FALSE
 	base_icon_state = "newnambu"

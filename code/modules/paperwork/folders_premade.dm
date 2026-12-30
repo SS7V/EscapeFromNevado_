@@ -14,7 +14,7 @@
 	bg_color = "#b88f3d"
 
 /obj/item/folder/white
-	desc = "A white folder."
+	desc = "Белая папка."
 	icon_state = "folder_white"
 	bg_color = "#d9d9d9"
 

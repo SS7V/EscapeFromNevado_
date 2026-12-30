@@ -2,7 +2,7 @@
 #define PAPER_OVERLAY_PIXEL_SHIFT 2
 /obj/item/paper_bin
 	name = "paper bin"
-	desc = "Contains all the paper you'll never need."
+	desc = "Вся бумага, которая тебе никогда не понадобится."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "paper_bin0"
 	inhand_icon_state = "sheet-metal"

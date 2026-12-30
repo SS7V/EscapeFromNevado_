@@ -120,7 +120,7 @@
 // ===== CARGO CHAT CONSOLES =====
 /obj/machinery/modular_computer/console/preset/cargochat
 	name = "cargo chatroom console"
-	desc = "A stationary computer. This one comes preloaded with a chatroom for your cargo requests."
+	desc = "Стационарный компьютер с предустановленным чатом для заявок в отдел снабжения."
 	///chat client installed on this computer, just helpful for linking all the computers
 	var/datum/computer_file/program/chatclient/chatprogram
 

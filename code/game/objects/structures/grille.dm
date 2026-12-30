@@ -3,7 +3,7 @@
 
 /obj/structure/grille
 	name = "grille"
-	desc = "A flimsy framework of iron rods."
+	desc = "Хлипкая решётка из железных прутьев."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "grille"
 	base_icon_state = "grille"

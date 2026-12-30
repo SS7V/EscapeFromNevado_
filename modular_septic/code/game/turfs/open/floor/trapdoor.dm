@@ -1,6 +1,6 @@
 /turf/open/floor/trapdoor
 	name = "trapdoor"
-	desc = "Watch the FUCK out!"
+	desc = "СМОТРИ, БЛЯДЬ, ПОД НОГИ!"
 	icon = 'modular_septic/icons/turf/floors.dmi'
 	icon_state = "trapdoor"
 	base_icon_state = "trapdoor"

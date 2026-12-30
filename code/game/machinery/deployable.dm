@@ -63,7 +63,7 @@
 
 /obj/structure/barricade/wooden
 	name = "wooden barricade"
-	desc = "This space is blocked off by a wooden barricade."
+	desc = "Проход перекрыт деревянной баррикадой."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "woodenbarricade"
 	bar_material = WOOD

@@ -16,7 +16,7 @@
 // RUGER MKIV
 /obj/item/gun/ballistic/automatic/pistol
 	name = "\improper Plinker pistol"
-	desc = "A small, easily concealable 9mm handgun. Has a threaded barrel for suppressors."
+	desc = "Небольшой пистолет калибра 9 мм, который легко спрятать. Ствол с резьбой под глушитель."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "ruger"
 	base_icon_state = "ruger"
@@ -47,8 +47,8 @@
 // BERETTA 69R
 /obj/item/gun/ballistic/automatic/pistol/aps
 	name = "\improper 69R machine pistol"
-	desc = "A machine pistol made by some crazy italians, capable of shooting in 3-round bursts. \
-		Uses 9mm ammo. Has a threaded barrel for suppressors."
+	desc = "Автоматический пистолет, созданный какими-то чокнутыми итальянцами. Стреляет очередями по три выстрела. \
+		Использует патроны калибра 9 мм. Ствол с резьбой под глушитель."
 	fire_sound = 'modular_septic/sound/weapons/guns/pistol/aps.ogg'
 	suppressed_sound = list(
 		'modular_septic/sound/weapons/guns/pistol/glock_suppressed1.wav', \
@@ -85,7 +85,7 @@
 // M1911
 /obj/item/gun/ballistic/automatic/pistol/m1911
 	name = "\improper Cold 1911"
-	desc = "A classical copy of a antique design, even centuries later is efficient for close-quarter combat and self-defence at the cost of magazine capacity."
+	desc = "Копия старой доброй классики. Прошли века, а для ближнего боя и самообороны он всё ещё хорош. Вот только магазин маловат."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "m1911"
 	base_icon_state = "m1911"
@@ -105,7 +105,7 @@
 // USP
 /obj/item/gun/ballistic/automatic/pistol/cortes //corruptable gun
 	name = "\improper Cortes .45"
-	desc = "A lavish pistol for a lavish life."
+	desc = "Роскошный пистолет для роскошной жизни."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "USP"
 	base_icon_state = "USP"
@@ -162,7 +162,7 @@
 		to_chat(inborn, span_notice("I have corrupted the [src]."))
 		playsound(src, 'modular_septic/sound/heart/inborn_combatcocktail.ogg', 80, FALSE)
 		name = "\improper Cortraxx .45"
-		desc = "A lavish pistol for a lavish life. <span class='boldwarning'>It has been corrupted.</span>"
+		desc = "Роскошный пистолет для роскошной жизни. <span class='boldwarning'>Он осквернён.</span>"
 		icon_state = "USP_corrupted"
 		base_icon_state = "USP_corrupted"
 		update_appearance(UPDATE_ICON)
@@ -177,8 +177,8 @@
 // STI 2011 COMBAT MASTER
 /obj/item/gun/ballistic/automatic/pistol/combatmaster
 	name = "\improper Frag Master 2511"
-	desc = "An expensive, reliable handgun with a large magazine capacity. \
-			Very similar to the Cold 1911, but chambered in 9mm and made with modern materials such as a polymer handle and titanium frame."
+	desc = "Дорогой и надёжный пистолет с вместительным магазином. \
+			Очень похож на Cold 1911, но рассчитан на патроны 9 мм и сделан из современных материалов: полимерная рукоять, титановая рамка."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "combatmaster"
 	base_icon_state = "combatmaster"
@@ -203,7 +203,7 @@
 // GLOCK-17
 /obj/item/gun/ballistic/automatic/pistol/glock17
 	name = "\improper Gosma-17 9mm pistol"
-	desc = "A chunky pistol often accompanied with the screams of thugs."
+	desc = "Увесистая пушка. К выстрелам часто прилагаются вопли головорезов."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "glock"
 	base_icon_state = "glock"
@@ -231,8 +231,8 @@
 // WALTHER PPK
 /obj/item/gun/ballistic/automatic/pistol/ppk
 	name = "\improper Bombeiro 22lr pistol"
-	desc = "The Walter Bomberio pistol is a reliable, easily concealable 22lr pistol. \
-			Doesn't pack too much of a punch, but was famously used by a british secret agent."
+	desc = "Walter Bombeiro — надёжный пистолет под .22 LR. Его легко спрятать. \
+			Бьёт не слишком сильно, зато прославился благодаря британскому секретному агенту."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	icon_state = "ppk"
 	base_icon_state = "ppk"
@@ -265,8 +265,8 @@
 // "DEAGLE"
 /obj/item/gun/ballistic/automatic/pistol/aniquilador
 	name = "\improper Aniquilador .50 LE Anti-Personnel Firearm"
-	desc = "A very rare firearm that can be found within experimental military bases, comes loaded with .50 LE, Living Exterminator rounds. \
-		Feeling the gun in your hand, he never stops nervously shaking and vibrating until you aim down the sights at a living being."
+	desc = "Очень редкое оружие, которое можно найти на экспериментальных военных базах. Заряжено патронами .50 LE — Living Exterminator. \
+		В руке пистолет нервно дрожит. Успокаивается, только когда берёшь на мушку что-то живое."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/pistol_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/pistol_righthand.dmi'
@@ -322,7 +322,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/john
 	name = "\improper John .50 AE Pistol"
-	desc = "Who's that? Oh It's just John, don't worry. It's a plinking pistol."
+	desc = "Кто это? А, да это просто Джон, не переживай. Пистолет для развлекательной стрельбы."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/pistol_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/pistol_righthand.dmi'
@@ -348,8 +348,8 @@
 
 /obj/item/gun/ballistic/automatic/pistol/pm9
 	name = "\improper PM9 Evil Gun"
-	desc = "This is a strown together pack of metal that has just enough things touching eachother in the certain way to not burst in your hands when you fire. \
-	A unholy abomination, a devious, godforsaken handgun. Use it with care."
+	desc = "Куча кое-как собранного металла, где детали соприкасаются ровно так, чтобы пистолет не разорвало у тебя в руках при выстреле. \
+	Нечестивое отродье, коварный проклятый пистолет. Обращайся с ним осторожно."
 	icon = 'modular_septic/icons/obj/items/guns/pistol.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/pistol_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/pistol_righthand.dmi'

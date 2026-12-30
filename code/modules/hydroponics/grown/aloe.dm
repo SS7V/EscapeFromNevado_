@@ -2,7 +2,7 @@
 // aloe
 /obj/item/seeds/aloe
 	name = "pack of aloe seeds"
-	desc = "These seeds grow into aloe."
+	desc = "Из этих семян вырастает алоэ."
 	icon_state = "seed-aloe"
 	species = "aloe"
 	plantname = "Aloe"

@@ -29,7 +29,7 @@
 
 /obj/item/ammo_casing/a500
 	name = ".500 magnum bullet casing"
-	desc = "A .500 magnum bullet casing."
+	desc = "Гильза патрона .500 Magnum."
 	icon_state = "c357"
 	base_icon_state = "c357"
 	caliber = CALIBER_500

@@ -155,7 +155,7 @@ GLOBAL_VAR_INIT(fscpassword, generate_password())
 
 /mob/living/simple_animal/hostile/nanotrasen/ranged/assault
 	name = "Nanotrasen Assault Officer"
-	desc = "Nanotrasen Assault Officer. Contact CentCom if you saw him on your station. Prepare to die, if you've been found near Syndicate property."
+	desc = "Штурмовик «Нанотрейзен». Если увидишь его на станции, свяжись с ЦентКомом. Если тебя заметили рядом с имуществом Синдиката — готовься умереть."
 	icon_state = "nanotrasenrangedassault"
 	icon_living = "nanotrasenrangedassault"
 	icon_dead = null

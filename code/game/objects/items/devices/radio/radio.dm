@@ -6,7 +6,7 @@
 	icon_state = "walkietalkie"
 	inhand_icon_state = "walkietalkie"
 	worn_icon_state = "radio"
-	desc = "A basic handheld radio that communicates with local telecommunication networks."
+	desc = "Простая портативная рация для связи с местными телекоммуникационными сетями."
 	dog_fashion = /datum/dog_fashion/back
 
 	flags_1 = CONDUCT_1

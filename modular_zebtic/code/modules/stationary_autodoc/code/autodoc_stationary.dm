@@ -2,7 +2,7 @@
 
 /obj/structure/autodoc
 	name = "Autodoc"
-	desc = "A healing machine"
+	desc = "Лечебная машина"
 	icon = 'modular_zebtic/code/modules/stationary_autodoc/icons/autodoc.dmi'
 	icon_state = "autodoc"
 

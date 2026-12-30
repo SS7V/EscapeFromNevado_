@@ -45,7 +45,7 @@
 // Original icon ported from Eris(?) and updated to work here.
 /obj/structure/chair/sofa/corp
 	name = "sofa"
-	desc = "Soft and cushy."
+	desc = "Мягкий и уютный."
 	icon_state = "corp_sofamiddle"
 
 /obj/structure/chair/sofa/corp/left

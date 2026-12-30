@@ -534,7 +534,7 @@
  */
 /obj/structure/table/reinforced
 	name = "reinforced table"
-	desc = "A reinforced version of the four legged table."
+	desc = "Усиленная версия стола на четырёх ножках."
 	icon = 'icons/obj/smooth_structures/reinforced_table.dmi'
 	icon_state = "table-0"
 	base_icon_state = "table"

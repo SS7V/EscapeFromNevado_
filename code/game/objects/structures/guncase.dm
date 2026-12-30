@@ -126,7 +126,7 @@
 
 /obj/structure/guncase/shotgun
 	name = "shotgun locker"
-	desc = "A locker that holds shotguns."
+	desc = "Шкаф для дробовиков."
 	case_type = "shotgun"
 	gun_category = /obj/item/gun/ballistic/shotgun
 

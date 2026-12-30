@@ -2,7 +2,7 @@
 
 /obj/structure/closet/crate/secure/loot
 	name = "abandoned crate"
-	desc = "What could be inside?"
+	desc = "Что же там внутри?"
 	icon_state = "securecrate"
 	integrity_failure = 0 //no breaking open the crate
 	var/code = null

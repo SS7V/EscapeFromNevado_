@@ -1,6 +1,6 @@
 /turf/open/floor/low_wall
 	name = "low wall"
-	desc = "A frame section to place a window on top."
+	desc = "Секция каркаса для установки окна сверху."
 	icon = 'modular_septic/icons/turf/tall/walls/low_walls/metal.dmi'
 	frill_icon = null // we dont have a frill, our window does!
 	icon_state = "low_wall-0"

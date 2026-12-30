@@ -14,7 +14,7 @@
 
 /obj/item/shrapnel/bullet
 	name = "bullet shrapnel"
-	desc = "A bullet that got inside of someone, then came out."
+	desc = "Пуля, которая вошла в кого-то, а потом вышла."
 	icon = 'modular_septic/icons/obj/items/shrapnel.dmi'
 	icon_state = "bullet_shrapnel"
 	base_icon_state = "bullet_shrapnel"

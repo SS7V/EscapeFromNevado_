@@ -28,7 +28,7 @@
 
 /obj/structure/landmine
 	name = "landmine"
-	desc = "If you step on this you'll probably fucking die."
+	desc = "Если на это наступить, ты, скорее всего, сдохнешь."
 	icon = 'modular_zebtic/code/modules/is12_mines/sprites/warfare.dmi'
 	icon_state = "mine"
 	anchored = TRUE

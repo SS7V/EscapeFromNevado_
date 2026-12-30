@@ -252,7 +252,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 
 /obj/item/shard
 	name = "shard"
-	desc = "A nasty looking shard of glass."
+	desc = "Мерзкий на вид осколок стекла."
 	icon = 'icons/obj/shards.dmi'
 	icon_state = "large"
 	w_class = WEIGHT_CLASS_TINY

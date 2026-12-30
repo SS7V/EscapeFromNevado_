@@ -13,7 +13,7 @@
  */
 /obj/item/tank/internals/oxygen
 	name = "oxygen tank"
-	desc = "A tank of oxygen, this one is blue."
+	desc = "Баллон с кислородом. Этот — синий."
 	icon_state = "oxygen"
 	tank_holder_icon_state = "holder_oxygen"
 	distribute_pressure = TANK_DEFAULT_RELEASE_PRESSURE

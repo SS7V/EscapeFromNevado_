@@ -148,7 +148,7 @@ GLOBAL_LIST_EMPTY(bodycontainers) //Let them act as spawnpoints for revenants an
  */
 /obj/structure/bodycontainer/morgue
 	name = "morgue"
-	desc = "Used to keep bodies in until someone fetches them. Now includes a high-tech alert system."
+	desc = "Здесь хранят тела, пока за ними кто-нибудь не придёт. Теперь оснащён современной системой оповещения."
 	icon_state = "morgue1"
 	dir = EAST
 	/// Whether or not this morgue beeps to alert parameds of revivable corpses.

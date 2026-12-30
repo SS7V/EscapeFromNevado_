@@ -4,7 +4,7 @@
 
 /obj/item/storage/belt/military/itobe
 	name = "darkened shoulder rig"
-	desc = "A set of webbings that hang across the waist to the shoulder to store various small items and ammo."
+	desc = "Разгрузочная система, которая проходит от пояса через плечо и позволяет носить мелкие вещи и боеприпасы."
 	icon = 'modular_septic/icons/obj/clothing/belts.dmi'
 	icon_state = "itobe_belt"
 	worn_icon = 'modular_septic/icons/mob/clothing/belt.dmi'

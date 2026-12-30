@@ -64,7 +64,7 @@
 /obj/item/stack/package_wrap
 	name = "package wrapper"
 	singular_name = "wrapping sheet"
-	desc = "You can use this to wrap items in."
+	desc = "Этим можно оборачивать предметы."
 	icon = 'icons/obj/stack_objects.dmi'
 	icon_state = "deliveryPaper"
 	item_flags = NOBLUDGEON

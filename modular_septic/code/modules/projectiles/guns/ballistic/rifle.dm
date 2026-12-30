@@ -32,7 +32,7 @@
 
 /obj/item/gun/ballistic/automatic/remis/abyss/warfare/m545
 	name = "\improper Peacekeeper 545"
-	desc = "Named nicknamed for the type of PMC armies that are generally found carrying them."
+	desc = "«Миротворец». Прозвали так по роду занятий тех ЧВК, у которых эта винтовка на вооружении."
 	worn_icon_state = "inverno"
 	inhand_icon_state = "m4"
 	icon_state = "m4"
@@ -52,7 +52,7 @@
 
 /obj/item/gun/ballistic/automatic/remis/abyss/warfare/m545/ak
 	name = "\improper Eclipse 545"
-	desc = "Often found on... less than scrupulous PMC groups."
+	desc = "Такие часто носят бойцы ЧВК с… сомнительной репутацией."
 	inhand_icon_state = "ak"
 	icon_state = "ak"
 	base_icon_state = "ak"
@@ -71,7 +71,7 @@
 
 /obj/item/gun/ballistic/automatic/remis/winter
 	name = "\improper Inverno Genocídio NK-49 Assault Rifle"
-	desc = "Inverno Genocídio, 'Winter Genocide' Assault Rifle firing in 5.56. Used by Ordin- Ordinat... ORDINATORS KILL THIS BASTARD!"
+	desc = "Штурмовая винтовка Inverno Genocídio — «Зимний геноцид», калибр 5,56 мм. Ею вооружены ордин… ординат… ОРДИНАТОРЫ, УБЕЙТЕ ЭТОГО УБЛЮДКА!"
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_righthand.dmi'
@@ -120,8 +120,8 @@
 //Darkworld Gun
 /obj/item/gun/ballistic/automatic/remis/abyss
 	name = "\improper Abyss Armaments Due Diligence"
-	desc = "The double D as it's sometimes caused. Produced before the great war, but very resiliant. \
-		The muzzle brake seems to be compatable with noise suppressors! So good."
+	desc = "Её иногда называют «двойной D». Выпущена до Великой войны, но очень живучая. \
+		Похоже, на дульный тормоз можно установить глушитель! Вот это да."
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_righthand.dmi'
@@ -188,8 +188,8 @@
 
 /obj/item/gun/ballistic/automatic/remis/g11
 	name = "\improper Kh11 4.92x34mm Assault Rifle"
-	desc = "An almost sci-fi designed rifle with a complex mechanism on the inside. \
-	It was rumored in the past that the HRE was making a rifle that could be shot without casings being left behind, this chunky firearm is their sucess story."
+	desc = "Винтовка как из фантастического фильма. Внутри — хитроумная механика. \
+	Когда-то ходили слухи, что HRE разрабатывает винтовку, не оставляющую гильз. Судя по этой увесистой штуковине, у них получилось."
 	icon = 'modular_septic/icons/obj/items/guns/40x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_righthand.dmi'
@@ -250,8 +250,8 @@
 
 /obj/item/gun/ballistic/automatic/remis/steyr
 	name = "\improper Selo-Selo ACR Prototype Flechette-Firing Assault Rifle"
-	desc = "A unique firearm that practically consists of one large piece with a barrel ran through the whole gun. Fires in steel-SCF Flechettes. \
-		If you look hard enough, the entire gun seems to vibrate, and shake. It's almost like It's alive."
+	desc = "Почти вся винтовка сделана из одного куска, а ствол проходит через неё насквозь. Стреляет стальными оперёнными стреловидными снарядами SCF. \
+		Если присмотреться, кажется, будто вся винтовка дрожит и вибрирует. Словно она живая."
 	gender = FEMALE
 	icon = 'modular_septic/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
@@ -345,8 +345,8 @@
 // 7.62x54R Lampiao sniper-rifle
 /obj/item/gun/ballistic/automatic/remis/svd
 	name = "\proper Judgement semi-automatic designated marksman rifle"
-	desc = "A Judgement sniper-rifle firing in 7.62x54R, the design allows for comfortable medium and long range combat, and unconventional, but effective CQC against armored targets. \
-	 Has a dovetail mount for a PSO-1M2-1 4x24 scope and a threaded barrel for a sound-suppressor. "
+	desc = "Снайперская винтовка Judgement под патрон 7.62x54R. Удобна на средних и дальних дистанциях. Вблизи против бойца в броне — выбор странный, но на удивление удачный. \
+	Под прицел PSO-1M2-1 4x24 есть крепление «ласточкин хвост». На стволе резьба под глушитель."
 	icon = 'modular_septic/icons/obj/items/guns/64x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_righthand.dmi'
@@ -422,7 +422,7 @@
 
 /obj/item/gun/ballistic/rifle/boltaction/remis/federson
 	name = "\improper Dreaderson \"Brass Rain\" bolt-action rifle"
-	desc = "A bolt-action rifle capable of piercing through armor, and making accurate shots even at a range. It's cursed by having It's own cartridge unfortunately, .276 Dreaderson."
+	desc = "Винтовка с продольно-скользящим затвором, пробивающая броню и позволяющая точно стрелять даже на большой дистанции. Одно проклятие — патрон у неё свой, .276 Dreaderson."
 	icon_state = "pedersen"
 	base_icon_state = "pedersen"
 	inhand_icon_state = "pedersen"
@@ -441,7 +441,7 @@
 //G36
 /obj/item/gun/ballistic/automatic/remis/g36
 	name = "\improper Perdedor 5.56 Void International Assault Rifle"
-	desc = "A sort-of melty, sort-of chocolately 5.56 assault rifle that has the appearance of something that would be easily churned and poured over toast or seafood."
+	desc = "Штурмовая винтовка калибра 5,56 мм. Вроде шоколадная, вроде уже подтаяла. Так и хочется намазать её на тост или полить ею морепродукты."
 	icon = 'modular_septic/icons/obj/items/guns/64x32.dmi'
 	lefthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/obj/items/guns/inhands/rifle_righthand.dmi'

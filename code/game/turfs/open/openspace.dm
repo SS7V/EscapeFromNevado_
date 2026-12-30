@@ -13,7 +13,7 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 
 /turf/open/openspace
 	name = "open space"
-	desc = "Watch your step!"
+	desc = "Смотри под ноги!"
 	icon_state = "invisible"
 	baseturfs = /turf/open/openspace
 	can_atmos_pass_vertical = ATMOS_PASS_YES

@@ -58,7 +58,7 @@
 
 /obj/item/ammo_casing/shotgun/bolas/buckshot
 	name = "Estuprador-3 4 guage buckshot"
-	desc = "A 4 guage anti-personel buckshot shell for the sole purpose of completely fucking obliterating soft tissue from close range."
+	desc = "Картечь 4-го калибра против личного состава. Единственное предназначение — в упор к чертям разнести мягкие ткани."
 	icon_state = "8gauge"
 	base_icon_state = "8gauge"
 	world_icon_state = "8gshell"

@@ -1,6 +1,6 @@
 /obj/item/ammo_casing
 	name = "bullet casing"
-	desc = "A bullet casing."
+	desc = "Гильза."
 	icon = 'icons/obj/guns/ammo.dmi'
 	icon_state = "s-casing"
 	worn_icon_state = "bullet"

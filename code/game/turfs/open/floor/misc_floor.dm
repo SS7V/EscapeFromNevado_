@@ -173,7 +173,7 @@
 	name = "endless abyss"
 	icon = 'modular_septic/icons/turf/floors.dmi'
 	icon_state = "abyss"
-	desc = "Best not to see if it truly is endless."
+	desc = "Лучше не проверять, бесконечна ли она на самом деле."
 	density = TRUE //This will prevent hostile mobs from pathing into chasms, while the canpass override will still let it function like an open turf
 	bullet_bounce_sound = null //abandon all hope ye who enter
 

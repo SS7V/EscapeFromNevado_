@@ -120,7 +120,7 @@
 
 /obj/item/grenade/frag/pipebomb
 	name = "pipebomb"
-	desc = "An improvised explosive device."
+	desc = "Самодельное взрывное устройство."
 	icon = 'modular_septic/icons/obj/items/grenade.dmi'
 	icon_state = "ted"
 	base_icon_state = "ted"

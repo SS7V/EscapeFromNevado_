@@ -1,6 +1,6 @@
 /turf/open/floor/plating/asteroid/snow/nevado_surface
 	name = "snow"
-	desc = "Looks cold."
+	desc = "На вид холодно."
 	baseturfs = /turf/open/floor/plating/asteroid/snow/nevado_surface
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
 	planetary_atmos = TRUE

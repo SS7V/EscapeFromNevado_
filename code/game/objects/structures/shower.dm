@@ -12,7 +12,7 @@
 
 /obj/machinery/shower
 	name = "shower"
-	desc = "The HS-452. Installed in the 2550s by the Nanotrasen Hygiene Division, now with 2560 lead compliance! Passively replenishes itself with water when not in use."
+	desc = "HS-452. Установлен в 2550-х отделом гигиены Nanotrasen, теперь соответствует нормам по свинцу 2560 года! Сам пополняет запас воды, когда не используется."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "shower"
 	density = FALSE

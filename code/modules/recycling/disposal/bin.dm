@@ -280,7 +280,7 @@
 
 /obj/machinery/disposal/bin
 	name = "disposal unit"
-	desc = "A pneumatic waste disposal unit."
+	desc = "Пневматическая установка для утилизации отходов."
 	icon_state = "disposal"
 
 // attack by item places it in to disposal

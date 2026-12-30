@@ -39,7 +39,7 @@
 
 /mob/living/simple_animal/hostile/skeleton/eskimo
 	name = "undead eskimo"
-	desc = "The reanimated remains of some poor traveler."
+	desc = "Ожившие останки какого-то бедолаги-путешественника."
 	icon_state = "eskimo"
 	icon_living = "eskimo"
 	icon_dead = "eskimo_dead"

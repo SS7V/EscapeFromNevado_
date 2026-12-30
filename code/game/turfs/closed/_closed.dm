@@ -277,7 +277,7 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 
 /turf/closed/indestructible/iron
 	name = "impervious iron wall"
-	desc = "A wall with tough iron plating."
+	desc = "Стена с прочной железной обшивкой."
 	icon = 'icons/turf/walls/iron_wall.dmi'
 	icon_state = "iron_wall-0"
 	base_icon_state = "iron_wall"

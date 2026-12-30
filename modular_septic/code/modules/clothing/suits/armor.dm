@@ -10,7 +10,7 @@
 
 /obj/item/clothing/suit/armor/vest
 	name = "slim type II armor vest"
-	desc = "A slim version of the type I armored vest that provides decent protection against most types of damage."
+	desc = "Тонкий бронежилет класса I. Неплохо защищает от большинства видов урона."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest_slim"
 	worn_icon = 'modular_septic/icons/mob/clothing/suit.dmi'
@@ -55,7 +55,7 @@
 
 /obj/item/clothing/suit/armor/vest/alt
 	name = "type II armor vest"
-	desc = "A type II armored vest that provides decent protection against most types of damage."
+	desc = "Бронежилет класса II. Неплохо защищает от большинства видов урона."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest"
 	worn_icon = 'modular_septic/icons/mob/clothing/suit.dmi'
@@ -66,7 +66,7 @@
 
 /obj/item/clothing/suit/armor/vest/alt/medium
 	name = "\"Escapador\" type III+ armor vest"
-	desc = "A type III+ armored vest that provides intermediate ballistic protection against most types of damage."
+	desc = "Бронежилет класса III+. Обеспечивает среднюю защиту от пуль и большинства других видов урона."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest_medium"
 	worn_icon = 'modular_septic/icons/mob/clothing/suit.dmi'
@@ -104,7 +104,7 @@
 
 /obj/item/clothing/suit/armor/vest/alt/heavy
 	name = "\"Defesa Total\" type IV armor vest"
-	desc = "A type IV armored plate carrier that provides intermediate ballistic protection against most types of damage."
+	desc = "Плитоносец класса IV. Обеспечивает среднюю защиту от пуль и большинства других видов урона."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest_heavy"
 	worn_icon = 'modular_septic/icons/mob/clothing/suit.dmi'
@@ -136,7 +136,7 @@
 
 /obj/item/clothing/suit/armor/vest/alt/ultraheavy
 	name = "\"Princess\" type V armor vest"
-	desc = "A type V armored plate carrier with pads that cover more then what a regular vest would allow."
+	desc = "Плитоносец класса V. За счёт накладок закрывает больше, чем обычный бронежилет."
 	icon = 'modular_septic/icons/obj/clothing/suits.dmi'
 	icon_state = "armorvest_ultraheavy"
 	worn_icon = 'modular_septic/icons/mob/clothing/suit.dmi'
@@ -177,7 +177,7 @@
 
 /obj/item/clothing/suit/armor/vest/infiltrator
 	name = "infiltrator vest"
-	desc = "This vest appears to be made of of highly flexible materials that absorb impacts with ease, comes with both impact padding and ballistic padding."
+	desc = "Похоже, этот жилет сделан из гибких материалов, хорошо поглощающих удары. В комплекте есть амортизирующие и баллистические накладки."
 	lefthand_file = 'modular_septic/icons/mob/inhands/clothing/clothing_lefthand.dmi'
 	righthand_file = 'modular_septic/icons/mob/inhands/clothing/clothing_righthand.dmi'
 	icon_state = "infiltrator"

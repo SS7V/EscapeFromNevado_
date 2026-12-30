@@ -33,7 +33,7 @@
 
 /obj/structure/sign/directions/evac
 	name = "evacuation sign"
-	desc = "A direction sign, pointing out which way the escape shuttle dock is."
+	desc = "Указатель, показывающий путь к доку эвакуационного шаттла."
 	icon_state = "direction_evac"
 
 /obj/structure/sign/directions/supply

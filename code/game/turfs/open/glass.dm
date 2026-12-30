@@ -1,6 +1,6 @@
 /turf/open/floor/glass
 	name = "Glass floor"
-	desc = "Dont jump on it, or do, I'm not your mom."
+	desc = "Не прыгай на него. Или прыгай, я тебе не мамочка."
 	icon = 'icons/turf/floors/glass.dmi'
 	icon_state = "glass-0"
 	base_icon_state = "glass"

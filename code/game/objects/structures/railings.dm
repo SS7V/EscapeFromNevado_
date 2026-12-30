@@ -1,6 +1,6 @@
 /obj/structure/railing
 	name = "railing"
-	desc = "Basic railing meant to protect idiots like you from falling."
+	desc = "Обычные перила, чтобы такие идиоты, как ты, не свалились."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "railing"
 	flags_1 = ON_BORDER_1

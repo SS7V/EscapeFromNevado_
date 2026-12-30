@@ -10,7 +10,7 @@
 // The communications computer
 /obj/machinery/computer/communications
 	name = "communications console"
-	desc = "A console used for high-priority announcements and emergencies."
+	desc = "Консоль для важных объявлений и экстренных ситуаций."
 	icon_screen = "comm"
 	icon_keyboard = "tech_key"
 	req_access = list(ACCESS_HEADS)

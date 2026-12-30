@@ -12,7 +12,7 @@
 
 /obj/structure/fence
 	name = "fence"
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."
+	desc = "Сетчатый забор. Не так надёжен, как стена, но обычно не пускает людей внутрь."
 	density = TRUE
 	anchored = TRUE
 

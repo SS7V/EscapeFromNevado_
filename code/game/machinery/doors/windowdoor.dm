@@ -1,6 +1,6 @@
 /obj/machinery/door/window
 	name = "interior door"
-	desc = "A strong door."
+	desc = "Прочная дверь."
 	icon = 'icons/obj/doors/windoor.dmi'
 	icon_state = "left"
 	plane = GAME_PLANE_UPPER

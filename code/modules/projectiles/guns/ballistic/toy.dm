@@ -34,7 +34,7 @@
 
 /obj/item/gun/ballistic/shotgun/toy
 	name = "foam force shotgun"
-	desc = "A toy shotgun with wood furniture and a four-shell capacity underneath. Ages 8 and up."
+	desc = "Игрушечный дробовик с деревянной фурнитурой и подствольным магазином на четыре патрона. Для детей от 8 лет."
 	force = 0
 	throwforce = 0
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/toy

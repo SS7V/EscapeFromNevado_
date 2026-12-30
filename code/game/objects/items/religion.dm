@@ -239,7 +239,7 @@
 	name = "red banner"
 	icon_state = "banner-red"
 	inhand_icon_state = "banner-red"
-	desc = "A banner with the logo of the red deity."
+	desc = "Знамя с символом красного божества."
 
 /obj/item/banner/blue
 	name = "blue banner"

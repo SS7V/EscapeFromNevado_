@@ -261,7 +261,7 @@ GLOBAL_LIST_INIT(gas_id_to_canister, init_gas_id_to_canister())
 
 /obj/machinery/portable_atmospherics/canister/plasma
 	name = "Plasma canister"
-	desc = "Plasma gas. The reason YOU are here. Highly toxic."
+	desc = "Газ плазмы. Именно ЗА ЭТИМ ты здесь. Крайне токсичен."
 	gas_type = /datum/gas/plasma
 	greyscale_config = /datum/greyscale_config/canister/hazard
 	greyscale_colors = "#f62800#000000"

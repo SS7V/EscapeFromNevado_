@@ -145,7 +145,7 @@
 
 /obj/item/reagent_containers/glass/beaker/large
 	name = "large beaker"
-	desc = "A large beaker. Can hold up to 100 units."
+	desc = "Большой химический стакан. Вместимость — до 100 единиц."
 	icon_state = "beakerlarge"
 	custom_materials = list(/datum/material/glass=2500)
 	volume = 100

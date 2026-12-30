@@ -290,7 +290,7 @@
 
 /obj/item/reagent_containers/food/drinks/waterbottle
 	name = "bottle of water"
-	desc = "A bottle of water filled at an old Earth bottling facility."
+	desc = "Бутылка воды, разлитой на старом земном заводе."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "smallbottle"
 	inhand_icon_state = "bottle"

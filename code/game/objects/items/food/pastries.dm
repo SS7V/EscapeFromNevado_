@@ -713,7 +713,7 @@
 
 /obj/item/food/pancakes
 	name = "pancake"
-	desc = "A fluffy pancake. The softer, superior relative of the waffle."
+	desc = "Пышный панкейк. Более мягкий и совершенный родственник вафли."
 	icon_state = "pancakes_1"
 	inhand_icon_state = "pancakes"
 	food_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 2)

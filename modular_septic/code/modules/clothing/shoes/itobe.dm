@@ -1,6 +1,6 @@
 /obj/item/clothing/shoes/itobe
 	name = "dark-grey shoes"
-	desc = "Oddly simplistic shoes."
+	desc = "Подозрительно простые ботинки."
 	icon = 'modular_septic/icons/obj/clothing/shoes.dmi'
 	icon_state = "itobe"
 	worn_icon = 'modular_septic/icons/mob/clothing/feet.dmi'

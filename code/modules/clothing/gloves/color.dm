@@ -94,7 +94,7 @@
 	desc = "The old gloves your great grandfather stole from Engineering, many moons ago. They've seen some tough times recently."
 
 /obj/item/clothing/gloves/color/black
-	desc = "These gloves are fire-resistant."
+	desc = "Эти перчатки огнестойкие."
 	name = "black gloves"
 	icon_state = "black"
 	inhand_icon_state = "blackgloves"

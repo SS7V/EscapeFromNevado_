@@ -1,6 +1,6 @@
 /obj/machinery/vending/soder
 	name = "\improper Mug Root Beer"
-	desc = "Mug Moment."
+	desc = "Момент кружки."
 	icon = 'modular_septic/icons/obj/machinery/vending.dmi'
 	icon_state = "mug"
 	panel_type = "panel2"

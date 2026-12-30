@@ -1,6 +1,6 @@
 /obj/item/clothing/under/itobe
 	name = "\proper darkened fatigues"
-	desc = "Fatigues with light ballistic padding inside of the inside of the uniform, stitched in a way to allow freedom of movement and silence when moving."
+	desc = "Камуфляжная форма с лёгкой баллистической подкладкой внутри подкладки. Швы не стесняют движений и не шуршат при ходьбе."
 	icon = 'modular_septic/icons/obj/clothing/under/itobe.dmi'
 	icon_state = "soldat"
 	worn_icon = 'modular_septic/icons/mob/clothing/under/itobe.dmi'

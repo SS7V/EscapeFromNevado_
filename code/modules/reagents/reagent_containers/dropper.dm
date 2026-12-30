@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/dropper
 	name = "dropper"
-	desc = "A dropper. Holds up to 5 units."
+	desc = "Пипетка. Вместимость — до 5 единиц."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "dropper0"
 	worn_icon_state = "pen"

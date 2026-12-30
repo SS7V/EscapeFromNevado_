@@ -93,7 +93,7 @@
 
 /mob/living/simple_animal/hostile/netherworld/migo
 	name = "mi-go"
-	desc = "A pinkish, fungoid crustacean-like creature with numerous pairs of clawed appendages and a head covered with waving antennae."
+	desc = "Розоватое грибовидное существо, похожее на ракообразное: множество пар конечностей с клешнями, а голову покрывают извивающиеся усики."
 	speak_emote = list("screams", "clicks", "chitters", "barks", "moans", "growls", "meows", "reverberates", "roars", "squeaks", "rattles", "exclaims", "yells", "remarks", "mumbles", "jabbers", "stutters", "seethes")
 	health = 80
 	maxHealth = 80

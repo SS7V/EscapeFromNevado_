@@ -251,7 +251,7 @@
 
 /obj/machinery/computer/security/telescreen
 	name = "\improper Telescreen"
-	desc = "Used for watching an empty arena."
+	desc = "Для наблюдения за пустой ареной."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "telescreen"
 	base_icon_state = "telescreen"

@@ -936,7 +936,7 @@
 
 /obj/item/card/id/advanced/prisoner
 	name = "prisoner ID card"
-	desc = "You are a number, you are not a free man."
+	desc = "Ты всего лишь номер. Ты не свободный человек."
 	icon_state = "card_prisoner"
 	worn_icon_state = "card_prisoner"
 	inhand_icon_state = "orange-id"

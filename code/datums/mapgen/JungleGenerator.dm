@@ -81,7 +81,7 @@
 
 /turf/open/genturf
 	name = "ungenerated turf"
-	desc = "If you see this, and you're not a ghost, yell at coders"
+	desc = "Если ты это видишь и ты не призрак, накричи на кодеров"
 	icon = 'icons/turf/debug.dmi'
 	icon_state = "genturf"
 

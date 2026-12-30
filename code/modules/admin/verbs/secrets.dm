@@ -52,19 +52,19 @@ GLOBAL_DATUM(everyone_a_traitor, /datum/everyone_is_a_traitor_controller)
 	switch(action)
 		//Generic Buttons anyone can use.
 		if("admin_log")
-			var/dat = "<meta charset='UTF-8'><B>Admin Log<HR></B>"
+			var/dat = "<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body><B>Admin Log<HR></B>"
 			for(var/l in GLOB.admin_log)
 				dat += "<li>[l]</li>"
 			if(!GLOB.admin_log.len)
 				dat += "No-one has done anything this round!"
-			holder << browse(dat, "window=admin_log")
+			holder << browse("[dat]</body></html>", "window=admin_log")
 		if("show_admins")
-			var/dat = "<meta charset='UTF-8'><B>Current admins:</B><HR>"
+			var/dat = "<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body><B>Current admins:</B><HR>"
 			if(GLOB.admin_datums)
 				for(var/ckey in GLOB.admin_datums)
 					var/datum/admins/D = GLOB.admin_datums[ckey]
 					dat += "[ckey] - [D.rank.name]<br>"
-				holder << browse(dat, "window=showadmins;size=600x500")
+			holder << browse("[dat]</body></html>", "window=showadmins;size=600x500")
 		//Buttons for debug.
 		if("maint_access_engiebrig")
 			if(!is_debugger)

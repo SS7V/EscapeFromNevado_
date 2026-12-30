@@ -215,7 +215,8 @@ window "outputwindow"
 		size = 40x19
 		anchor1 = 100,100
 		anchor2 = -1,-1
-		background-color = none
+		text-color = #a5ffc8
+		background-color = #202020
 		border = line
 		saved-params = "is-checked"
 		text = "OOC"
@@ -228,7 +229,8 @@ window "outputwindow"
 		size = 40x19
 		anchor1 = 100,100
 		anchor2 = -1,-1
-		background-color = none
+		text-color = #a5ffc8
+		background-color = #202020
 		border = line
 		saved-params = "is-checked"
 		text = "Say"
@@ -241,7 +243,8 @@ window "outputwindow"
 		size = 40x19
 		anchor1 = 100,100
 		anchor2 = -1,-1
-		background-color = none
+		text-color = #a5ffc8
+		background-color = #202020
 		border = line
 		saved-params = "is-checked"
 		text = "Me"

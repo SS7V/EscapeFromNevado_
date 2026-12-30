@@ -231,7 +231,16 @@
 
 /obj/item/book/proc/on_read(mob/user)
 	if(dat)
-		user << browse("<meta charset=UTF-8><TT><I>Penned by [author].</I></TT> <BR>" + "[dat]", "window=book[window_size != null ? ";size=[window_size]" : ""]")
+		var/byline = "<TT><I>Penned by [author].</I></TT> <BR>"
+		var/static/regex/body_tag = regex(@"<body(?:\s[^>]*)?>", "i")
+		var/page
+		if(body_tag.Find(dat))
+			// Manuals can supply a complete document with their own styles.
+			var/body_start = body_tag.index + length(body_tag.match)
+			page = "[copytext(dat, 1, body_start)][byline][copytext(dat, body_start)]"
+		else
+			page = "<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body>[byline][dat]</body></html>"
+		user << browse(page, "window=book[window_size != null ? ";size=[window_size]" : ""]")
 		onclose(user, "book")
 	else
 		to_chat(user, span_notice("This book is completely blank!"))

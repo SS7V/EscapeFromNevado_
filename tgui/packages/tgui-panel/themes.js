@@ -9,6 +9,7 @@ export const THEMES = ['light', 'dark'];
 const COLOR_DARK_BG = '#23272a';
 const COLOR_DARK_BG_DARKER = '#171717';
 const COLOR_DARK_TEXT = '#dfdfcf';
+const COLOR_LIGHT_BUTTON_BG = '#e6e6e6';
 
 let setClientThemeTimer = null;
 
@@ -62,18 +63,12 @@ export const setClientTheme = name => {
       'output.text-color': '#000000',
       'statwindow.background-color': 'none',
       'statwindow.text-color': '#000000',
-      'stat.background-color': '#FFFFFF',
-      'stat.tab-background-color': 'none',
-      'stat.text-color': '#000000',
-      'stat.tab-text-color': '#000000',
-      'stat.prefix-color': '#000000',
-      'stat.suffix-color': '#000000',
       // Say, OOC, me Buttons etc.
-      'saybutton.background-color': 'none',
+      'saybutton.background-color': COLOR_LIGHT_BUTTON_BG,
       'saybutton.text-color': '#000000',
-      'oocbutton.background-color': 'none',
+      'oocbutton.background-color': COLOR_LIGHT_BUTTON_BG,
       'oocbutton.text-color': '#000000',
-      'mebutton.background-color': 'none',
+      'mebutton.background-color': COLOR_LIGHT_BUTTON_BG,
       'mebutton.text-color': '#000000',
       'asset_cache_browser.background-color': 'none',
       'asset_cache_browser.text-color': '#000000',
@@ -112,12 +107,6 @@ export const setClientTheme = name => {
       'output.text-color': COLOR_DARK_TEXT,
       'statwindow.background-color': COLOR_DARK_BG_DARKER,
       'statwindow.text-color': COLOR_DARK_TEXT,
-      'stat.background-color': COLOR_DARK_BG_DARKER,
-      'stat.tab-background-color': COLOR_DARK_BG,
-      'stat.text-color': COLOR_DARK_TEXT,
-      'stat.tab-text-color': COLOR_DARK_TEXT,
-      'stat.prefix-color': COLOR_DARK_TEXT,
-      'stat.suffix-color': COLOR_DARK_TEXT,
       // Say, OOC, me Buttons etc.
       'saybutton.background-color': COLOR_DARK_BG,
       'saybutton.text-color': COLOR_DARK_TEXT,

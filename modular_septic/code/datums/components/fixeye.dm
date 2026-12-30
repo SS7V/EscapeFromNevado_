@@ -166,13 +166,12 @@
 	return COMPONENT_NO_DIR_CHANGE
 
 //Handles dir change when clicking
-/datum/component/fixeye/proc/on_clickon(mob/living/source, atom/A, params)
+/datum/component/fixeye/proc/on_clickon(mob/living/source, atom/A, list/modifiers)
 	SIGNAL_HANDLER
 
 	if(CHECK_BITFIELD(fixeye_flags, FIXEYE_LOCKED))
 		return
 
-	var/list/modifiers = params2list(params)
 	if(LAZYACCESS(modifiers, ALT_CLICK))
 		return
 	if(LAZYACCESS(modifiers, CTRL_CLICK))

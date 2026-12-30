@@ -279,8 +279,6 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 		return
 	var/mob/screenmob = viewmob || mymob
 	hidden_inventory_update(screenmob)
-	if(screenmob == mymob && inventory_panel_open)
-		close_inventory_panel()
 
 /datum/hud/robot/show_hud(version = 0, mob/viewmob)
 	. = ..()

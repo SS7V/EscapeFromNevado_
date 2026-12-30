@@ -619,22 +619,7 @@
 
 	update_locked_slots()
 	//SEPTIC EDIT BEGIN
-	inventory_shown = FALSE
-	var/static/list/main_slots = list(ITEM_SLOT_BELT, ITEM_SLOT_BACK, ITEM_SLOT_SUITSTORE, ITEM_SLOT_LPOCKET, ITEM_SLOT_RPOCKET)
-	for(var/atom/movable/screen/inventory/slot in static_inventory + toggleable_inventory + upper_inventory)
-		if(!slot.slot_id)
-			continue
-		if(slot.slot_id in main_slots)
-			toggleable_inventory -= slot
-			upper_inventory -= slot
-			static_inventory |= slot
-			if(slot.slot_id == ITEM_SLOT_LPOCKET)
-				slot.screen_loc = ui_storage1
-			else if(slot.slot_id == ITEM_SLOT_RPOCKET)
-				slot.screen_loc = ui_storage2
-		else if(slot in static_inventory)
-			static_inventory -= slot
-			toggleable_inventory |= slot
+	inventory_shown = TRUE
 	if(mymob)
 		hidden_inventory_update(mymob)
 	//SEPTIC EDIT END
@@ -678,7 +663,7 @@
 	if(!screenmob.hud_used)
 		return
 	//SEPTIC EDIT END
-	if(screenmob != H && screenmob.hud_used.inventory_shown && screenmob.hud_used.hud_shown)
+	if(screenmob.hud_used.inventory_shown && screenmob.hud_used.hud_shown)
 		//SEPTIC EDIT BEGIN
 		if(screenmob.hud_used.upper_inventory_shown)
 			if(H.wear_neck)
@@ -768,49 +753,39 @@
 
 	var/mob/screenmob = viewer || H
 
-	if(!screenmob.client)
-		return
-	if(screenmob == H)
-		screenmob.client.screen -= list(H.wear_id, H.wear_mask)
-		for(var/obj/item/item in list(H.belt, H.back, H.s_store, H.l_store, H.r_store))
-			if(hud_shown)
-				screenmob.client.screen |= item
-			else
-				screenmob.client.screen -= item
-	else
-		if(screenmob.hud_used)
-			if(screenmob.hud_used.hud_shown)
-				if(H.s_store)
-					H.s_store.screen_loc = ui_sstore1
-					screenmob.client.screen += H.s_store
-				if(H.wear_id)
-					H.wear_id.screen_loc = ui_id
-					screenmob.client.screen += H.wear_id
-				if(H.belt)
-					H.belt.screen_loc = ui_belt
-					screenmob.client.screen += H.belt
-				if(H.back)
-					H.back.screen_loc = ui_back
-					screenmob.client.screen += H.back
-				if(H.l_store)
-					H.l_store.screen_loc = ui_storage1
-					screenmob.client.screen += H.l_store
-				if(H.r_store)
-					H.r_store.screen_loc = ui_storage2
-					screenmob.client.screen += H.r_store
-			else
-				if(H.s_store)
-					screenmob.client.screen -= H.s_store
-				if(H.wear_id)
-					screenmob.client.screen -= H.wear_id
-				if(H.belt)
-					screenmob.client.screen -= H.belt
-				if(H.back)
-					screenmob.client.screen -= H.back
-				if(H.l_store)
-					screenmob.client.screen -= H.l_store
-				if(H.r_store)
-					screenmob.client.screen -= H.r_store
+	if(screenmob.hud_used)
+		if(screenmob.hud_used.hud_shown)
+			if(H.s_store)
+				H.s_store.screen_loc = ui_sstore1
+				screenmob.client.screen += H.s_store
+			if(H.wear_id)
+				H.wear_id.screen_loc = ui_id
+				screenmob.client.screen += H.wear_id
+			if(H.belt)
+				H.belt.screen_loc = ui_belt
+				screenmob.client.screen += H.belt
+			if(H.back)
+				H.back.screen_loc = ui_back
+				screenmob.client.screen += H.back
+			if(H.l_store)
+				H.l_store.screen_loc = ui_storage1
+				screenmob.client.screen += H.l_store
+			if(H.r_store)
+				H.r_store.screen_loc = ui_storage2
+				screenmob.client.screen += H.r_store
+		else
+			if(H.s_store)
+				screenmob.client.screen -= H.s_store
+			if(H.wear_id)
+				screenmob.client.screen -= H.wear_id
+			if(H.belt)
+				screenmob.client.screen -= H.belt
+			if(H.back)
+				screenmob.client.screen -= H.back
+			if(H.l_store)
+				screenmob.client.screen -= H.l_store
+			if(H.r_store)
+				screenmob.client.screen -= H.r_store
 
 	if(hud_version != HUD_STYLE_NOHUD)
 		for(var/obj/item/I in H.held_items)

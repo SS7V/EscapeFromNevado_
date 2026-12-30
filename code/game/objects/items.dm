@@ -138,8 +138,6 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 	var/equip_delay_other = 20
 	///In deciseconds, how long an item takes to remove from another person
 	var/strip_delay = 40
-	var/inventory_strip_start
-	var/inventory_strip_until
 	///How long it takes to resist out of the item (cuffs and such)
 	var/breakouttime = 0
 
@@ -468,24 +466,6 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 			return
 
 	if(!(interaction_flags_item & INTERACT_ITEM_ATTACK_HAND_PICKUP)) //See if we're supposed to auto pickup.
-		return
-
-	if(isclothing(src) && loc == user && (item_flags & IN_INVENTORY) && !user.is_holding(src))
-		var/hand = user.active_hand_index
-		if(!user.can_put_in_hand(src, hand) || !user.canUnEquip(src))
-			return
-		if(inventory_strip_until)
-			return
-		inventory_strip_start = world.time
-		inventory_strip_until = world.time + strip_delay * user.cached_multiplicative_actions_slowdown
-		var/finished = do_after(user, strip_delay, target = src, progress = FALSE)
-		inventory_strip_start = null
-		inventory_strip_until = null
-		if(!finished)
-			return
-		if(QDELETED(src) || loc != user || !(item_flags & IN_INVENTORY) || user.is_holding(src) || user.active_hand_index != hand || user.incapacitated())
-			return
-		user.putItemFromInventoryInHandIfPossible(src, hand)
 		return
 
 	//Heavy gravity makes picking up things very slow.

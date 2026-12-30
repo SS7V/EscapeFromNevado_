@@ -162,7 +162,7 @@ There are several things that need to be remembered:
 	if(wear_id)
 		wear_id.screen_loc = ui_id
 		if(client && hud_used?.hud_shown)
-			client.screen -= wear_id
+			client.screen += wear_id
 		update_observer_view(wear_id)
 
 		//TODO: add an icon file for ID slot stuff, so it's less snowflakey
@@ -209,7 +209,7 @@ There are several things that need to be remembered:
 		gloves.screen_loc = ui_gloves
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown)
-				client.screen -= gloves
+				client.screen += gloves
 		update_observer_view(gloves,1)
 		overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = 'icons/mob/clothing/hands.dmi')
 		gloves_overlay = overlays_standing[GLOVES_LAYER]
@@ -234,7 +234,7 @@ There are several things that need to be remembered:
 		glasses.screen_loc = ui_glasses //...draw the item in the inventory screen
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown && hud_used.upper_inventory_shown) //if the inventory is open ...
-				client.screen -= glasses //Either way, add the item to the HUD
+				client.screen += glasses //Either way, add the item to the HUD
 		update_observer_view(glasses,1)
 		//This is in case the glasses would be going above the hair, like welding goggles that were lifted up
 		if(!(head && (head.flags_inv & HIDEEYES)) && !(wear_mask && (wear_mask.flags_inv & HIDEEYES)))
@@ -263,7 +263,7 @@ There are several things that need to be remembered:
 		ears.screen_loc = ui_ears //move the item to the appropriate screen loc
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown && hud_used.upper_inventory_shown) //if the inventory is open
-				client.screen -= ears //add it to the client's screen
+				client.screen += ears //add it to the client's screen
 		update_observer_view(ears,1)
 		overlays_standing[EARS_LAYER] = ears.build_worn_icon(default_layer = EARS_LAYER, default_icon_file = 'icons/mob/clothing/ears.dmi')
 		var/mutable_appearance/ears_overlay = overlays_standing[EARS_LAYER]
@@ -286,7 +286,7 @@ There are several things that need to be remembered:
 		shoes.screen_loc = ui_shoes //move the item to the appropriate screen loc
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown) //if the inventory is open
-				client.screen -= shoes //add it to client's screen
+				client.screen += shoes //add it to client's screen
 		update_observer_view(shoes,1)
 		overlays_standing[SHOES_LAYER] = shoes.build_worn_icon(default_layer = SHOES_LAYER, default_icon_file = 'icons/mob/clothing/feet.dmi')
 		var/mutable_appearance/shoes_overlay = overlays_standing[SHOES_LAYER]
@@ -308,7 +308,7 @@ There are several things that need to be remembered:
 	if(s_store)
 		s_store.screen_loc = ui_sstore1
 		if(client && hud_used?.hud_shown)
-			client.screen |= s_store
+			client.screen += s_store
 		update_observer_view(s_store)
 		overlays_standing[SUIT_STORE_LAYER] = s_store.build_worn_icon(default_layer = SUIT_STORE_LAYER, default_icon_file = 'icons/mob/clothing/belt_mirror.dmi')
 		var/mutable_appearance/s_store_overlay = overlays_standing[SUIT_STORE_LAYER]
@@ -365,7 +365,7 @@ There are several things that need to be remembered:
 		wear_suit.screen_loc = ui_oclothing
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown)
-				client.screen -= wear_suit
+				client.screen += wear_suit
 		update_observer_view(wear_suit,1)
 		overlays_standing[SUIT_LAYER] = wear_suit.build_worn_icon(default_layer = SUIT_LAYER, default_icon_file = 'icons/mob/clothing/suit.dmi')
 		var/mutable_appearance/suit_overlay = overlays_standing[SUIT_LAYER]
@@ -392,13 +392,13 @@ There are several things that need to be remembered:
 		if(l_store)
 			l_store.screen_loc = ui_storage1
 			if(hud_used.hud_shown)
-				client.screen |= l_store
+				client.screen += l_store
 			update_observer_view(l_store)
 
 		if(r_store)
 			r_store.screen_loc = ui_storage2
 			if(hud_used.hud_shown)
-				client.screen |= r_store
+				client.screen += r_store
 			update_observer_view(r_store)
 
 
@@ -461,7 +461,7 @@ There are several things that need to be remembered:
 	I.screen_loc = ui_head
 	if(client && hud_used?.hud_shown)
 		if(hud_used.inventory_shown)
-			client.screen -= I
+			client.screen += I
 	update_observer_view(I,1)
 
 //update whether our mask item appears on our hud.
@@ -469,7 +469,7 @@ There are several things that need to be remembered:
 	I.screen_loc = ui_mask
 	if(client && hud_used?.hud_shown)
 		if(hud_used.inventory_shown)
-			client.screen -= I
+			client.screen += I
 	update_observer_view(I,1)
 
 //update whether our neck item appears on our hud.
@@ -477,14 +477,14 @@ There are several things that need to be remembered:
 	I.screen_loc = ui_neck
 	if(client && hud_used?.hud_shown)
 		if(hud_used.inventory_shown && hud_used.upper_inventory_shown)
-			client.screen -= I
+			client.screen += I
 	update_observer_view(I,1)
 
 //update whether our back item appears on our hud.
 /mob/living/carbon/human/update_hud_back(obj/item/I)
 	I.screen_loc = ui_back
 	if(client && hud_used?.hud_shown)
-		client.screen |= I
+		client.screen += I
 	update_observer_view(I)
 
 /*

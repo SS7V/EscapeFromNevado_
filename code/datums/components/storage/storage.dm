@@ -675,10 +675,7 @@
 				//SEPTIC EDIT BEGIN
 				if(!SEND_SIGNAL(I, COMSIG_CONTAINS_STORAGE) && can_be_inserted(I, FALSE, M, TRUE))
 				//SEPTIC EDIT END
-					if(is_worn_pack(M))
-						INVOKE_ASYNC(src, PROC_REF(stow_in_worn_pack), I, L, FALSE, null, FALSE)
-					else
-						handle_item_insertion(I, FALSE, L)
+					handle_item_insertion(I, FALSE, L)
 
 //This proc return 1 if the item can be picked up and 0 if it can't.
 //Set the stop_messages to stop it from printing messages

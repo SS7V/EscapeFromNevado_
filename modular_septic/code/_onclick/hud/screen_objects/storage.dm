@@ -1,105 +1,71 @@
 /atom/movable/screen/close
 	icon = 'modular_septic/icons/hud/quake/storage.dmi'
 	icon_state = "close"
-	var/locked = FALSE
-	var/window_columns = 1
-	var/window_rows = 1
-
-/// Shared compact header for the equipment and container windows.
-/atom/movable/screen/close/proc/layout_window_header(column, row, offset_x, offset_y, columns, rows, title, atom/art)
-	window_columns = max(3, columns)
-	window_rows = max(1, rows)
-	cut_overlays()
-	screen_loc = "[column]:[offset_x],[row]:[offset_y]"
-	icon_state = "close_left"
-	transform = matrix().Scale(1, 0.5).Translate(0, -8)
-	for(var/offset in 1 to window_columns - 1)
-		var/mutable_appearance/piece = mutable_appearance(icon, offset == window_columns - 1 ? "close_right" : "close_mid")
-		piece.pixel_x = offset * world.icon_size
-		add_overlay(piece)
-	var/mutable_appearance/picture
-	if(art?.icon && !ismob(art))
-		picture = mutable_appearance(art.icon, art.icon_state)
-	else
-		picture = mutable_appearance('modular_septic/icons/hud/quake/screen_quake.dmi', "uniform")
-	picture.transform = matrix().Scale(0.5, 1)
-	picture.pixel_x = -6
-	add_overlay(picture)
-	name = title
-	maptext_x = 20
-	maptext_y = 5
-	maptext_height = 22
-	maptext_width = window_columns * world.icon_size - 23
-	maptext = "<span style='font-size:14px;color:#d9e8c7'>[html_encode(title)]</span>"
-
-/atom/movable/screen/close/proc/layout_window_background(atom/movable/screen/background, bottom_left, top_right)
-	background.screen_loc = "[bottom_left] to [top_right]"
-
-/atom/movable/screen/close/proc/layout_inventory_frame(atom/movable/screen/background, atom/movable/screen/border_left, atom/movable/screen/border_right, atom/movable/screen/border_top, atom/movable/screen/border_bottom, top_left, top_right, bottom_left, bottom_right)
-	layout_window_background(background, bottom_left, top_right)
-	background.icon_state = "background"
-	background.color = "#54804d"
-	background.alpha = 125
-	border_left.icon_state = "left"
-	border_left.screen_loc = "[bottom_left] to [top_left]"
-	border_right.icon_state = "right"
-	border_right.screen_loc = "[bottom_right] to [top_right]"
-	border_top.icon_state = "up"
-	border_top.screen_loc = "[top_left] to [top_right]"
-	border_bottom.icon_state = "down"
-	border_bottom.screen_loc = "[bottom_left] to [bottom_right]"
-
-/atom/movable/screen/close/proc/can_move_window(mob/user)
-	var/datum/component/storage/storage = master
-	return istype(storage) && user && user.active_storage == storage && (src in user.client?.screen)
-
-/atom/movable/screen/close/proc/position_window(mob/user, column, row, offset_x, offset_y)
-	var/datum/component/storage/storage = master
-	storage.screen_start_x = column
-	storage.screen_start_y = row - 1
-	storage.screen_pixel_x = offset_x
-	storage.screen_pixel_y = offset_y
-	storage.orient2hud()
-
-/atom/movable/screen/close/proc/reset_window(mob/user)
-	var/datum/component/storage/storage = master
-	storage.screen_start_x = initial(storage.screen_start_x)
-	storage.screen_start_y = initial(storage.screen_start_y)
-	storage.screen_pixel_x = initial(storage.screen_pixel_x)
-	storage.screen_pixel_y = initial(storage.screen_pixel_y)
-	storage.orient2hud()
-
-/atom/movable/screen/close/proc/dismiss_window(mob/user)
-	var/datum/component/storage/storage = master
-	storage.hide_from(user)
+	var/locked = TRUE
 
 /atom/movable/screen/close/Click(location, control, params)
-	if(!can_move_window(usr))
-		return
+	. = ..()
+	var/datum/component/storage/storage_master = master
 	var/list/modifiers = params2list(params)
-	if(modifiers[SHIFT_CLICK])
-		reset_window(usr)
-	else if(modifiers[CTRL_CLICK])
+	if(LAZYACCESS(modifiers, SHIFT_CLICK))
+		if(!istype(storage_master))
+			return
+		storage_master.screen_start_x = initial(storage_master.screen_start_x)
+		storage_master.screen_pixel_x = initial(storage_master.screen_pixel_x)
+		storage_master.screen_start_y = initial(storage_master.screen_start_y)
+		storage_master.screen_pixel_y = initial(storage_master.screen_pixel_y)
+		storage_master.orient2hud()
+		storage_master.show_to(usr)
+		testing("storage screen variables reset [storage_master.screen_start_x]:[storage_master.screen_pixel_x],[storage_master.screen_start_y]:[storage_master.screen_pixel_y]")
+		to_chat(usr, span_notice("Storage window position has been reset."))
+	else if(LAZYACCESS(modifiers, CTRL_CLICK))
 		locked = !locked
 		to_chat(usr, span_notice("Storage window [locked ? "" : "un"]locked."))
 	else
-		dismiss_window(usr)
+		if(!istype(storage_master))
+			return
+		storage_master.hide_from(usr)
 
 /atom/movable/screen/close/MouseDrop(atom/over, src_location, over_location, src_control, over_control, params)
-	var/mob/user = usr
-	if(!can_move_window(user) || locked)
+	. = ..()
+	var/datum/component/storage/storage_master = master
+	if(!istype(storage_master))
 		return
+	if(locked)
+		to_chat(usr, span_warning("The storage window is locked, unlock it first."))
+		return
+	storage_master = storage_master.master()
 	var/list/modifiers = params2list(params)
-	var/list/coordinates = splittext(modifiers[SCREEN_LOC] || "", ",")
-	if(length(coordinates) != 2)
-		return
-	var/list/x = splittext(coordinates[1], ":")
-	var/list/y = splittext(coordinates[2], ":")
-	var/list/size = getviewsize(user.client.view)
-	var/icon_size = world.icon_size
-	var/pixel_left = clamp((text2num(x[1]) - 1) * icon_size + text2num(LAZYACCESS(x, 2)), 0, max(0, size[1] - window_columns) * icon_size)
-	var/pixel_top = clamp((text2num(y[1]) - 1) * icon_size + text2num(LAZYACCESS(y, 2)), min(window_rows, size[2] - 1) * icon_size, (size[2] - 1) * icon_size)
-	position_window(user, FLOOR(pixel_left / icon_size, 1) + 1, FLOOR(pixel_top / icon_size, 1) + 1, pixel_left % icon_size, pixel_top % icon_size)
+	var/maximum_x_pixels = (20 - (storage_master.screen_max_columns) + 1) * world.icon_size
+	var/minimum_x_pixels = 0
+	var/maximum_y_pixels = 16 * world.icon_size
+	var/minimum_y_pixels = (16 - storage_master.screen_max_rows + 1) * world.icon_size
+
+	var/screen_loc = LAZYACCESS(modifiers, SCREEN_LOC)
+	testing("storage close button MouseDrop() screen_loc: ([screen_loc])")
+
+	var/screen_x = copytext(screen_loc, 1, findtext(screen_loc, ","))
+	var/screen_pixel_x = text2num(copytext(screen_x, findtext(screen_x, ":") + 1))
+	screen_x = text2num(copytext(screen_x, 1, findtext(screen_x, ":")))
+
+	var/screen_y = copytext(screen_loc, findtext(screen_loc, ",") + 1)
+	var/screen_pixel_y = text2num(copytext(screen_y, findtext(screen_y, ":") + 1))
+	screen_y = text2num(copytext(screen_y, 1, findtext(screen_y, ":")))
+
+	var/screen_x_pixels = clamp((screen_x * world.icon_size) + screen_pixel_x, minimum_x_pixels, maximum_x_pixels)
+	var/screen_y_pixels = clamp(((screen_y-1) * world.icon_size) + screen_pixel_y, minimum_y_pixels, maximum_y_pixels)
+
+	screen_x = FLOOR(screen_x_pixels/world.icon_size, 1)
+	screen_pixel_x = FLOOR((screen_x_pixels/world.icon_size - FLOOR(screen_x_pixels/world.icon_size, 1)) * world.icon_size, 1)
+	screen_y = FLOOR(screen_y_pixels/world.icon_size, 1)
+	screen_pixel_y = FLOOR((screen_y_pixels/world.icon_size - FLOOR(screen_y_pixels/world.icon_size, 1)) * world.icon_size, 1)
+
+	storage_master.screen_start_x = screen_x
+	storage_master.screen_pixel_x = screen_pixel_x
+	storage_master.screen_start_y = screen_y
+	storage_master.screen_pixel_y = screen_pixel_y
+	storage_master.orient2hud()
+	testing("[screen_x]:[screen_pixel_x],[screen_y]:[screen_pixel_y]")
 
 /atom/movable/screen/storage
 	icon = 'modular_septic/icons/hud/quake/storage.dmi'
@@ -171,17 +137,3 @@
 	layer = 10
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	alpha = 96
-
-/atom/movable/screen/storage/Adjacent(atom/neighbor)
-	var/datum/component/storage/storage = master
-	return ismob(neighbor) && (neighbor in storage?.is_using)
-
-/atom/movable/screen/storage/MouseDropReceive(atom/dropped, mob/user, params)
-	var/datum/component/storage/storage = master
-	if(!(user in storage?.is_using) || user.active_storage != storage || user.incapacitated() || ismecha(user.loc) || world.time <= user.next_move)
-		return
-	if(dropped != user.get_active_held_item() || !user.CanReach(storage.parent, view_only = TRUE))
-		return
-	if(storage.tetris && !params2list(params)[SCREEN_LOC])
-		return
-	storage.attackby(storage.parent, dropped, user, params, TRUE)

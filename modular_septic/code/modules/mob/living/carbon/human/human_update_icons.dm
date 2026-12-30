@@ -141,7 +141,7 @@
 		ears_extra.screen_loc = ui_ears_extra //move the item to the appropriate screen loc
 		if(client && hud_used?.hud_shown)
 			if(hud_used.upper_inventory_shown) //if the inventory is open
-				client.screen -= ears_extra //add it to the client's screen
+				client.screen += ears_extra //add it to the client's screen
 		update_observer_view(ears_extra,1)
 		overlays_standing[EARS_LAYER] = ears_extra.build_worn_icon(default_layer = EARS_LAYER, default_icon_file = 'icons/mob/clothing/ears.dmi')
 		var/mutable_appearance/ears_overlay = overlays_standing[EARS_LAYER]
@@ -153,7 +153,7 @@
 		ears.screen_loc = ui_ears //move the item to the appropriate screen loc
 		if(client && hud_used?.hud_shown)
 			if(hud_used.upper_inventory_shown) //if the inventory is open
-				client.screen -= ears //add it to the client's screen
+				client.screen += ears //add it to the client's screen
 		update_observer_view(ears,1)
 		overlays_standing[EARS_LAYER] = ears.build_worn_icon(default_layer = EARS_LAYER, default_icon_file = 'icons/mob/clothing/ears.dmi')
 		var/mutable_appearance/ears_overlay = overlays_standing[EARS_LAYER]
@@ -175,7 +175,7 @@
 		wear_suit.screen_loc = ui_oclothing
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown)
-				client.screen -= wear_suit
+				client.screen += wear_suit
 		update_observer_view(wear_suit, TRUE)
 		var/icon_file = wear_suit.worn_icon
 		var/applied_style = NONE
@@ -304,7 +304,7 @@
 		gloves.screen_loc = ui_gloves
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown)
-				client.screen -= gloves
+				client.screen += gloves
 		update_observer_view(gloves,1)
 		overlays_standing[GLOVES_LAYER] = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = 'icons/mob/clothing/hands.dmi')
 		gloves_overlay = overlays_standing[GLOVES_LAYER]
@@ -334,7 +334,7 @@
 		shoes.screen_loc = ui_shoes					//move the item to the appropriate screen loc
 		if(client && hud_used?.hud_shown)
 			if(hud_used.inventory_shown)			//if the inventory is open
-				client.screen -= shoes					//add it to client's screen
+				client.screen += shoes					//add it to client's screen
 		update_observer_view(shoes,1)
 		var/icon_file = shoes.worn_icon
 		var/applied_styles = NONE
@@ -361,7 +361,7 @@
 	if(s_store)
 		s_store.screen_loc = ui_sstore1
 		if(client && hud_used?.hud_shown)
-			client.screen |= s_store
+			client.screen += s_store
 		update_observer_view(s_store)
 		var/list/worn_icon_states = icon_states(s_store.worn_icon)
 		var/static/list/back_icon_states = icon_states('icons/mob/clothing/back.dmi')
@@ -385,14 +385,14 @@
 /mob/living/carbon/human/update_hud_head(obj/item/equipped_item)
 	equipped_item.screen_loc = ui_head
 	if(client && hud_used?.hud_shown)
-		client.screen -= equipped_item
+		client.screen += equipped_item
 	update_observer_view(equipped_item, TRUE)
 
 //update whether our mask item appears on our hud.
 /mob/living/carbon/human/update_hud_wear_mask(obj/item/equipped_item)
 	equipped_item.screen_loc = ui_mask
 	if(client && hud_used?.hud_shown)
-		client.screen -= equipped_item
+		client.screen += equipped_item
 	update_observer_view(equipped_item, TRUE)
 
 // Only renders the head of the human
